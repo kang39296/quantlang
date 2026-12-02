@@ -1,0 +1,82 @@
+{
+  "status": "complete",
+  "N_ids": 100,
+  "N_pairs": 500,
+  "runtime": {
+    "fp16": {
+      "N": 500,
+      "forward_seconds": 28.768957374617457,
+      "prompts_per_second_forward": 17.379844305415972,
+      "peak_allocated_bytes": 6230882304,
+      "peak_reserved_bytes": 6882852864,
+      "estimated_main_forward_minutes": 9.297168058230541
+    },
+    "nf4": {
+      "N": 500,
+      "forward_seconds": 49.83388830255717,
+      "prompts_per_second_forward": 10.033333079777824,
+      "peak_allocated_bytes": 2287475200,
+      "peak_reserved_bytes": 3449815040,
+      "estimated_main_forward_minutes": 16.104651569776394
+    }
+  },
+  "length_summary": {
+    "count": {
+      "en": 100.0,
+      "es": 100.0,
+      "ko": 100.0,
+      "vi": 100.0,
+      "zh": 100.0
+    },
+    "mean": {
+      "en": 126.72,
+      "es": 152.36,
+      "ko": 159.95,
+      "vi": 150.06,
+      "zh": 128.13
+    },
+    "std": {
+      "en": 53.98560975487875,
+      "es": 75.92360860387461,
+      "ko": 82.09644180825231,
+      "vi": 74.13362491767379,
+      "zh": 51.80999767019739
+    },
+    "min": {
+      "en": 72.0,
+      "es": 77.0,
+      "ko": 83.0,
+      "vi": 80.0,
+      "zh": 72.0
+    },
+    "25%": {
+      "en": 93.75,
+      "es": 110.0,
+      "ko": 110.75,
+      "vi": 105.75,
+      "zh": 97.0
+    },
+    "50%": {
+      "en": 108.5,
+      "es": 127.5,
+      "ko": 135.5,
+      "vi": 129.5,
+      "zh": 108.5
+    },
+    "75%": {
+      "en": 133.0,
+      "es": 156.25,
+      "ko": 159.25,
+      "vi": 155.75,
+      "zh": 140.25
+    },
+    "max": {
+      "en": 382.0,
+      "es": 530.0,
+      "ko": 577.0,
+      "vi": 493.0,
+      "zh": 356.0
+    }
+  },
+  "note": "Pilot held out from main. Feasibility and approximate power; no significance-based settings or stopping."
+}

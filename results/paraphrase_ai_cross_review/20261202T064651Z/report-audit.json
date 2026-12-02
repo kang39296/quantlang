@@ -1,0 +1,200 @@
+{
+  "audit_type": "adversarial technical report audit; not semantic input reapproval",
+  "audited_utc": "2026-12-02T07:56:45.595024+00:00",
+  "status": "initial_audit_completed_with_two_reporting_findings; coordinator preparing report-only corrections",
+  "scope": {
+    "read": "saved aggregate/paraphrase length tables, selected review manifest metadata, generation code, generated reports, coverage/resource summaries, interpretation notes and limitations",
+    "not_performed": [
+      "No semantic decisions or inclusion/exclusion changes",
+      "No raw inference shard scan",
+      "No direct review A/B/C output recount",
+      "No inference or test repetition",
+      "No report/code changes; only this audit artifact written"
+    ],
+    "generated_report_read_authorization": "Sections read after parent completion notice; integrated report/Korean summary read after later parent completion notice"
+  },
+  "checked_artifacts_sha256": {
+    "src/quantlang/paper_paraphrase.py": "c2cafc43197102ca1147e300c8cee0dcecf6425334784a68a4e7b6412d2d501b",
+    "src/quantlang/paper.py": "5bfb50b8680bd6bb39d51311a5caea0db186941c224fc583857f24bf0ee2b312",
+    "scripts/assemble_report.py": "5a1ca54c4d4463f941f69c07d9a1b788e6c0a2c1abc63f5a479098cca83e5ba2",
+    "scripts/summary_ko.py": "9a5f215354157f1aacd0e52a62f63cde64cb387e278292c907a798934d411597",
+    "paper/methods.md": "c2981f848d9eff9c09b470dc09d44fb105e68c475fbf585b88ce67970d33f3b9",
+    "paper/results.md": "2734068b3a73696264b7ba618e71f3c5ccbe36a3b9c8dd8c23ab4de9d7a62499",
+    "paper/discussion.md": "cc83df706b46d6e07ea612a040c3f70bf128bbe3f0a03ed8ba0da8a591ac9fca",
+    "paper/report.md": "5a6d47e3b039560d1b411d2e4612229b104c38b7b6e3ccbdb136b5526e9a26d7",
+    "paper/summary_ko.md": "c977a4cc2da3535ab79e11ae235eb45a31d3b92f91c15bd06c752824b4daac3f",
+    "paper/analysis_notes.md": "84762e4a156da71cb88baa7fd1a9677b61ede321e87e5b0034895880d1efd178",
+    "paper/figure_captions.md": "4eaf88d24c33dd4b133ad803e7648adaeed6de663134916709b331cbf4b61098",
+    "LIMITATIONS.md": "98ca6ac4d36e390a2ef7356bdff1f7a1a9df6691af0acae27d18f3501d49d67e",
+    "manifests/paraphrase-approved.json": "6f01b563ecfb6ac4091c0fd71062620db9fd4df0813e6026641201fcef453f21",
+    "manifests/paraphrase-ai-review.json": "898f517e12d69f1698a85b22ec5725afc2623ef12b9aa977f26a88c444247ea6",
+    "results/research-status.json": "0284fbed064c26f1108ae7d9e33d38da1720e361bc7383d5f4a8d2c7a49b6611",
+    "RUNS.md": "0762d716b4bb93a27f48a2fbe53c9d37530ba4f650a7a8520d8837bb31c01b6a",
+    "results/tables/resource-use.csv": "5edb4798bc064c644e7dd3a85fdeb918ffe50e2e81742d1dcc833ea680773665",
+    "results/tables/confirmatory-tests.csv": "764beb55277349a44add6060333be4bb88c3a991fd8efe54252663bbb117e77e",
+    "results/processed/paraphrase-Qwen2.5-3B-Instruct-nf4-analysis-provenance.json": "c5e845f26571165a8e62a9e9788b4584b99f208567ec2079a6bf2ad14de2670e",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-actual-length-ordering.csv": "470e94db2f587a7214fefb418592691128239d280404e141eff34a02c9cff28d",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-all-contrasts.csv": "06f0603935c27e7727c0eb954fc684d2426e2bac190619f2723c70e577f13d6c",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-length-order-summary.csv": "d56cddd8ab658bacd1f5763f04cbc844c903e53bc58a738ce88b3dbd11de9726",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-primary-contrast.csv": "9a7f04d634bce244be778c6b46ae8250d097574e3540f16c9b3bac021af5f72b",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-summary.csv": "27348d60bb983ba1a024c6f2466a1f197510705b7c3dc0cc4f6d349e7094a971",
+    "results/tables/paraphrase-draft-token-targets.csv": "e215840a406810e476ffd103c2f3ec2d859017a43485e02cf4cf4e009d339b13",
+    "results/tables/paraphrase-review-language-decisions.csv": "c9e277d3819296fb7ebee6789a4834bb0b65f73284c02cf6a17360d199f2337e",
+    "results/tables/paraphrase-review-subject-counts.csv": "fc0859de10467392ec257df490e6dfe8ddd084e92e82d3e86196b21321245f8b",
+    "results/tables/paraphrase-sample-size-planning.csv": "7ffb6663e08c2a249caf5f8b5f7b21e7ad35f0ceb3b19a03bb95a24ad7ea8f79",
+    "results/tables/paraphrase-target-attainment.csv": "cdaa4aefafe1c83648383121a59d5c1cb80a28488ee1aee13a0ff3338ed0e98f"
+  },
+  "checks": {
+    "analysis_artifact_hashes": {
+      "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-primary-contrast.csv": true,
+      "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-all-contrasts.csv": true,
+      "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-summary.csv": true,
+      "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-actual-length-ordering.csv": true,
+      "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-length-order-summary.csv": true
+    },
+    "evidence_hash_linkage": true,
+    "paired_inclusion_counts": true,
+    "subject_totals": true,
+    "contrast_estimates_match_summary": true,
+    "pooled_estimates_equal_en_ko_mean": true,
+    "holm_three_test_family": true,
+    "saved_length_summaries_match_per_row_table": true,
+    "new_scoring_total": true,
+    "reported_precision_coverage": true
+  },
+  "verified_numbers": {
+    "selected_ids": 200,
+    "included_ids": 142,
+    "excluded_ids": 58,
+    "retained_language_rows": 284,
+    "conditions_per_precision": 852,
+    "new_scoring_both_precisions": 1136,
+    "reused_original_instances_both_precisions": 568,
+    "human_validated": false,
+    "primary_jsd": {
+      "estimate": 0.0135865664551744,
+      "ci_low": -0.0073162456406926,
+      "ci_high": 0.0349902905855125,
+      "N_ids": 142.0,
+      "N_rows": 284.0,
+      "p_raw": 0.224887556221889
+    },
+    "primary_holm_p": 0.449775112443778,
+    "retained_target_misses": 417,
+    "retained_target_variants": 568,
+    "retained_target_miss_percent": 73.41549295774648,
+    "strict_order_counts": {
+      "en": 70,
+      "ko": 81
+    },
+    "strict_order_denominator_per_language": 142,
+    "long_gt_short_counts": {
+      "en": 137,
+      "ko": 135
+    },
+    "selected_subject_categories": 52,
+    "retained_subject_categories": 51,
+    "review_manifest_verification": {
+      "protocol_version": "paraphrase-ai-cross-review-v1",
+      "review_type": "ai_cross_review",
+      "human_validated": false,
+      "source_rows": 400,
+      "original_ids": 200,
+      "initial_row_judgments": 800,
+      "initial_variant_judgments": 1600,
+      "total_row_judgments": 916,
+      "followup_row_judgments": 116,
+      "n_included_ids": 142,
+      "n_excluded_ids": 58,
+      "row_status_counts": {
+        "ai_eligible": 312,
+        "ai_ineligible": 88
+      },
+      "exclusion_counts": {
+        "paired_language_exclusion": 28,
+        "reviewer_uncertainty": 4,
+        "source_ambiguity": 84
+      },
+      "issue_status_counts": {
+        "open": 178,
+        "resolved": 77
+      },
+      "edits": 58,
+      "adjudications": 151,
+      "checks": "exact coverage, dataset/source immutability, raw/parsed equality, role separation, current hashes, quotes, boolean/pass flags, round limit, issue closures, paired inclusion",
+      "human_approval_fields_modified": false
+    }
+  },
+  "interpretation_assessment": {
+    "primary_result": "Positive pooled point estimate with CI spanning zero and Holm p=.449775; report does not establish no effect, equivalence, or causal token-length mechanism.",
+    "language_specific": "Saved descriptive en JSD contrast is negative and ko positive; Korean marginal CI excludes zero. This does not test en/ko difference and must not replace pooled primary result. Generated body currently references descriptive tables rather than making a corrected language claim.",
+    "human_and_model_independence": "Reports explicitly deny human semantic validation and allow shared-base-model errors. Actual identities/checkpoint unavailable metadata are preserved in evidence.",
+    "selection_bias": "58/200 IDs (29%) excluded symmetrically without replacement; subject totals are coherent, with professional_psychology reduced from3 to0 IDs. Retained support therefore differs from preselected cohort.",
+    "target_intervention": "417/568 variants miss nominal targets; strict short<original<long holds for70/142 en and81/142 ko rows. Thus short/long are wording labels with nonuniform token separation.",
+    "statistical_units": "142 independent ID clusters, not284 independent questions; displayed284 N_rows reflects two language contrasts per ID."
+  },
+  "findings": [
+    {
+      "id": "REPORT-001",
+      "severity": "P2",
+      "status": "open_at_initial_observation; coordinator accepted report-only correction",
+      "problem": "Generated results.md/report.md contain a stale full400-row draft-target table relative to current saved CSV.",
+      "evidence": {
+        "generated_report_observed_target_misses": {
+          "en_short": 126,
+          "en_long": 133,
+          "ko_short": 135,
+          "ko_long": 140
+        },
+        "current_csv_observed_target_misses": {
+          "en_short": 128,
+          "en_long": 138,
+          "ko_short": 139,
+          "ko_long": 142
+        },
+        "generated_report_observed_mean_ratios": {
+          "en_short": 0.904492,
+          "en_long": 1.23666,
+          "ko_short": 0.92348,
+          "ko_long": 1.3547
+        },
+        "current_csv_observed_mean_ratios": {
+          "en_short": 0.907805422713993,
+          "en_long": 1.217977230964318,
+          "ko_short": 0.9291091900374653,
+          "ko_long": 1.3230200217851915
+        },
+        "locations": [
+          "paper/results.md:302",
+          "paper/report.md",
+          "results/tables/paraphrase-draft-token-targets.csv"
+        ]
+      },
+      "minimal_fix": "Refresh draft-status before paper generation, then regenerate paper/assemble/summary only. Keep400-row authoring denominator distinct from568 retained variants. No inference, analysis, or selection changes."
+    },
+    {
+      "id": "REPORT-002",
+      "severity": "P2",
+      "status": "interpretation_strengthening_recommended; coordinator accepted report-only correction",
+      "problem": "English Discussion and Korean summary do not quantify the severe target-dose failures; English Results only exposes rates in tables. Selection caveats are present but the weak/nonuniform length intervention needs a direct numeric sentence.",
+      "evidence": {
+        "retained_target_misses": "417/568 (73.4%)",
+        "strict_short_original_long": "49.3% en;57.0% ko",
+        "mean_serialized_long_minus_short": "9.70 en;15.04 ko tokens",
+        "excluded_ids": "58/200 (29%)"
+      },
+      "minimal_fix": "State these figures in3B Discussion/Korean summary, explain wording contrast rather than uniform/pure token dose, and retain all rows. If adding language-specific estimates, label them descriptive and do not infer a language difference from marginal CIs."
+    }
+  ],
+  "remaining_audit_limits": [
+    "Initial A/B350/400 label-agreement figure was read in generated output and traced to generation logic, but not independently recounted from reviewer raw files.",
+    "CIs and bootstrap p-values were checked for cross-artifact consistency and code-defined units, not recomputed from raw inference.",
+    "Primary manifest/evidence and five saved analysis-artifact hashes were compared; this report audit does not re-run the full semantic review guard.",
+    "Coordinator will regenerate reporting only and request a later verification; initial findings are preserved here."
+  ],
+  "numerical_check_tolerance": {
+    "pooled_vs_mean_of_language_estimates_abs_tolerance": 1e-07,
+    "max_observed_absolute_residual": 2.2036928497282116e-09,
+    "rationale": "Recorded CPU metrics are float32; pooled by-ID means and separately summarized language means can differ by rounding at approximately2e-9. This is immaterial to reported precision."
+  }
+}

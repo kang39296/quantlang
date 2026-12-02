@@ -1,0 +1,17 @@
+protocol_version: quantlang-v1
+seed: 42
+dataset: CohereLabs/Global-MMLU
+languages: [en, ko, vi, zh, es]
+model: Qwen/Qwen2.5-3B-Instruct
+attention: sdpa
+reference_dtype: float16
+compute_dtype: float16
+double_quant: false
+pilot_ids: 100
+context_ids: 300
+paraphrase_ids: 200
+second_model_ids: 500
+second_context_ids: 100
+context_targets: [32, 64, 128]
+bootstrap_replicates: 2000
+batch_size: 1

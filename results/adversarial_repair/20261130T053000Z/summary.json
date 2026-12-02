@@ -1,0 +1,24 @@
+{
+  "protocol": "adversarial-repair-v1",
+  "source_before_sha256": "0a433bc7798de2ee5f39436df403232746010945b3d15ed0d8aaa599494c53d8",
+  "source_after_sha256": "03ee5d37b51ca25de4b2523c04173e43b882fa7b4d4b871d7c901ce41e2f2089",
+  "target_rows": 158,
+  "changed_variants_total_since_snapshot": 252,
+  "changed_rows_total_since_snapshot": 158,
+  "applied_or_already_applied_rows": 158,
+  "human_protected_rows": [],
+  "changed_variants_this_execution": 0,
+  "editor_actions": {
+    "revised": 252,
+    "not_flagged": 64
+  },
+  "current_AI_row_status": {
+    "0_source_clarification_required": 2,
+    "3_no_issue_detected": 398
+  },
+  "human_fields_preserved": true,
+  "original_questions_options_gold_preserved": true,
+  "all_source_ids_retained": 400,
+  "human_approval_or_outcome_inference": false,
+  "limitations": "AI rechecking is fallible; no-issue verdicts are not human semantic approval; unchanged rows reuse exact-text prior AI reviews"
+}

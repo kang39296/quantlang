@@ -1,0 +1,22 @@
+{
+  "initial_rows": 400,
+  "initial_row_reviews": 800,
+  "initial_variant_reviews": 1600,
+  "reviewers": {
+    "a": {
+      "pass": 590,
+      "uncertain": 152,
+      "revise": 58
+    },
+    "b": {
+      "uncertain": 150,
+      "pass": 591,
+      "revise": 59
+    }
+  },
+  "rows_for_adjudication": 142,
+  "issues": 249,
+  "initial_dual_pass_rows": 258,
+  "source_originals_changed": false,
+  "new_inference_started": false
+}

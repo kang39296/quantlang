@@ -1,0 +1,10 @@
+{
+  "sample_ids": [
+    "computer_security/test/29:en",
+    "computer_security/test/29:ko"
+  ],
+  "url": "https://css.csail.mit.edu/6.5660/2024/readings/sok-ssl-https.pdf",
+  "source": "Jeremy Clark and Paul C. van Oorschot, IEEE S&P 2013 원 논문, MIT 강의 저장 사본",
+  "findings_ko": "IV.A의 DV/EV 구분, V.A의 TLS stripping 설명, V.C의 DANE DNS 키 고정과 HTTPS-only 고정 구분을 읽었다. DANE 키 고정만으로 C의 stripping 방어를 단정할지 불명확하여 원문 정답을 유보했다.",
+  "access_note": "외부 1차 논문만 열었으며 다른 프로젝트 파일은 열지 않았다."
+}

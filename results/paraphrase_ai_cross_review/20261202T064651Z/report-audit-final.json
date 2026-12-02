@@ -1,0 +1,157 @@
+{
+  "audit_type": "Final verification of regenerated reporting; not semantic input reapproval",
+  "audited_utc": "2026-12-02T08:00:56.771352+00:00",
+  "status": "passed; REPORT-001 and REPORT-002 resolved; no remaining material reporting issues found in checked scope",
+  "initial_audit": {
+    "path": "results/paraphrase_ai_cross_review/20261202T064651Z/report-audit.json",
+    "sha256": "c3382c30d019b99328a67373591426b68640edd573240e1c0843a91ac0f2fc52",
+    "preserved_without_changes": true,
+    "original_report_artifact_sha256": {
+      "src/quantlang/paper_paraphrase.py": "c2cafc43197102ca1147e300c8cee0dcecf6425334784a68a4e7b6412d2d501b",
+      "src/quantlang/paper.py": "5bfb50b8680bd6bb39d51311a5caea0db186941c224fc583857f24bf0ee2b312",
+      "scripts/assemble_report.py": "5a1ca54c4d4463f941f69c07d9a1b788e6c0a2c1abc63f5a479098cca83e5ba2",
+      "scripts/summary_ko.py": "9a5f215354157f1aacd0e52a62f63cde64cb387e278292c907a798934d411597",
+      "paper/methods.md": "c2981f848d9eff9c09b470dc09d44fb105e68c475fbf585b88ce67970d33f3b9",
+      "paper/results.md": "2734068b3a73696264b7ba618e71f3c5ccbe36a3b9c8dd8c23ab4de9d7a62499",
+      "paper/discussion.md": "cc83df706b46d6e07ea612a040c3f70bf128bbe3f0a03ed8ba0da8a591ac9fca",
+      "paper/report.md": "5a6d47e3b039560d1b411d2e4612229b104c38b7b6e3ccbdb136b5526e9a26d7",
+      "paper/summary_ko.md": "c977a4cc2da3535ab79e11ae235eb45a31d3b92f91c15bd06c752824b4daac3f",
+      "paper/analysis_notes.md": "84762e4a156da71cb88baa7fd1a9677b61ede321e87e5b0034895880d1efd178",
+      "paper/figure_captions.md": "4eaf88d24c33dd4b133ad803e7648adaeed6de663134916709b331cbf4b61098"
+    }
+  },
+  "checked_artifacts_sha256": {
+    "paper/report.md": "79245a8aa863e0e5c4ae5781c35079a87236dd802efa2a2b3de39ce1b4fc7f28",
+    "paper/methods.md": "c2981f848d9eff9c09b470dc09d44fb105e68c475fbf585b88ce67970d33f3b9",
+    "paper/results.md": "0ea4c254f314901dbcc6d2e7d6fbe924a29bae9d8116182bb04a31ac663c71c3",
+    "paper/discussion.md": "d8c4af5ae648465d9c43db9c4d6174fbc25833a0ee9b661cdbaf4170242e0f22",
+    "paper/summary_ko.md": "b126675b647f69ca575769588e344d08da7b8a9e1937abd9a7938a11a6b72c18",
+    "src/quantlang/paper_paraphrase.py": "c2cafc43197102ca1147e300c8cee0dcecf6425334784a68a4e7b6412d2d501b",
+    "src/quantlang/paper.py": "5bfb50b8680bd6bb39d51311a5caea0db186941c224fc583857f24bf0ee2b312",
+    "scripts/assemble_report.py": "5a1ca54c4d4463f941f69c07d9a1b788e6c0a2c1abc63f5a479098cca83e5ba2",
+    "scripts/summary_ko.py": "9a5f215354157f1aacd0e52a62f63cde64cb387e278292c907a798934d411597",
+    "scripts/run_paraphrase.sh": "d1ae687e913cf321500a80f750ef96a7c7d54a5da5fa811709811cb960ecc36f",
+    "manifests/paraphrase-approved.json": "6f01b563ecfb6ac4091c0fd71062620db9fd4df0813e6026641201fcef453f21",
+    "manifests/paraphrase-ai-review.json": "898f517e12d69f1698a85b22ec5725afc2623ef12b9aa977f26a88c444247ea6",
+    "results/tables/resource-use.csv": "5edb4798bc064c644e7dd3a85fdeb918ffe50e2e81742d1dcc833ea680773665",
+    "results/tables/confirmatory-tests.csv": "764beb55277349a44add6060333be4bb88c3a991fd8efe54252663bbb117e77e",
+    "results/processed/paraphrase-Qwen2.5-3B-Instruct-nf4-analysis-provenance.json": "c5e845f26571165a8e62a9e9788b4584b99f208567ec2079a6bf2ad14de2670e",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-actual-length-ordering.csv": "470e94db2f587a7214fefb418592691128239d280404e141eff34a02c9cff28d",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-all-contrasts.csv": "06f0603935c27e7727c0eb954fc684d2426e2bac190619f2723c70e577f13d6c",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-length-order-summary.csv": "d56cddd8ab658bacd1f5763f04cbc844c903e53bc58a738ce88b3dbd11de9726",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-primary-contrast.csv": "9a7f04d634bce244be778c6b46ae8250d097574e3540f16c9b3bac021af5f72b",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-summary.csv": "27348d60bb983ba1a024c6f2466a1f197510705b7c3dc0cc4f6d349e7094a971",
+    "results/tables/paraphrase-draft-token-targets.csv": "e215840a406810e476ffd103c2f3ec2d859017a43485e02cf4cf4e009d339b13",
+    "results/tables/paraphrase-review-language-decisions.csv": "c9e277d3819296fb7ebee6789a4834bb0b65f73284c02cf6a17360d199f2337e",
+    "results/tables/paraphrase-review-subject-counts.csv": "fc0859de10467392ec257df490e6dfe8ddd084e92e82d3e86196b21321245f8b",
+    "results/tables/paraphrase-sample-size-planning.csv": "7ffb6663e08c2a249caf5f8b5f7b21e7ad35f0ceb3b19a03bb95a24ad7ea8f79",
+    "results/tables/paraphrase-target-attainment.csv": "cdaa4aefafe1c83648383121a59d5c1cb80a28488ee1aee13a0ff3338ed0e98f"
+  },
+  "checks": {
+    "reported_tables_match_saved_csv": {
+      "full400_draft_targets": {
+        "paper/results.md": true,
+        "paper/report.md": true
+      },
+      "primary_contrasts": {
+        "paper/results.md": true,
+        "paper/report.md": true
+      },
+      "retained_question_token_targets": {
+        "paper/results.md": true,
+        "paper/report.md": true
+      },
+      "retained_serialized_length_order": {
+        "paper/results.md": true,
+        "paper/report.md": true
+      },
+      "language_secondary_contrasts": {
+        "paper/results.md": true,
+        "paper/report.md": true
+      }
+    },
+    "pipeline_refreshes_draft_status_before_paper": true,
+    "all_sections_assembled_verbatim_with_heading_shift": {
+      "methods": true,
+      "results": true,
+      "discussion": true
+    },
+    "quantified_target_failures_in_results_discussion_report": {
+      "paper/results.md": true,
+      "paper/discussion.md": true,
+      "paper/report.md": true
+    },
+    "korean_target_failures_quantified": true,
+    "english_strict_order_quantified": {
+      "paper/discussion.md": true,
+      "paper/report.md": true
+    },
+    "korean_strict_order_quantified": true,
+    "english_secondary_language_estimates_and_caveat": {
+      "paper/discussion.md": true,
+      "paper/report.md": true
+    },
+    "korean_secondary_language_estimates_and_caveat": true,
+    "pooled_estimate_raw_holm_correct_in_english": {
+      "paper/results.md": true,
+      "paper/report.md": true
+    },
+    "korean_pooled_estimate_raw_holm_correct": true,
+    "human_validation_absence_and_exploratory_status_explicit": {
+      "english_methods": true,
+      "english_results": true,
+      "english_discussion": true,
+      "korean_summary": true
+    },
+    "saved_tables_review_inputs_analysis_provenance_unchanged_since_initial": {
+      "manifests/paraphrase-approved.json": true,
+      "manifests/paraphrase-ai-review.json": true,
+      "results/tables/resource-use.csv": true,
+      "results/tables/confirmatory-tests.csv": true,
+      "results/processed/paraphrase-Qwen2.5-3B-Instruct-nf4-analysis-provenance.json": true,
+      "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-actual-length-ordering.csv": true,
+      "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-all-contrasts.csv": true,
+      "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-length-order-summary.csv": true,
+      "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-primary-contrast.csv": true,
+      "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-summary.csv": true,
+      "results/tables/paraphrase-draft-token-targets.csv": true,
+      "results/tables/paraphrase-review-language-decisions.csv": true,
+      "results/tables/paraphrase-review-subject-counts.csv": true,
+      "results/tables/paraphrase-sample-size-planning.csv": true,
+      "results/tables/paraphrase-target-attainment.csv": true
+    }
+  },
+  "all_checks_pass": true,
+  "finding_resolutions": [
+    {
+      "id": "REPORT-001",
+      "status": "resolved",
+      "evidence": "Both regenerated English Results and integrated report contain the current full400-row draft-target CSV table exactly at displayed precision: target misses128/138/139/142 and ratios .907805/1.21798/.929109/1.32302. Pipeline now runs draft-status before paper.",
+      "interpretation": "This full400-row authoring table remains separate from retained568-variant intervention targets."
+    },
+    {
+      "id": "REPORT-002",
+      "status": "resolved",
+      "evidence": "Results, Discussion and integrated report state417/568 (73.4%) target failures. Discussion and Korean summary quantify en49.3%/ko57.0% strict ordering; English Discussion also gives9.70/15.04 mean token separation.",
+      "interpretation": "Weak/nonuniform achieved manipulation is explicit. English/Korean language contrasts are descriptive; neither marginal Korean CI nor subgroup differences are presented as corrected between-language evidence or substitutes for pooled result."
+    }
+  ],
+  "verified_primary_result": {
+    "N_ids": 142,
+    "N_language_rows": 284,
+    "excluded_IDs": 58,
+    "jsd_estimate": 0.0135865664551744,
+    "ci_low": -0.0073162456406926,
+    "ci_high": 0.0349902905855125,
+    "raw_p": 0.224887556221889,
+    "holm_p": 0.449775112443778,
+    "interpretation": "Uncertain pooled long-minus-short wording contrast; no demonstrated absence/equivalence, human semantic validation, universal language mechanism, or pure causal token-count effect."
+  },
+  "remaining_material_issues": [],
+  "scope_limits": [
+    "Saved tables and completed report bodies/code only. No raw inference shard scan, reviewer judgment reread/recount, inference, bootstrap recomputation, or tests.",
+    "No input/meaning/inclusion/exclusion decisions changed. No source/report files edited by this audit. Only this separate final audit artifact was created.",
+    "Initial audit record remains unchanged; original findings are retained there.",
+    "This is a technical reporting consistency audit, not a claim that AI-approved paraphrases are semantically equivalent or publisher labels are independently validated."
+  ]
+}

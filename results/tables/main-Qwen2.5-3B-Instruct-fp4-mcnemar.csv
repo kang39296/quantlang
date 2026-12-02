@@ -1,0 +1,6 @@
+language,test,CW,WC,p_raw,family,p_holm
+en,exact_McNemar,326,158,1.7429788266172475e-14,within_language_accuracy,5.2289364798517426e-14
+es,exact_McNemar,358,158,7.064710196217405e-19,within_language_accuracy,3.532355098108703e-18
+ko,exact_McNemar,368,214,1.7872448455119527e-10,within_language_accuracy,1.7872448455119527e-10
+vi,exact_McNemar,369,184,2.823089560397086e-15,within_language_accuracy,1.1292358241588344e-14
+zh,exact_McNemar,320,165,1.7568441883035252e-12,within_language_accuracy,3.5136883766070504e-12

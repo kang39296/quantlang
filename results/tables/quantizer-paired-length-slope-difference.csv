@@ -1,0 +1,2 @@
+contrast,estimate,ci_low,ci_high,N_ids,status
+FP4 minus NF4 adjusted JSD length slope per doubling,0.02175123126605221,-0.04489791048590035,0.08873933794382821,1939,secondary descriptive joint-ID bootstrap

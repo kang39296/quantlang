@@ -1,0 +1,74 @@
+[
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "precision": "fp16",
+    "split": "pilot",
+    "expected": 500,
+    "complete": 500,
+    "missing": 0
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "precision": "nf4",
+    "split": "pilot",
+    "expected": 500,
+    "complete": 500,
+    "missing": 0
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "precision": "fp16",
+    "split": "main",
+    "expected": 9695,
+    "complete": 9695,
+    "missing": 0
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "precision": "nf4",
+    "split": "main",
+    "expected": 9695,
+    "complete": 9695,
+    "missing": 0
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "precision": "fp4",
+    "split": "main",
+    "expected": 9695,
+    "complete": 9695,
+    "missing": 0
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "precision": "fp16",
+    "split": "context",
+    "expected": 9000,
+    "complete": 9000,
+    "missing": 0
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "precision": "nf4",
+    "split": "context",
+    "expected": 9000,
+    "complete": 9000,
+    "missing": 0
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "precision": "fp16",
+    "split": "paraphrase",
+    "expected": 852,
+    "complete": 852,
+    "missing": 0
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "precision": "nf4",
+    "split": "paraphrase",
+    "expected": 852,
+    "complete": 852,
+    "missing": 0
+  }
+]

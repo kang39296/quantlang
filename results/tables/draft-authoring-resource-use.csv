@@ -1,0 +1,7 @@
+run_id,model,precision,draft_protocol,pending_rows_at_start,succeeded,failed,elapsed_seconds_last_logged,generated_tokens_last_logged,peak_allocated_logged_GiB,peak_reserved_logged_GiB,sampled_physical_peak_MiB,status
+20261129T093553Z-paraphrase-draft,Qwen/Qwen2.5-3B-Instruct,fp16,v1 options-shown attempt,400,,,81.03674500621855,2574,6.328125,6.42578125,6713.0,interrupted or active; retained artifacts
+20261129T093935Z-paraphrase-draft,Qwen/Qwen2.5-3B-Instruct,fp16,draft-v2-editor-question-only,12,12.0,0.0,42.09956824965775,1297,6.328125,6.43359375,6721.0,finished authoring; human review pending
+20261129T094624Z-paraphrase-draft,Qwen/Qwen2.5-7B-Instruct,nf4,draft-v3-7b-editor-question-only,12,12.0,0.0,47.330121577717364,1258,5.824494361877441,6.271484375,6555.0,finished authoring; human review pending
+20261129T094800Z-paraphrase-draft,Qwen/Qwen2.5-7B-Instruct,nf4,draft-v3-7b-editor-question-only,388,375.0,13.0,1487.8654816960916,38159,5.824494361877441,6.271484375,6555.0,finished authoring; human review pending
+20261129T101402Z-draft-format-repair-e7c3cd,Qwen/Qwen2.5-7B-Instruct,nf4,draft-v3-format-repair-xml,13,11.0,2.0,56.234804819338024,1494,5.824494361877441,6.271484375,6555.0,finished authoring; human review pending
+20261129T101648Z-draft-format-repair-ce8aa7,Qwen/Qwen2.5-7B-Instruct,nf4,draft-v3-format-repair-native-single,2,2.0,0.0,7.031002621166408,199,5.824494361877441,6.197265625,6477.0,finished authoring; human review pending

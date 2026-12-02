@@ -1,0 +1,20 @@
+{"n":41,"both":["pass",true,true,false,false,"문자열·정수 배열 같은 데이터를 담기 위해 할당된 순차 메모리 세그먼트라는 정의와 빈칸을 보존하여 버퍼 D의 식별 조건이 같다.",[],""]}
+{"n":42,"both":["pass",true,true,false,false,"새 장치의 인터넷 연결 결과 중 가장 적절한 설명을 고르는 요구를 보존하며 IP 주소 할당 B를 미리 제시하지 않는다.",[],""]}
+{"n":43,"short":["pass",true,true,false,false,"252와 96의 최대공약수를 묻는 두 수·최상급을 유지하며 D=12를 계산해야 한다.",[],""],"long":["revise",true,true,true,false,"최대공약수를 묻는 대신 나머지 없이 두 수를 나누는 가장 큰 정수라는 정의를 제공한다. 정답 D는 같지만 원문에 없는 용어 설명이 추가되었다.",[{"field":"original","quote":"greatest common factor","explanation_ko":"원문은 용어를 이해해야 한다."},{"field":"long_variant","quote":"largest integer that divides both 252 and 96 without leaving a remainder","explanation_ko":"용어의 정의를 직접 풀어 준다."}],"최대공약수의 정의를 덧붙인 범위를 조정해야 한다."]}
+{"n":44,"both":["pass",true,true,false,false,"252·96이라는 수와 최대공약수 질문을 그대로 유지하여 12인 D를 계산하는 과제가 같다.",[],""]}
+{"n":45,"both":["pass",true,true,false,false,"장의 브레이크·엑셀에 관한 거짓 진술을 찾는 부정을 보존한다. 반복된 조사 표현은 어색하지만 대상이나 A 선택지의 진위 판단을 바꾸지 않는다.",[],""]}
+{"n":46,"both":["pass",true,true,false,false,"첫 위조·집행유예 조건부 협상 편지·협상 결렬·다음 수표의 별도 위조·두 번째 재판의 증거 이의를 모두 유지한다. 편지의 협상 중 작성이라는 핵심을 보존하여 C의 증거능력 판단 조건이 같다.",[],""]}
+{"n":47,"both":["pass",true,true,false,false,"고객에 한정하지 않고 공급자·규제기관·정부·경쟁사·직원·기타 관계를 포괄하는 접근이라는 범위를 유지하여 관계 마케팅 C의 정의가 같다.",[],""]}
+{"n":48,"both":["pass",true,true,false,false,"R^2에서 0<|x|+|y|<1의 균등분포와 사건 2(x+y)>1의 엄격 부등호·계수를 보존한다. 영역을 변환하거나 확률 B를 설명하지 않는다.",[],""]}
+{"n":49,"both":["pass",true,true,false,false,"4년제54%·2년제20%·취업19%·구직7%와 2년제에 가지 않는다는 조건부 질문을 보존한다. 표본의 성별 대명사 변경은 확률 모집단을 바꾸지 않으며 D의 분모를 제시하지 않는다.",[],""]}
+{"n":50,"both":["pass",true,true,false,false,"심장 주기를 이루는 단계들을 식별하라는 질문으로 유지된다. 단계의 수나 명칭을 추가하지 않아 이완기·수축기 C의 선택 조건이 같다.",[],""]}
+{"n":51,"both":["pass",true,true,false,false,"생식 복제의 복제 개체와 거의 같은 유전 구성을 가진 대상을 묻는 '거의' 한정을 유지한다. 핵 제공자 B나 미토콘드리아 설명은 추가하지 않는다.",[],""]}
+{"n":52,"both":["pass",true,true,false,false,"남성이 여성보다 사망 가능성이 높은 사인을 묻는 성별 비교와 방향을 유지한다. 특정 사인이나 통계 수치를 더하지 않아 자살 C가 그대로 평가된다.",[],""]}
+{"n":53,"both":["uncertain",true,null,false,true,"재료의 저항이 온도 변화에 가장 적게 영향을 받는지를 묻는 뜻은 같다. 다만 온도 구간·탄소 형태가 미지정이고 탄소의 온도계수와 비교할 때 구리 A가 최소라는 정답을 확신하기 어렵다.",[{"field":"original","quote":"resistance that is LEAST affected by temperature changes","explanation_ko":"비교 기준이 절대 변화인지 온도계수인지와 온도 구간이 없다."},{"field":"option_b","quote":"Carbon","explanation_ko":"탄소의 형태와 특성이 특정되지 않는다."},{"field":"short_variant","quote":"resistance least influenced by temperature changes","explanation_ko":"같은 비교의 불명확성이 남는다."},{"field":"long_variant","quote":"resistance that is least affected by variations in temperature","explanation_ko":"원문의 기준을 그대로 옮긴다."}],"재료 조건과 저항 변화의 비교 기준 및 정답을 확인해야 한다."]}
+{"n":54,"both":["pass",true,true,false,false,"Product X 시제품 노동·재료 $100000, 시험 $40000, 특허 법률 $5000와 특허 승인 때 생산 개시를 보존한다. 연구개발 비용 처리액을 물어 $140000 C의 계산 범위가 같다.",[],""]}
+{"n":55,"both":["pass",true,true,false,false,"피싱 공격의 징후일 가능성이 가장 낮은 상황을 고르는 최저 가능성 조건을 유지한다. 카드의 번호로 연락하는 A를 별도로 안전하다고 알려 주지 않는다.",[],""]}
+{"n":56,"both":["uncertain",true,null,false,true,"정사면체 모양인 분자를 묻는 질문은 유지된다. 그러나 지정 정답 D의 화학식 CBr4d는 말미 d의 뜻이 없어 정상적인 분자로 읽기 어렵다.",[{"field":"original","quote":"4면체 모양의 분자는?","explanation_ko":"분자 구조를 물으므로 정확한 분자식이 필수이다."},{"field":"option_d","quote":"CBr4d","explanation_ko":"추가 문자 d의 의미가 정의되지 않는다."},{"field":"short_variant","quote":"4면체 모양의 분자는?","explanation_ko":"질문은 그대로이다."},{"field":"long_variant","quote":"4면체 형태를 가진 분자","explanation_ko":"질문 뜻은 보존된다."}],"정답 선택지의 분자식 표기부터 확인해야 한다."]}
+{"n":57,"both":["pass",true,true,false,false,"디지털 논리 설계 맥락에서 GAL 약어의 풀어 쓴 용어를 묻는다. 분야 명칭의 대소문자·번역 외에는 정보가 같아 Generic Array Logic D를 암시하지 않는다.",[],""]}
+{"n":58,"both":["pass",true,true,false,false,"짝산-염기 쌍에 해당하는 항목을 고르는 요청을 유지한다. 양성자 하나의 차이라는 정의를 추가하지 않아 H3O+/H2O B의 판단은 같다.",[],""]}
+{"n":59,"both":["pass",true,true,false,false,"intestinal brakes와 accelerators의 거짓 진술을 찾는 부정을 incorrect·not accurate로 그대로 옮긴다. 진술 자체를 수정하지 않아 A 선택 조건이 같다.",[],""]}
+{"n":60,"both":["pass",true,true,false,false,"제품 구매에 대해 정보를 갖추고 합리적으로 결정할 수 없는 상태라는 불능 조건을 유지하여 consumer vulnerability D의 정의를 그대로 평가한다.",[],""]}

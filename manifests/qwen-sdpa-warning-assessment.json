@@ -1,0 +1,13 @@
+{
+  "assessed_utc": "2026-11-29T09:18:01.468166+00:00",
+  "transformers": "4.51.3",
+  "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "use_sliding_window": false,
+  "configured_window": 32768,
+  "num_hidden_layers": 36,
+  "max_window_layers": 70,
+  "max_original_input_tokens": 1595,
+  "max_context_input_tokens": 936,
+  "installed_source": "transformers/models/qwen2/modeling_qwen2.py:176-182,239-242",
+  "assessment": "Warning checks nonzero sliding_window without checking use_sliding_window. Actual attention enables it only when use_sliding_window is true and layer index >= max_window_layers. Both guards disable it here; all tested inputs also below configured window. No scoring or configuration change."
+}

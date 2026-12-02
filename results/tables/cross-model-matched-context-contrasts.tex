@@ -1,0 +1,18 @@
+\begin{tabular}{llrrrrll}
+\toprule
+model & metric & estimate & ci\_low & ci\_high & N\_ids & contrast & status \\
+\midrule
+Qwen2.5-3B-Instruct & jsd & 0.0359275 & 0.00974807 & 0.0607465 & 100 & longest minus original; templates/languages averaged within ID & secondary descriptive matched-ID validation; not a tokenizer-only contrast \\
+gemma-3-1b-it & jsd & 0.000724066 & -0.0379941 & 0.0375081 & 100 & longest minus original; templates/languages averaged within ID & secondary descriptive matched-ID validation; not a tokenizer-only contrast \\
+Gemma minus Qwen & jsd & -0.0352034 & -0.0798524 & 0.00851091 & 100 & longest minus original; templates/languages averaged within ID & secondary descriptive matched-ID validation; not a tokenizer-only contrast \\
+Qwen2.5-3B-Instruct & D & -0.60584 & -1.14059 & -0.102409 & 100 & longest minus original; templates/languages averaged within ID & secondary descriptive matched-ID validation; not a tokenizer-only contrast \\
+gemma-3-1b-it & D & 0.000419611 & -0.523944 & 0.529509 & 100 & longest minus original; templates/languages averaged within ID & secondary descriptive matched-ID validation; not a tokenizer-only contrast \\
+Gemma minus Qwen & D & 0.606259 & -0.150928 & 1.37867 & 100 & longest minus original; templates/languages averaged within ID & secondary descriptive matched-ID validation; not a tokenizer-only contrast \\
+Qwen2.5-3B-Instruct & centered\_drift & 0.0711146 & -0.0998441 & 0.232869 & 100 & longest minus original; templates/languages averaged within ID & secondary descriptive matched-ID validation; not a tokenizer-only contrast \\
+gemma-3-1b-it & centered\_drift & -0.239798 & -0.487128 & -0.0042933 & 100 & longest minus original; templates/languages averaged within ID & secondary descriptive matched-ID validation; not a tokenizer-only contrast \\
+Gemma minus Qwen & centered\_drift & -0.310913 & -0.618199 & -0.0133911 & 100 & longest minus original; templates/languages averaged within ID & secondary descriptive matched-ID validation; not a tokenizer-only contrast \\
+Qwen2.5-3B-Instruct & accuracy\_drop\_pp & 4.22222 & -1.225 & 9.66667 & 100 & longest minus original; templates/languages averaged within ID & secondary descriptive matched-ID validation; not a tokenizer-only contrast \\
+gemma-3-1b-it & accuracy\_drop\_pp & -0.777778 & -7.11111 & 5.225 & 100 & longest minus original; templates/languages averaged within ID & secondary descriptive matched-ID validation; not a tokenizer-only contrast \\
+Gemma minus Qwen & accuracy\_drop\_pp & -5 & -13.6667 & 4 & 100 & longest minus original; templates/languages averaged within ID & secondary descriptive matched-ID validation; not a tokenizer-only contrast \\
+\bottomrule
+\end{tabular}

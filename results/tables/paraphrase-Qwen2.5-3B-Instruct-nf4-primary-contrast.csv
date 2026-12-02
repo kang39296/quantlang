@@ -1,0 +1,5 @@
+language,contrast,metric,estimate,ci_low,ci_high,N_ids,N_rows,inference,p_raw,analysis_role
+pooled,long_minus_short,jsd,0.01358656645517442,-0.007316245640692648,0.03499029058551251,142,284,marginal paired ID-bootstrap CI; original/language contrasts descriptive,0.22488755622188905,declared JSD contrast; exploratory AI-reviewed amendment
+pooled,long_minus_short,D,0.06696117427987112,-0.1808064625296794,0.3078974144559511,142,284,marginal paired ID-bootstrap CI; original/language contrasts descriptive,0.6196901549225388,secondary signed degradation / drift contrast
+pooled,long_minus_short,centered_drift,0.06000899429052648,-0.07753619284592045,0.205585520824706,142,284,marginal paired ID-bootstrap CI; original/language contrasts descriptive,0.4012993503248376,secondary signed degradation / drift contrast
+pooled,long_minus_short,accuracy_drop_pp,0.352112676056338,-4.225352112676056,4.577464788732394,142,284,marginal paired ID-bootstrap CI; original/language contrasts descriptive,0.8620689655172413,secondary signed degradation / drift contrast

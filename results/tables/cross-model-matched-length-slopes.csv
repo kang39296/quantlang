@@ -1,0 +1,4 @@
+model,estimate_per_doubling,ci_low,ci_high,N_ids,status
+Qwen2.5-3B-Instruct,0.04364943765681853,-0.03445169249880454,0.11954037126256481,500,secondary descriptive matched-ID bootstrap; model size/training/coverage also differ
+gemma-3-1b-it,0.019246646411104233,-0.09289580970222423,0.12635169249061803,500,secondary descriptive matched-ID bootstrap; model size/training/coverage also differ
+Gemma minus Qwen,-0.024402791245714296,-0.16033581575240521,0.1114100375233558,500,paired question-ID slope-difference CI; not a pure tokenizer effect

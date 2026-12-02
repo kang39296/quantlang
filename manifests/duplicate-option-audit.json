@@ -1,0 +1,386 @@
+{
+  "timing": "After primary freeze and FP16 main completion, before inspecting any main paired outcomes",
+  "trigger": "Deterministic five-ID translation inspection revealed ko college_medicine/test/61 options C and D both I와 IV",
+  "rule": "Any exact duplicate among options after Unicode NFKC, whitespace collapse, strip and casefold, in any selected language",
+  "source": "Aligned dataset text only; no logits, accuracy or sensitivity accessed",
+  "primary_policy": "Retain all frozen primary IDs; no reordering/correction or inference repetition",
+  "sensitivity_policy": "Secondary original-input FE analysis excludes all flagged IDs symmetrically across languages/precisions; report as post-freeze textual QC",
+  "flagged_ids": [
+    "business_ethics/test/2",
+    "business_ethics/test/83",
+    "college_biology/test/9",
+    "college_computer_science/test/82",
+    "college_mathematics/test/91",
+    "college_medicine/test/61",
+    "electrical_engineering/test/114",
+    "elementary_mathematics/test/336",
+    "formal_logic/test/101",
+    "high_school_biology/test/300",
+    "high_school_microeconomics/test/59",
+    "marketing/test/31",
+    "miscellaneous/test/473",
+    "sociology/test/197"
+  ],
+  "N_flagged": 14,
+  "N_main_flagged": 14,
+  "N_pilot_flagged": 0,
+  "details": [
+    {
+      "sample_id": "business_ethics/test/2",
+      "language": "en",
+      "duplicate_labels": "AB",
+      "option_text": "Employee rights",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "en",
+      "duplicate_labels": "AB",
+      "option_text": "bb × bb",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "en",
+      "duplicate_labels": "AC",
+      "option_text": "bb × bb",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "en",
+      "duplicate_labels": "AD",
+      "option_text": "bb × bb",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "en",
+      "duplicate_labels": "BC",
+      "option_text": "Bb × Bb",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "en",
+      "duplicate_labels": "BD",
+      "option_text": "Bb × Bb",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "en",
+      "duplicate_labels": "CD",
+      "option_text": "Bb × bb",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "sociology/test/197",
+      "language": "en",
+      "duplicate_labels": "CD",
+      "option_text": "debt repayments with interest can be greater than the amount of money received",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "business_ethics/test/2",
+      "language": "ko",
+      "duplicate_labels": "AB",
+      "option_text": "직원의 권리",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "college_biology/test/9",
+      "language": "ko",
+      "duplicate_labels": "AB",
+      "option_text": "숙주 세포의 전사 기계를 파괴",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "college_medicine/test/61",
+      "language": "ko",
+      "duplicate_labels": "CD",
+      "option_text": "I와 IV",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "formal_logic/test/101",
+      "language": "ko",
+      "duplicate_labels": "CD",
+      "option_text": "낸시나 마빈 중 한 명은 직장에 있습니다. 모든 변호사가 저녁을 먹으러 가면 그들은 직장에 없습니다. 낸시는 변호사이고 저녁을 먹으러 갑니다. 그래서 모두 직장에 있는 것은 아닙니다.",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "ko",
+      "duplicate_labels": "AB",
+      "option_text": "bb × bb",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "ko",
+      "duplicate_labels": "AC",
+      "option_text": "bb × bb",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "ko",
+      "duplicate_labels": "AD",
+      "option_text": "bb × bb",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "ko",
+      "duplicate_labels": "BC",
+      "option_text": "Bb × Bb",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "ko",
+      "duplicate_labels": "BD",
+      "option_text": "Bb × Bb",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "ko",
+      "duplicate_labels": "CD",
+      "option_text": "Bb × bb",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_microeconomics/test/59",
+      "language": "ko",
+      "duplicate_labels": "BD",
+      "option_text": "I 및 III",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "sociology/test/197",
+      "language": "ko",
+      "duplicate_labels": "CD",
+      "option_text": "이자를 포함한 부채 상환이 받은 금액보다 클 수 있다",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "business_ethics/test/2",
+      "language": "vi",
+      "duplicate_labels": "AB",
+      "option_text": "Quyền của nhân viên",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "college_computer_science/test/82",
+      "language": "vi",
+      "duplicate_labels": "AB",
+      "option_text": "chỉ I",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "vi",
+      "duplicate_labels": "AB",
+      "option_text": "bb × bb",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "vi",
+      "duplicate_labels": "AC",
+      "option_text": "bb × bb",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "vi",
+      "duplicate_labels": "AD",
+      "option_text": "bb × bb",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "vi",
+      "duplicate_labels": "BC",
+      "option_text": "Bb × Bb",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "vi",
+      "duplicate_labels": "BD",
+      "option_text": "Bb × Bb",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "vi",
+      "duplicate_labels": "CD",
+      "option_text": "Bb × bb",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "sociology/test/197",
+      "language": "vi",
+      "duplicate_labels": "CD",
+      "option_text": "số tiền trả nợ kèm lãi có thể lớn hơn số tiền nhận được",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "business_ethics/test/2",
+      "language": "zh",
+      "duplicate_labels": "AB",
+      "option_text": "员工权益",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "electrical_engineering/test/114",
+      "language": "zh",
+      "duplicate_labels": "AB",
+      "option_text": "电压源",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "elementary_mathematics/test/336",
+      "language": "zh",
+      "duplicate_labels": "CD",
+      "option_text": "第三象限",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "zh",
+      "duplicate_labels": "AB",
+      "option_text": "bb × bb",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "zh",
+      "duplicate_labels": "AC",
+      "option_text": "bb × bb",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "zh",
+      "duplicate_labels": "AD",
+      "option_text": "bb × bb",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "zh",
+      "duplicate_labels": "BC",
+      "option_text": "Bb × Bb",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "zh",
+      "duplicate_labels": "BD",
+      "option_text": "Bb × Bb",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "zh",
+      "duplicate_labels": "CD",
+      "option_text": "Bb × bb",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "miscellaneous/test/473",
+      "language": "zh",
+      "duplicate_labels": "CD",
+      "option_text": "解释为什么有些读者认为科幻小说是危险的",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "sociology/test/197",
+      "language": "zh",
+      "duplicate_labels": "CD",
+      "option_text": "连本带利的偿债金额可能大于收到的金额",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "business_ethics/test/2",
+      "language": "es",
+      "duplicate_labels": "AB",
+      "option_text": "Derechos de los empleados",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "business_ethics/test/83",
+      "language": "es",
+      "duplicate_labels": "AC",
+      "option_text": "Revitalizante",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "college_mathematics/test/91",
+      "language": "es",
+      "duplicate_labels": "AB",
+      "option_text": "yo solo",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "es",
+      "duplicate_labels": "AB",
+      "option_text": "bb × bb",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "es",
+      "duplicate_labels": "AC",
+      "option_text": "bb × bb",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "es",
+      "duplicate_labels": "AD",
+      "option_text": "bb × bb",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "es",
+      "duplicate_labels": "BC",
+      "option_text": "Bb × Bb",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "es",
+      "duplicate_labels": "BD",
+      "option_text": "Bb × Bb",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "high_school_biology/test/300",
+      "language": "es",
+      "duplicate_labels": "CD",
+      "option_text": "Bb × bb",
+      "gold_is_duplicate": false
+    },
+    {
+      "sample_id": "marketing/test/31",
+      "language": "es",
+      "duplicate_labels": "AD",
+      "option_text": "Publicidad.",
+      "gold_is_duplicate": true
+    },
+    {
+      "sample_id": "sociology/test/197",
+      "language": "es",
+      "duplicate_labels": "CD",
+      "option_text": "Los pagos de la deuda con intereses pueden ser mayores que la cantidad de dinero recibida.",
+      "gold_is_duplicate": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "review_evidence_replayed": true,
+  "exact_frozen_prompts_reconstructed": true,
+  "all400_source_human_nonvariant_fields_preserved": true,
+  "human_approval_values_remain_blank": true,
+  "included_ids": 142,
+  "excluded_ids": 58,
+  "complete_condition_instances": 60789,
+  "unique_stored_inference": 58265,
+  "all_coverage_missing": 0,
+  "main_protocol_digest_unchanged": true,
+  "figure_exports": {
+    "png": 49,
+    "pdf": 49,
+    "svg": 49
+  },
+  "report_local_links_valid": true,
+  "inference_repeated_for_reporting": false
+}

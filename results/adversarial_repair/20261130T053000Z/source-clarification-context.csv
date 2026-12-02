@@ -1,0 +1,5 @@
+sample_id,language,question,option_a,option_b,option_c,option_d,answer,dataset_revision
+high_school_biology/test/302,en,"In the process of generating ATP, hydrogen ions (H+, or protons) are transported across the inner mitochondrial membrane and the thylakoid membrane by a proton pump (an ATPase). You would expect to find similar proton pumps in the plasma membranes of",bacteria,mammalian muscle cells,mammalian nerve cells,plants and fungi,A,0e619dbeb34206cd48705a1a0ea7fb21cae09993
+professional_psychology/test/212,en,Which of the following training methods will develop 2 response most resistant to extinction,Partial reinforcement,Large magnitude reinforcement,Mild punishment for each failure to respond,Reinforcement on every trial,A,0e619dbeb34206cd48705a1a0ea7fb21cae09993
+high_school_biology/test/302,ko,"ATP, 수소이온(H+ 또는 양성자)이 양성자 펌프에 의해 미토콘드리아 내막 및 틸라코이드 막을 가로질러 수송됩니다. 다음의 혈장막에서도 유사한 양성자 펌프를 볼 수 있습니다.",세균,포유류 근육 세포,포유류 신경 세포,식물과 균류,A,0e619dbeb34206cd48705a1a0ea7fb21cae09993
+professional_psychology/test/212,ko,다음 중 소멸에 가장 저항적인 2가지 반응이 발생하는 훈련 방법은,부분 강화,대규모 강화,각 반응 실패에 대한 약한 처벌,모든 시도에서 강화,A,0e619dbeb34206cd48705a1a0ea7fb21cae09993

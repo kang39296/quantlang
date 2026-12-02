@@ -1,0 +1,85 @@
+# Local Python environments, caches and build products
+.venv/
+venv/
+env/
+.cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Credentials and machine-local application state
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.aws/
+.ssh/
+.codex/
+.agents/
+.netrc
+.git-credentials
+token
+stored_tokens
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Model weights and downloaded datasets; use the pinned revisions to fetch them
+/models/
+/checkpoints/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.gguf
+/data/
+/manifests/prompts-*.parquet
+
+# Large/reconstructible scoring outputs and local execution logs
+/results/raw/
+/results/processed/*.parquet
+/results/logs/
+/results/paraphrase_drafts/
+/results/paraphrase_ai_cross_review/*/report-before-final-ai-review/
+
+# Host-specific inventories, download receipts and superseded worklists
+/manifests/environment*.json
+/manifests/downloaded-*.json
+/manifests/gemma-authenticated-access.json
+/manifests/source-hashes.json
+/manifests/source-history/
+/manifests/archive/
+
+# Optional generated report files
+/paper/
+
+# Editor files, OS metadata and incomplete writes
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.tmp
+*.partial
+*.part
+*.log
+
+# Keep source/configs/tests, final review evidence, aggregate JSON, CSV/LaTeX
+# result tables and PDF/SVG/PNG figures tracked.

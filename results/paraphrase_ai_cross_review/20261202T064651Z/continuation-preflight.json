@@ -1,0 +1,25 @@
+{
+  "gpu_read_only_observation": {
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "driver_version": "535.309.01",
+    "memory_total_MiB": 8188,
+    "memory_free_MiB": 7931,
+    "memory_used_MiB": 8,
+    "temperature_C": 37,
+    "other_compute_processes": [],
+    "source": "Actual nvidia-smi tool output at continuation preflight"
+  },
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  916G  583G  287G  67% /home/cg-tuf/quantlang\n",
+  "memory": "               total        used        free      shared  buff/cache   available\nMem:            30Gi       4.3Gi        20Gi        82Mi       5.6Gi        25Gi\nSwap:          2.0Gi          0B       2.0Gi\n",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "executable": "/home/cg-tuf/quantlang/.venv/bin/python",
+  "packages": {
+    "torch": "2.5.1+cu121",
+    "transformers": "4.51.3",
+    "bitsandbytes": "0.45.5",
+    "accelerate": "1.6.0",
+    "numpy": "2.2.5",
+    "huggingface-hub": "0.30.2"
+  },
+  "system_driver_or_environment_changed": false
+}

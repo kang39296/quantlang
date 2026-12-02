@@ -1,0 +1,21 @@
+{
+  "prepared_utc": "2026-11-29T09:42:30.270495+00:00",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "task": "Unreviewed paraphrase authoring only; never core outcome evaluation",
+  "reason": "3B draft spot checks returned answers or added numbered statements despite editing instructions",
+  "total_parameters": 7615616512,
+  "NF4_linear_weight_parameters": 6525288448,
+  "estimated_weight_bytes": 5851130880,
+  "activation_KV_safety_bytes": 1073741824,
+  "required_budget_bytes": 6924872704,
+  "initial_GPU_free_bytes": 8215527424,
+  "estimated_checkpoint_download_bytes": 15231271888,
+  "disk_free_bytes_before_download": 322873020416,
+  "precision": "nf4",
+  "compute_dtype": "float16",
+  "double_quant": false,
+  "access": "Public official repository, token=False; existing credential not used",
+  "license": "Apache-2.0 (official card)",
+  "human_review_still_required": true
+}

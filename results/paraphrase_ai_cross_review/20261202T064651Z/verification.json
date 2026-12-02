@@ -1,0 +1,30 @@
+{
+  "adjudications": 151,
+  "checks": "exact coverage, dataset/source immutability, raw/parsed equality, role separation, current hashes, quotes, boolean/pass flags, round limit, issue closures, paired inclusion",
+  "edits": 58,
+  "exclusion_counts": {
+    "paired_language_exclusion": 28,
+    "reviewer_uncertainty": 4,
+    "source_ambiguity": 84
+  },
+  "followup_row_judgments": 116,
+  "human_approval_fields_modified": false,
+  "human_validated": false,
+  "initial_row_judgments": 800,
+  "initial_variant_judgments": 1600,
+  "issue_status_counts": {
+    "open": 178,
+    "resolved": 77
+  },
+  "n_excluded_ids": 58,
+  "n_included_ids": 142,
+  "original_ids": 200,
+  "protocol_version": "paraphrase-ai-cross-review-v1",
+  "review_type": "ai_cross_review",
+  "row_status_counts": {
+    "ai_eligible": 312,
+    "ai_ineligible": 88
+  },
+  "source_rows": 400,
+  "total_row_judgments": 916
+}

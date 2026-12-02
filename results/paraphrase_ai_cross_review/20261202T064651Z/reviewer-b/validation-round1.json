@@ -1,0 +1,40 @@
+{
+  "reviewer_id": "/root/paraphrase_cross_reviewer_b",
+  "round": 1,
+  "input_rows": 56,
+  "reviewed_rows": 56,
+  "reviewed_variants": 112,
+  "complete": true,
+  "verdict_counts": {
+    "pass": 107,
+    "revise": 1,
+    "reject": 0,
+    "uncertain": 4
+  },
+  "side_verdict_counts": {
+    "short": {
+      "pass": 53,
+      "revise": 1,
+      "reject": 0,
+      "uncertain": 2
+    },
+    "long": {
+      "pass": 54,
+      "revise": 0,
+      "reject": 0,
+      "uncertain": 2
+    }
+  },
+  "raw_parts": 3,
+  "raw_complete_objects": true,
+  "raw_matches_structured": true,
+  "evidence_quotes_checked": 228,
+  "hashes_match_input": true,
+  "unique_review_ids": 56,
+  "unique_sample_language_keys": 56,
+  "all_schema_and_boolean_checks_passed": true,
+  "out_of_scope_project_access": false,
+  "external_access_this_round": false,
+  "scope_ko": "제공된 round1 지시와 배정 round1 입력 및 자신의 파일만 접근하였다. 다른 검토 결과·편집 장부·연구 결과는 읽지 않았다.",
+  "raw_note_ko": "실제로 작성한 완전한 판정 JSON 객체를 raw에 먼저 보존한 뒤 동일 내용을 누적했다. 서비스 전송 전문·숨은 추론을 보존했다는 뜻이 아니다."
+}

@@ -1,0 +1,70 @@
+{
+  "protocol_version": "quantlang-v1",
+  "seed": 42,
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "dataset_revision": "0e619dbeb34206cd48705a1a0ea7fb21cae09993",
+  "split_hash": "0d277084ce0351f6a908d604c424b3542b4c34da661ef6316a173deed7e199a5",
+  "batch_size": 1,
+  "precision": [
+    "fp16",
+    "nf4"
+  ],
+  "validation_quantizer": "fp4",
+  "double_quant": false,
+  "compute_dtype": "float16",
+  "attention": "sdpa",
+  "use_cache": false,
+  "candidate_scoring": "single_token_A_B_C_D_no_leading_space",
+  "context_targets": [
+    32,
+    64,
+    128
+  ],
+  "context_families": 3,
+  "context_languages": [
+    "en",
+    "ko",
+    "vi"
+  ],
+  "context_text_hash": "ea6f1d85962bfda434eaf6c9f8d133bc68bea2dbe827e749af15b2e298624258",
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 42,
+  "primary_outcome": "jsd",
+  "secondary_signed_outcomes": [
+    "D",
+    "accuracy_drop_pp"
+  ],
+  "robustness_outcome": "centered_drift",
+  "FE_specifications": {
+    "A": "ID + language",
+    "B": "A + log(tokens)",
+    "C": "A + signed FP16 margin",
+    "D": "A + log(tokens) + signed FP16 margin"
+  },
+  "main_tests": [
+    "NF4 FE-D JSD length coefficient",
+    "NF4 context+128 minus original JSD averaged over 3 languages and 3 families",
+    "paraphrase long minus short JSD (pending human review)"
+  ],
+  "holm_policy": "Primary NF4 family size 3, pending human-review test represented by p=1, no inference for pending test. FP4 slope validation separate family. Language-vs-English family four contrasts per outcome/quantizer.",
+  "secondary_tests": "D, accuracy and centered drift; descriptive CIs; exact McNemar with Holm within language family",
+  "margin_bin_edges": [
+    "-inf",
+    -2,
+    -1,
+    -0.5,
+    0,
+    0.5,
+    1,
+    2,
+    "inf"
+  ],
+  "matching_ratio": [
+    0.9,
+    1.1
+  ],
+  "paraphrase_status": "draft creation and human approval pending; en/ko only",
+  "second_family_status": "Gemma 4B/1B inaccessible HTTP401; Qwen FP4 substitute robustness, not cross-family evidence",
+  "stopping": "complete manifest, never outcome/significance based; interrupted runs remain incomplete"
+}

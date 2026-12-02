@@ -1,0 +1,21 @@
+sample_id,language,duplicate_labels,option_text,gold_is_duplicate
+business_ethics/test/2,en,AB,Employee rights,False
+sociology/test/197,en,CD,debt repayments with interest can be greater than the amount of money received,True
+business_ethics/test/2,ko,AB,직원의 권리,False
+college_biology/test/9,ko,AB,숙주 세포의 전사 기계를 파괴,False
+college_medicine/test/61,ko,CD,I와 IV,True
+formal_logic/test/101,ko,CD,낸시나 마빈 중 한 명은 직장에 있습니다. 모든 변호사가 저녁을 먹으러 가면 그들은 직장에 없습니다. 낸시는 변호사이고 저녁을 먹으러 갑니다. 그래서 모두 직장에 있는 것은 아닙니다.,False
+high_school_microeconomics/test/59,ko,BD,I 및 III,True
+sociology/test/197,ko,CD,이자를 포함한 부채 상환이 받은 금액보다 클 수 있다,True
+business_ethics/test/2,vi,AB,Quyền của nhân viên,False
+college_computer_science/test/82,vi,AB,chỉ I,False
+sociology/test/197,vi,CD,số tiền trả nợ kèm lãi có thể lớn hơn số tiền nhận được,True
+business_ethics/test/2,zh,AB,员工权益,False
+electrical_engineering/test/114,zh,AB,电压源,False
+elementary_mathematics/test/336,zh,CD,第三象限,False
+miscellaneous/test/473,zh,CD,解释为什么有些读者认为科幻小说是危险的,False
+sociology/test/197,zh,CD,连本带利的偿债金额可能大于收到的金额,True
+business_ethics/test/2,es,AB,Derechos de los empleados,False
+business_ethics/test/83,es,AC,Revitalizante,False
+marketing/test/31,es,AD,Publicidad.,True
+sociology/test/197,es,CD,Los pagos de la deuda con intereses pueden ser mayores que la cantidad de dinero recibida.,True

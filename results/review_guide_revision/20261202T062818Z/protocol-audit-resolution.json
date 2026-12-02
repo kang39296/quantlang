@@ -1,0 +1,60 @@
+{
+  "scope": "Independent review of guidance only; not item judgments",
+  "agents": [
+    "/root/audit_ai_review_protocol_a",
+    "/root/audit_ai_review_protocol_b"
+  ],
+  "read_only_agents": true,
+  "findings": [
+    {
+      "reviewers": [
+        "/root/audit_ai_review_protocol_a",
+        "/root/audit_ai_review_protocol_b"
+      ],
+      "issue": "Reviewer/edit author role provenance and self-approval ambiguity",
+      "resolution": "A/B read-only; C/editor authors text; author/editor IDs; disjoint final reviewers; no reviewer replacement to avoid negatives"
+    },
+    {
+      "reviewers": [
+        "/root/audit_ai_review_protocol_a"
+      ],
+      "issue": "Earlier substantive issues could disappear behind later passes",
+      "resolution": "Issue ledger with discovery/final hashes, explicit evidence-based closure, no inclusion with an open issue"
+    },
+    {
+      "reviewers": [
+        "/root/audit_ai_review_protocol_a"
+      ],
+      "issue": "Review/evidence/final-decision schema underspecified",
+      "resolution": "Strict boolean/null fields, evidence field/quote/explanation including source options/gold, raw record references and exclusion codes defined"
+    },
+    {
+      "reviewers": [
+        "/root/audit_ai_review_protocol_a"
+      ],
+      "issue": "Unchanged-text reassessments could evade round budget",
+      "resolution": "All substantive reassessments count toward rounds1/2; format-only recovery cannot change judgments"
+    },
+    {
+      "reviewers": [
+        "/root/audit_ai_review_protocol_b"
+      ],
+      "issue": "Coordinator guide reveals withheld issues and inherited parent context",
+      "resolution": "Separate sanitized reviewer instructions; fork_turns=none; save actual starts; never send whole coordinator guide to initial reviewers"
+    },
+    {
+      "reviewers": [
+        "/root/audit_ai_review_protocol_b"
+      ],
+      "issue": "Adjudication and edit history could contaminate reassessment",
+      "resolution": "Current sanitized inputs only in every round; C opinions and histories withheld"
+    },
+    {
+      "reviewers": [
+        "/root/audit_ai_review_protocol_b"
+      ],
+      "issue": "Evidence requirements could omit excluded rows or raw initial reviews",
+      "resolution": "Mandatory800 initial row reviews and1600 variant judgments including excluded rows, raw outputs/all performed rounds and file hashes"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+metric,estimate,ci_low,ci_high,N_ids,N_rows,p_raw,contrast
+jsd,0.013232277042141678,-0.0017626660692239531,0.028643649369766194,300,2700,0.08845577211394302,longest_minus_original; mean families and en/ko/vi within ID
+D,-0.6121664060474653,-0.881894953687659,-0.36149760121966756,300,2700,0.0004997501249375312,longest_minus_original; mean families and en/ko/vi within ID
+centered_drift,0.0031406768776893537,-0.09518124957125776,0.10503242553422931,300,2700,0.9585207396301849,longest_minus_original; mean families and en/ko/vi within ID
+accuracy_drop_pp,0.3703703703703701,-2.777777777777778,3.51944444444444,300,2700,0.8295852073963018,longest_minus_original; mean families and en/ko/vi within ID

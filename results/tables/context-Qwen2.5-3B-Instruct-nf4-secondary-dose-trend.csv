@@ -1,0 +1,13 @@
+language,metric,estimate,ci_low,ci_high,N_ids,N_rows,units
+en,D,-0.41109049384369484,-0.6159313575152706,-0.21312899245862565,300,900,mean within-ID/template linear outcome slope per 100 actual added tokens; secondary descriptive
+en,accuracy_drop_pp,-0.1551911297486178,-3.696241488106005,3.474104650775334,300,900,mean within-ID/template linear outcome slope per 100 actual added tokens; secondary descriptive
+en,centered_drift,0.0063348935264900125,-0.09285353799690774,0.10952029293002474,300,900,mean within-ID/template linear outcome slope per 100 actual added tokens; secondary descriptive
+en,jsd,0.019527743868156026,0.004405673310447129,0.0347653364884386,300,900,mean within-ID/template linear outcome slope per 100 actual added tokens; secondary descriptive
+ko,D,-0.18545971865143612,-0.4592197018603495,0.07389321135683637,300,900,mean within-ID/template linear outcome slope per 100 actual added tokens; secondary descriptive
+ko,accuracy_drop_pp,1.0587562666331312,-2.650970664820298,4.911798972680823,300,900,mean within-ID/template linear outcome slope per 100 actual added tokens; secondary descriptive
+ko,centered_drift,-0.058631125971216065,-0.17929678344885405,0.06700208895354201,300,900,mean within-ID/template linear outcome slope per 100 actual added tokens; secondary descriptive
+ko,jsd,-0.005389987845621994,-0.02427568139797188,0.015140304080362254,300,900,mean within-ID/template linear outcome slope per 100 actual added tokens; secondary descriptive
+vi,D,-0.6709482189429378,-0.9782403854304874,-0.3684261083078919,300,900,mean within-ID/template linear outcome slope per 100 actual added tokens; secondary descriptive
+vi,accuracy_drop_pp,-0.6801680936196054,-4.540667744095975,3.0830194755401026,300,900,mean within-ID/template linear outcome slope per 100 actual added tokens; secondary descriptive
+vi,centered_drift,0.019328263043399414,-0.09522937062311145,0.13993444393614904,300,900,mean within-ID/template linear outcome slope per 100 actual added tokens; secondary descriptive
+vi,jsd,0.008217187896110877,-0.009263447615350532,0.025884407603847324,300,900,mean within-ID/template linear outcome slope per 100 actual added tokens; secondary descriptive

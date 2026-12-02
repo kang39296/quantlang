@@ -1,0 +1,11 @@
+\begin{tabular}{lllrrrrr}
+\toprule
+model & precision & status & N\_pilot\_prompts & max\_full\_vs\_final\_logit\_difference & latest\_batch\_vs\_single\_max\_logit\_difference & latest\_batch\_diagnostic\_passed & actual\_experiment\_batch\_size \\
+\midrule
+Qwen/Qwen2.5-3B-Instruct & fp16 & passed\_single\_item\_path & 7 & 0 & 0.0625 & True & 1 \\
+Qwen/Qwen2.5-3B-Instruct & fp4 & passed\_single\_item\_path & 7 & 0 & 0.125 & False & 1 \\
+Qwen/Qwen2.5-3B-Instruct & nf4 & passed\_single\_item\_path & 7 & 0 & 0.0625 & True & 1 \\
+google/gemma-3-1b-it & fp16 & passed\_single\_item\_path & 7 & 0 & 0.09375 & False & 1 \\
+google/gemma-3-1b-it & nf4 & passed\_single\_item\_path & 7 & 0 & 0.0625 & True & 1 \\
+\bottomrule
+\end{tabular}

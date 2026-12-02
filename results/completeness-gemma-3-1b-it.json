@@ -1,0 +1,34 @@
+[
+  {
+    "model": "google/gemma-3-1b-it",
+    "precision": "fp16",
+    "split": "second",
+    "expected": 2500,
+    "complete": 2500,
+    "missing": 0
+  },
+  {
+    "model": "google/gemma-3-1b-it",
+    "precision": "nf4",
+    "split": "second",
+    "expected": 2500,
+    "complete": 2500,
+    "missing": 0
+  },
+  {
+    "model": "google/gemma-3-1b-it",
+    "precision": "fp16",
+    "split": "second_context",
+    "expected": 3000,
+    "complete": 3000,
+    "missing": 0
+  },
+  {
+    "model": "google/gemma-3-1b-it",
+    "precision": "nf4",
+    "split": "second_context",
+    "expected": 3000,
+    "complete": 3000,
+    "missing": 0
+  }
+]

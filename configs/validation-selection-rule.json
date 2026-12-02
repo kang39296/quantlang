@@ -1,0 +1,13 @@
+{
+  "protocol_version": "quantlang-v1",
+  "timing": "Written after user authorized existing HF credentials, before inspecting any paired Qwen main outcomes",
+  "authorization": "2026-11-29 explicit chat approval for existing HF credentials, official access/download only",
+  "target": "google/gemma-3-4b-it",
+  "fallback": "google/gemma-3-1b-it",
+  "rule": "Choose based only on authenticated config access and unquantized text-parameter memory estimate. Require FP16 weights plus 512MiB activation safety to fit initial unloaded GPU free memory. If 4B exceeds this, choose predeclared 1B. Do not use task accuracy or quantization effects for model selection.",
+  "original_ids": "frozen splits.second: subject-stratified 500 IDs, all five languages",
+  "context_ids": "frozen splits.second_context: 100 IDs, en/ko/vi, reuse identical Qwen context texts, measure tokenizer-specific actual lengths",
+  "reference": "FP16 of identical revision; NF4 compute FP16, no double quantization, SDPA, batch1, use_cache false",
+  "scope": "Second family and Qwen FP4 validation, time permitting; unexecuted stages remain explicit",
+  "primary_sample_policy": "Do not alter Qwen main or context manifests/configuration"
+}

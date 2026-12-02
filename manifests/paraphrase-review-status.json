@@ -1,0 +1,72 @@
+{
+  "updated_client_date": "2026-12-02",
+  "review_mode": "independent_ai_cross_review_completed",
+  "human_review_available": false,
+  "source": "User reports human reviewers unavailable and requests a guide for agent cross-verification",
+  "languages": [
+    "en",
+    "ko"
+  ],
+  "expected_ids": 200,
+  "expected_rows": 400,
+  "reviewers_per_row": 2,
+  "adjudicator": "third agent; no majority override",
+  "reviewer_identity": {
+    "a": "/root/paraphrase_cross_reviewer_a",
+    "b": "/root/paraphrase_cross_reviewer_b"
+  },
+  "approved": false,
+  "review_complete": true,
+  "experiment_3b_status": "complete; exploratory AI-reviewed amendment without human semantic validation",
+  "evidence_class": "exploratory supporting evidence; no human validation",
+  "guide": "manifests/PARAPHRASE_REVIEW_GUIDE_KO.md",
+  "execution_guard": "Frozen evidence and exact prompt/token identity validated at both inference and analysis;114 tests passed",
+  "previous_status_archive": "manifests/archive/review-guides-before-ai-only-20261202T062818Z/paraphrase-review-status.json",
+  "run": "results/paraphrase_ai_cross_review/20261202T064651Z",
+  "initial_review_complete": true,
+  "initial_row_reviews": 800,
+  "initial_variant_reviews": 1600,
+  "adjudication_rows": 142,
+  "ai_evidence_frozen": true,
+  "human_validated": false,
+  "approved_field_meaning": "No human approval; AI evidence is separate",
+  "final_verification": {
+    "adjudications": 151,
+    "checks": "exact coverage, dataset/source immutability, raw/parsed equality, role separation, current hashes, quotes, boolean/pass flags, round limit, issue closures, paired inclusion",
+    "edits": 58,
+    "exclusion_counts": {
+      "paired_language_exclusion": 28,
+      "reviewer_uncertainty": 4,
+      "source_ambiguity": 84
+    },
+    "followup_row_judgments": 116,
+    "human_approval_fields_modified": false,
+    "human_validated": false,
+    "initial_row_judgments": 800,
+    "initial_variant_judgments": 1600,
+    "issue_status_counts": {
+      "open": 178,
+      "resolved": 77
+    },
+    "n_excluded_ids": 58,
+    "n_included_ids": 142,
+    "original_ids": 200,
+    "protocol_version": "paraphrase-ai-cross-review-v1",
+    "review_type": "ai_cross_review",
+    "row_status_counts": {
+      "ai_eligible": 312,
+      "ai_ineligible": 88
+    },
+    "source_rows": 400,
+    "total_row_judgments": 916
+  },
+  "evidence_manifest": "manifests/paraphrase-ai-review.json",
+  "inference_coverage": {
+    "fp16": 852,
+    "nf4": 852,
+    "missing": 0,
+    "new_inference_rows": 1136,
+    "reused_original_instances": 568
+  },
+  "run_logs": "results/logs/paraphrase-20261202T074652Z"
+}

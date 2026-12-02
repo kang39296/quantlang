@@ -1,0 +1,73 @@
+{
+  "protocol_version": "paraphrase-ai-cross-review-v1",
+  "review_type": "ai_cross_review",
+  "human_validated": false,
+  "expected_rows": 400,
+  "expected_ids": 200,
+  "languages": [
+    "en",
+    "ko"
+  ],
+  "reviewers_per_row": 2,
+  "max_followup_rounds": 2,
+  "selection_rule": "include ID only when en/ko both have current dual pass and zero open issues; no replacements; no outcome/length-target filtering",
+  "evidence_class": "exploratory supporting evidence",
+  "holm_family_size": 3,
+  "initial_input_orders": {
+    "a": 20261202,
+    "b": 20261203
+  },
+  "source_sha256": "03ee5d37b51ca25de4b2523c04173e43b882fa7b4d4b871d7c901ce41e2f2089",
+  "dataset_revision": "0e619dbeb34206cd48705a1a0ea7fb21cae09993",
+  "guide_sha256": "facd43e86c3ccc708d31ba6502476b2069016136f613bd96f0dd1b0b666b1084",
+  "reviewer_instructions_sha256": "0fe9c87ccdb62daaf9bf3d334fa88231f1866b18d1d1a479ad9571c8371b2892",
+  "roles": {
+    "a": {
+      "agent_id": "/root/paraphrase_cross_reviewer_a",
+      "role": "independent reviewer",
+      "fork_turns": "none",
+      "start_message": "start-reviewer-a.txt",
+      "model_checkpoint": "unavailable",
+      "conversation_id": "unavailable",
+      "raw_formats": {
+        "0": "compact-indexed-v1",
+        "1": "full-json-v1",
+        "2": "full-json-v1"
+      }
+    },
+    "b": {
+      "agent_id": "/root/paraphrase_cross_reviewer_b",
+      "role": "independent reviewer",
+      "fork_turns": "none",
+      "start_message": "start-reviewer-b.txt",
+      "model_checkpoint": "unavailable",
+      "conversation_id": "unavailable",
+      "raw_formats": {
+        "0": "full-json-v1",
+        "1": "full-json-v1",
+        "2": "full-json-v1"
+      }
+    },
+    "c": {
+      "agent_id": "/root/paraphrase_cross_adjudicator_c",
+      "role": "independent adjudicator and wording editor; not a final reviewer",
+      "fork_turns": "none",
+      "start_message": "start-adjudicator-c.txt",
+      "model_checkpoint": "unavailable",
+      "conversation_id": "unavailable"
+    }
+  },
+  "access_boundary": "Separate fresh conversation contexts and explicit read restrictions; shared filesystem not access-isolated",
+  "checkpoint_identifiers": "unavailable unless tool reports one; do not infer service checkpoint",
+  "raw_response_definition": "Agent-authored judgment JSON saved before parsing; full service transport and hidden reasoning unavailable",
+  "started_utc": "2026-12-02T06:46:51Z",
+  "source_author_ids": [
+    "local/Qwen/Qwen2.5-7B-Instruct",
+    "/root",
+    "/root/adversarial_paraphrases_1",
+    "/root/adversarial_paraphrases_2",
+    "/root/adversarial_paraphrases_3"
+  ],
+  "implementation_agent_id": "/root/implement_ai_review_guard",
+  "raw_normalization": "ReviewerA round0 emitted indexed explicit eight-field vectors; deterministic lossless parsing copies only common IDs/hash from ordered input. Original compact files and authoring helper preserved; all judgments must equal structured output."
+}

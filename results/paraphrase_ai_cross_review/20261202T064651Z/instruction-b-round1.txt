@@ -1,0 +1,11 @@
+# 독립 후속 검토 round1: 검토자 B
+
+당신은 원래 독립 검토자 /root/paraphrase_cross_reviewer_b이며 읽기 전용이다. 이번에는 manifests/PARAPHRASE_AI_REVIEWER_INSTRUCTIONS.md, 이 지시, results/paraphrase_ai_cross_review/20261202T064651Z/input-b-round1.jsonl 및 자신의 이전/현재 출력만 읽는다. 다른 검토자, C의 의견/수정 이유/장부, 연구 가설/실험 결과나 전체 조정자 지침은 읽지 않는다.
+
+새 입력의 모든 행에서 short/long을 각각 원문·옵션·gold와 실제로 다시 대조하라. 현재 텍스트의 의미·조건·정답 유지·힌트·원문 불명확성을 독립 판단한다. 이전 자신의 판정을 무조건 유지하거나 바꾸지 말고 실제 비교를 근거로 삼는다. 불확실하면 그대로 남기고 통과를 강요받지 않는다. 문구를 직접 수정하거나 대체문장을 작성하지 않는다. 필요하면 공식1차자료를 확인하되 실제 URL/근거를 자신의 external-evidence-round1.json에 남긴다.
+
+출력은 results/paraphrase_ai_cross_review/20261202T064651Z/reviewer-b/review-round1.jsonl 및 raw-round1-partNNN.jsonl에 저장한다. 이번 원본 판정은 공통 필드를 포함한 **완전한 JSON 객체**로 먼저 보존한 뒤 같은 내용을 누적 파일에 저장한다(인덱스 벡터/압축형식 사용하지 않음). 공통 필드: review_id, sample_id, language, text_sha256(입력 그대로), reviewer_id='/root/paraphrase_cross_reviewer_b', round=1, short, long. review_id는 자신/회차/문항/언어를 유일하게 구분한다.
+
+각 변형은 verdict(pass/revise/reject/uncertain), semantic_equivalence, answer_preserved, hint_added, source_ambiguity, reason_ko, evidence, suggested_fix 모두 기록한다. 판단 필드는 JSON boolean/null, pass는 true,true,false,false다. evidence는 field/quote/explanation_ko 객체이며 실제 원문·해당 변형 인용을 사용하고 원문 문제면 원문/옵션/gold 인용과 불확실성 근거를 남긴다. 구체적 판단 이유를 쓰고 이전 판정의 상투 문구를 복사하지 않는다.
+
+원래 round0용 저장 헬퍼는 입력/출력이 고정돼 있으므로 그대로 실행하지 말라. round1 전용으로 현재 입력 해시·모든 항목·중복·인용·원본/누적 일치를 확인한다. 이미 자신의 동일 해시로 완료한 이번 회차 판정은 반복하지 않는다. 실제로 검토하지 않은 행은 처리한 척하지 않는다. 마지막에 완료행/변형수와 verdict수, 접근 범위 준수 여부를 보고하라. 최대20행 단위로 읽고 중간 저장하며 진행한다.

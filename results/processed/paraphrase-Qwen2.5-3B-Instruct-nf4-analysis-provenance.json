@@ -1,0 +1,17 @@
+{
+  "review_type": "ai_cross_review",
+  "human_validated": false,
+  "evidence_class": "exploratory supporting evidence",
+  "N_ids": 142,
+  "N_language_pairs": 284,
+  "review_evidence_sha256": "898f517e12d69f1698a85b22ec5725afc2623ef12b9aa977f26a88c444247ea6",
+  "artifact_sha256": {
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-primary-contrast.csv": "9a7f04d634bce244be778c6b46ae8250d097574e3540f16c9b3bac021af5f72b",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-all-contrasts.csv": "06f0603935c27e7727c0eb954fc684d2426e2bac190619f2723c70e577f13d6c",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-summary.csv": "27348d60bb983ba1a024c6f2466a1f197510705b7c3dc0cc4f6d349e7094a971",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-actual-length-ordering.csv": "470e94db2f587a7214fefb418592691128239d280404e141eff34a02c9cff28d",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-length-order-summary.csv": "d56cddd8ab658bacd1f5763f04cbc844c903e53bc58a738ce88b3dbd11de9726"
+  },
+  "bootstrap": "2000 question-ID clusters, seed42; equal en/ko mean per ID for pooled contrasts",
+  "secondary_contrasts": "language-specific long-short; long-original and short-original; descriptive95% CIs, no extra confirmatory tests"
+}

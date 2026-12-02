@@ -1,0 +1,15 @@
+\begin{tabular}{lllrrr}
+\toprule
+model & precision & split & expected & complete & missing \\
+\midrule
+Qwen/Qwen2.5-3B-Instruct & fp16 & pilot & 500 & 500 & 0 \\
+Qwen/Qwen2.5-3B-Instruct & nf4 & pilot & 500 & 500 & 0 \\
+Qwen/Qwen2.5-3B-Instruct & fp16 & main & 9695 & 9695 & 0 \\
+Qwen/Qwen2.5-3B-Instruct & nf4 & main & 9695 & 9695 & 0 \\
+Qwen/Qwen2.5-3B-Instruct & fp4 & main & 9695 & 9695 & 0 \\
+Qwen/Qwen2.5-3B-Instruct & fp16 & context & 9000 & 9000 & 0 \\
+Qwen/Qwen2.5-3B-Instruct & nf4 & context & 9000 & 9000 & 0 \\
+Qwen/Qwen2.5-3B-Instruct & fp16 & paraphrase & 852 & 852 & 0 \\
+Qwen/Qwen2.5-3B-Instruct & nf4 & paraphrase & 852 & 852 & 0 \\
+\bottomrule
+\end{tabular}

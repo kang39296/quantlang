@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "original_prompts": 10195,
+  "context_prompts": 9000,
+  "exact_reusable_originals": 900,
+  "pilot_main_ID_overlap": 0,
+  "hashes_and_token_counts": "all recomputed and verified",
+  "context_conditions_per_ID_language": 10
+}

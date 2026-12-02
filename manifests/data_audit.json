@@ -1,0 +1,175 @@
+{
+  "languages": {
+    "en": {
+      "test_rows": 14042,
+      "CA_rows": 2058,
+      "labels": {
+        "-": 11192,
+        "CA": 2058,
+        "CS": 792
+      }
+    },
+    "ko": {
+      "test_rows": 14042,
+      "CA_rows": 2058,
+      "labels": {
+        "-": 11192,
+        "CA": 2058,
+        "CS": 792
+      }
+    },
+    "vi": {
+      "test_rows": 14042,
+      "CA_rows": 2058,
+      "labels": {
+        "-": 11192,
+        "CA": 2058,
+        "CS": 792
+      }
+    },
+    "zh": {
+      "test_rows": 14042,
+      "CA_rows": 2058,
+      "labels": {
+        "-": 11192,
+        "CA": 2058,
+        "CS": 792
+      }
+    },
+    "es": {
+      "test_rows": 14042,
+      "CA_rows": 2058,
+      "labels": {
+        "-": 11192,
+        "CA": 2058,
+        "CS": 792
+      }
+    }
+  },
+  "exclusions": [
+    {
+      "sample_id": "college_chemistry/test/69",
+      "language": "all",
+      "reason": "empty_vi_option_a"
+    },
+    {
+      "sample_id": "college_physics/test/41",
+      "language": "all",
+      "reason": "empty_vi_option_a;empty_es_option_a"
+    },
+    {
+      "sample_id": "elementary_mathematics/test/248",
+      "language": "all",
+      "reason": "empty_es_option_a"
+    },
+    {
+      "sample_id": "high_school_chemistry/test/49",
+      "language": "all",
+      "reason": "empty_vi_option_a"
+    },
+    {
+      "sample_id": "high_school_physics/test/30",
+      "language": "all",
+      "reason": "empty_vi_option_a"
+    },
+    {
+      "sample_id": "high_school_world_history/test/144",
+      "language": "all",
+      "reason": "answer_mismatch_or_invalid"
+    },
+    {
+      "sample_id": "high_school_world_history/test/149",
+      "language": "all",
+      "reason": "answer_mismatch_or_invalid"
+    },
+    {
+      "sample_id": "high_school_world_history/test/157",
+      "language": "all",
+      "reason": "answer_mismatch_or_invalid"
+    },
+    {
+      "sample_id": "high_school_world_history/test/171",
+      "language": "all",
+      "reason": "answer_mismatch_or_invalid"
+    },
+    {
+      "sample_id": "high_school_world_history/test/18",
+      "language": "all",
+      "reason": "answer_mismatch_or_invalid"
+    },
+    {
+      "sample_id": "high_school_world_history/test/221",
+      "language": "all",
+      "reason": "answer_mismatch_or_invalid"
+    },
+    {
+      "sample_id": "high_school_world_history/test/48",
+      "language": "all",
+      "reason": "answer_mismatch_or_invalid"
+    },
+    {
+      "sample_id": "high_school_world_history/test/58",
+      "language": "all",
+      "reason": "answer_mismatch_or_invalid"
+    },
+    {
+      "sample_id": "high_school_world_history/test/77",
+      "language": "all",
+      "reason": "answer_mismatch_or_invalid"
+    },
+    {
+      "sample_id": "high_school_world_history/test/83",
+      "language": "all",
+      "reason": "answer_mismatch_or_invalid"
+    },
+    {
+      "sample_id": "high_school_world_history/test/87",
+      "language": "all",
+      "reason": "answer_mismatch_or_invalid"
+    },
+    {
+      "sample_id": "high_school_world_history/test/93",
+      "language": "all",
+      "reason": "answer_mismatch_or_invalid"
+    },
+    {
+      "sample_id": "medical_genetics/test/48",
+      "language": "all",
+      "reason": "empty_vi_option_a"
+    },
+    {
+      "sample_id": "virology/test/4",
+      "language": "all",
+      "reason": "empty_zh_option_d"
+    }
+  ],
+  "common_CA_before_integrity": 2058,
+  "common_CA_after_integrity": 2039,
+  "dataset": "CohereLabs/Global-MMLU",
+  "revision": "0e619dbeb34206cd48705a1a0ea7fb21cae09993",
+  "source_files": {
+    "en": [
+      "en/test-00000-of-00001.parquet"
+    ],
+    "ko": [
+      "ko/test-00000-of-00001.parquet"
+    ],
+    "vi": [
+      "vi/test-00000-of-00001.parquet"
+    ],
+    "zh": [
+      "zh/test-00000-of-00001.parquet"
+    ],
+    "es": [
+      "es/test-00000-of-00001.parquet"
+    ]
+  },
+  "split_counts": {
+    "pilot": 100,
+    "main": 1939,
+    "context": 300,
+    "paraphrase": 200,
+    "second": 500,
+    "second_context": 100
+  }
+}

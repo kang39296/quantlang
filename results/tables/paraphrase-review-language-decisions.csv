@@ -1,0 +1,9 @@
+language,exclusion_code,N_rows
+en,paired_language_exclusion,27
+en,reviewer_uncertainty,2
+en,source_ambiguity,29
+en,,142
+ko,paired_language_exclusion,1
+ko,reviewer_uncertainty,2
+ko,source_ambiguity,55
+ko,,142

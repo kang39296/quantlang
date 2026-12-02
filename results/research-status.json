@@ -1,0 +1,210 @@
+{
+  "generated_utc": "2026-12-02T07:59:05.258727+00:00",
+  "primary_config_hash": "99aa98d7469235a634b51a5e5e59176367872bfbcac64e900baa362b629c7c46",
+  "coverage": [
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "fp16",
+      "split": "pilot",
+      "expected": 500,
+      "complete": 500,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "nf4",
+      "split": "pilot",
+      "expected": 500,
+      "complete": 500,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "fp16",
+      "split": "main",
+      "expected": 9695,
+      "complete": 9695,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "nf4",
+      "split": "main",
+      "expected": 9695,
+      "complete": 9695,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "fp4",
+      "split": "main",
+      "expected": 9695,
+      "complete": 9695,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "fp16",
+      "split": "context",
+      "expected": 9000,
+      "complete": 9000,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "nf4",
+      "split": "context",
+      "expected": 9000,
+      "complete": 9000,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "fp16",
+      "split": "paraphrase",
+      "expected": 852,
+      "complete": 852,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "nf4",
+      "split": "paraphrase",
+      "expected": 852,
+      "complete": 852,
+      "missing": 0
+    },
+    {
+      "model": "google/gemma-3-1b-it",
+      "precision": "fp16",
+      "split": "second",
+      "expected": 2500,
+      "complete": 2500,
+      "missing": 0
+    },
+    {
+      "model": "google/gemma-3-1b-it",
+      "precision": "nf4",
+      "split": "second",
+      "expected": 2500,
+      "complete": 2500,
+      "missing": 0
+    },
+    {
+      "model": "google/gemma-3-1b-it",
+      "precision": "fp16",
+      "split": "second_context",
+      "expected": 3000,
+      "complete": 3000,
+      "missing": 0
+    },
+    {
+      "model": "google/gemma-3-1b-it",
+      "precision": "nf4",
+      "split": "second_context",
+      "expected": 3000,
+      "complete": 3000,
+      "missing": 0
+    }
+  ],
+  "all_nonparaphrase_coverage_complete": true,
+  "all_recorded_coverage_complete": true,
+  "raw_storage": [
+    {
+      "model": "Qwen2.5-3B-Instruct",
+      "precision": "fp16",
+      "shards": 18863,
+      "stored_prompt_rows": 18863,
+      "max_rows_per_shard": 1
+    },
+    {
+      "model": "Qwen2.5-3B-Instruct",
+      "precision": "fp4",
+      "shards": 9695,
+      "stored_prompt_rows": 9695,
+      "max_rows_per_shard": 1
+    },
+    {
+      "model": "Qwen2.5-3B-Instruct",
+      "precision": "nf4",
+      "shards": 18863,
+      "stored_prompt_rows": 18863,
+      "max_rows_per_shard": 1
+    },
+    {
+      "model": "gemma-3-1b-it",
+      "precision": "fp16",
+      "shards": 5422,
+      "stored_prompt_rows": 5422,
+      "max_rows_per_shard": 1
+    },
+    {
+      "model": "gemma-3-1b-it",
+      "precision": "nf4",
+      "shards": 5422,
+      "stored_prompt_rows": 5422,
+      "max_rows_per_shard": 1
+    }
+  ],
+  "stored_forced_choice_prompt_rows": 58265,
+  "coverage_instances_including_reuse": 60789,
+  "paraphrase_status": {
+    "expected_question_language_rows": 400,
+    "rows_with_both_drafts": 400,
+    "human_decisions": 0,
+    "human_approved_rows": 0,
+    "human_review_expected_date": null,
+    "human_review_available": false,
+    "review_mode": "independent_ai_cross_review_completed",
+    "rows_still_missing_draft_pairs": 0,
+    "known_failed_authoring_rows": 0,
+    "candidate_rows_excluding_known_failed_authoring": 400,
+    "rows_using_format_regeneration": 13,
+    "all_rows_have_explicit_human_decisions": false,
+    "rows_flagged_by_incomplete_structure_heuristic": 83,
+    "note": "This coverage report does not validate semantic equivalence or substitute for guarded paraphrase-prompts.",
+    "additional_AI_repair": {
+      "run": "results/adversarial_repair/20261130T053000Z",
+      "changed_rows": 158,
+      "changed_variants": 252,
+      "current_priorities": {
+        "0_source_clarification_required": 2,
+        "3_no_issue_detected": 398
+      },
+      "human_approval": false
+    },
+    "ai_cross_review": {
+      "run": "results/paraphrase_ai_cross_review/20261202T064651Z",
+      "human_validated": false,
+      "protocol_version": "paraphrase-ai-cross-review-v1",
+      "review_type": "ai_cross_review",
+      "source_rows": 400,
+      "original_ids": 200,
+      "initial_row_judgments": 800,
+      "initial_variant_judgments": 1600,
+      "total_row_judgments": 916,
+      "followup_row_judgments": 116,
+      "n_included_ids": 142,
+      "n_excluded_ids": 58,
+      "row_status_counts": {
+        "ai_eligible": 312,
+        "ai_ineligible": 88
+      },
+      "exclusion_counts": {
+        "paired_language_exclusion": 28,
+        "reviewer_uncertainty": 4,
+        "source_ambiguity": 84
+      },
+      "issue_status_counts": {
+        "open": 178,
+        "resolved": 77
+      },
+      "edits": 58,
+      "adjudications": 151,
+      "checks": "exact coverage, dataset/source immutability, raw/parsed equality, role separation, current hashes, quotes, boolean/pass flags, round limit, issue closures, paired inclusion",
+      "human_approval_fields_modified": false
+    }
+  },
+  "paper_submitted": false,
+  "report_format": "course/graduation research report"
+}

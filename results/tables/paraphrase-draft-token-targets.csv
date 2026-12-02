@@ -1,0 +1,5 @@
+language,variant,expected_rows,drafted_rows,target_miss_count,mean_question_token_ratio,review_status
+en,short,200,200,128,0.907805422713993,"Unreviewed authoring artifacts; target misses are retained, not automatic exclusions"
+en,long,200,200,138,1.217977230964318,"Unreviewed authoring artifacts; target misses are retained, not automatic exclusions"
+ko,short,200,200,139,0.9291091900374653,"Unreviewed authoring artifacts; target misses are retained, not automatic exclusions"
+ko,long,200,200,142,1.3230200217851915,"Unreviewed authoring artifacts; target misses are retained, not automatic exclusions"

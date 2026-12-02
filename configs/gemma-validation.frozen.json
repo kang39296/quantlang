@@ -1,0 +1,28 @@
+{
+  "rule_file": "configs/validation-selection-rule.json",
+  "estimates": [
+    {
+      "model": "google/gemma-3-4b-it",
+      "text_parameters": 3880263168,
+      "FP16_weight_bytes": 7760526336,
+      "activation_safety_bytes": 536870912,
+      "required_bytes": 8297397248,
+      "initial_unloaded_free_bytes": 8215527424,
+      "fits_rule": false
+    },
+    {
+      "model": "google/gemma-3-1b-it",
+      "text_parameters": 999885952,
+      "FP16_weight_bytes": 1999771904,
+      "activation_safety_bytes": 536870912,
+      "required_bytes": 2536642816,
+      "initial_unloaded_free_bytes": 8215527424,
+      "fits_rule": true
+    }
+  ],
+  "selected_model": "google/gemma-3-1b-it",
+  "selection_source": "Authenticated access and meta-device parameter count; no task outcomes used",
+  "scope": "500 subject-stratified original IDs and 100 context IDs as already frozen",
+  "caveat": "1B vs Qwen3B confounds size, training and architecture; tokenizer effect not isolated",
+  "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752"
+}

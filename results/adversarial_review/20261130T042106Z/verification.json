@@ -1,0 +1,37 @@
+{
+  "created_utc": "2026-11-30T04:31:19.967942+00:00",
+  "review_rows": 400,
+  "review_variants": 800,
+  "missing_or_duplicate_reviews": 0,
+  "invalid_evidence_quotes": 0,
+  "original_csv_byte_identical": true,
+  "human_approved_rows": 0,
+  "approved_manifest_exists": false,
+  "prior_source_files_checked": 63,
+  "unexpected_prior_source_changes": [],
+  "frozen_configs_unchanged": true,
+  "broken_local_markdown_links": [],
+  "tests": {
+    "command": "env -u PYTHONPATH PYTHONNOUSERSITE=1 .venv/bin/python -m pytest -q",
+    "passed": 24,
+    "warnings": 14,
+    "elapsed_seconds": 2.49,
+    "note": "Completed local process session 8101; warnings are existing Matplotlib pyparsing deprecations."
+  },
+  "review_artifact_sha256": {
+    "all-reviews.jsonl": "f44c03c529c4df2fb6310564083ed6a4c7e9ea5ebfea844a50b4179cfa67f242",
+    "input-1.jsonl": "ece1ac22c761945469536fb69cb31cae81c67cfd1abd5e1f64da270b0a3db38c",
+    "input-2.jsonl": "9f8c8612b3bde6de39e7d865d0620955e6329ffdb1b81add7dc12f683bf72792",
+    "input-3.jsonl": "88f0f5ae089ec0a44b997cc9cf32abefb40cccea3112b2523da3b3557d1d9a56",
+    "manifest.json": "a3e9cf8558d77617ae6808409e2df0b40375c99756867f7915eaa9841d15731c",
+    "priority-queue.csv": "06b15f76b7e6c51bf1557fcd6fc4c71602d6fbb3d1eeed4a237c78c44b386f0a",
+    "review-1.jsonl": "acbb9acd32252a73f0eaffb0c75757703c2edb3d6d6a7ced9cda18a5aac4aacb",
+    "review-2.jsonl": "b55f6e351045e042710056b3359c36791f95d3692a577d43dea0c882b0fb1ae4",
+    "review-3.jsonl": "f91858a02d50d7b0585acda940da02aa061a3572966fa3d82b604109a347ee38",
+    "reviewer-1-notes.md": "45c85be55db5f65de060291c1c37c6896fa824c94c6198ec7dd85bd6569c0230",
+    "reviewer-2-notes.md": "64b28375978393d2ecb7496c846f31be2a1e2e27b36ed49a0ed51e7b16a7ba09",
+    "reviewer-3-notes.md": "c6fa05e507b88ce0e4c0a1032e7aab9fe9e4a8a9cc5c98a7edd012c2a51afb4b",
+    "summary.json": "9bbea3e685d82c8f83b3beafe5c6d07cdc1868d1742e29d7ab9a21aa5bc733e2",
+    "summary_ko.md": "1df922a085176db5401cf4fc216997d840b015723235b91e4831bd5050c381e3"
+  }
+}

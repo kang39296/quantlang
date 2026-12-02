@@ -1,0 +1,15 @@
+{
+  "frozen_configurations_unchanged": {
+    "configs/gemma-validation.frozen.json": true,
+    "configs/main.frozen.json": true,
+    "configs/main.yaml": true,
+    "configs/paraphrase-generator.frozen.json": true,
+    "configs/pilot.yaml": true,
+    "configs/report.json": true,
+    "configs/validation-selection-rule.json": true
+  },
+  "worklist_unchanged_before_adjudication": true,
+  "new_inference_started": false,
+  "tests_before_adjudication": "102passed; two new artifact-binding tests also passed",
+  "new_analysis_scope": "Declared long-short JSD, degradation/drift; language and original contrasts descriptive; no target filtering"
+}

@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-11-30T05:30:00.650618+00:00",
+  "source_sha256": "0a433bc7798de2ee5f39436df403232746010945b3d15ed0d8aaa599494c53d8",
+  "source": "manifests/paraphrase_review.csv",
+  "previous_review_run": "results/adversarial_review/20261130T042106Z",
+  "protocol": "adversarial-repair-v1",
+  "author_inputs_exclude_options_and_gold": true,
+  "author_inputs_include_original_text_and_AI_critiques": true,
+  "outcome_data_access": false,
+  "human_approval": false,
+  "batches": [
+    {
+      "batch": 1,
+      "rows": 55,
+      "flagged_variants": 82
+    },
+    {
+      "batch": 2,
+      "rows": 48,
+      "flagged_variants": 75
+    },
+    {
+      "batch": 3,
+      "rows": 55,
+      "flagged_variants": 86
+    }
+  ]
+}

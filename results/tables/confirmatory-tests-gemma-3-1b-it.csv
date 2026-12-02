@@ -1,0 +1,3 @@
+test,family,p_raw,effect,ci_low,ci_high,status,p_holm
+nf4_length_slope,second_model_NF4_validation,0.7586737987184355,0.019246646411104,-0.1037706681582548,0.142263960980463,complete,1.0
+nf4_context_longest_original,second_model_NF4_validation,0.9665167416291854,0.0007240660001116,-0.0379940965881687,0.0375080540494091,complete,1.0

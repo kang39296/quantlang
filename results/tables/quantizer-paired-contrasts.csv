@@ -1,0 +1,21 @@
+language,metric,estimate,ci_low,ci_high,N_ids,N_rows,contrast,status
+en,jsd,0.10585604324645351,0.09337667684357175,0.11896588639467132,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+en,D,0.6187054612945194,0.43237302581817605,0.8127511116756244,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+en,centered_drift,1.3408439578685396,1.2396134160236176,1.4461413016745484,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+en,accuracy_drop_pp,5.827746260959257,3.661681279009799,8.045384218669417,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+es,jsd,0.13455580761120373,0.12153026147673104,0.14777912105645274,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+es,D,0.6318771400176231,0.40454451188160745,0.8368102581676838,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+es,centered_drift,1.6927822330921443,1.5858114639993577,1.8105879665800533,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+es,accuracy_drop_pp,8.251676121712222,6.034038164002063,10.520887055183085,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+ko,jsd,0.12194834429473009,0.10851510172061865,0.13518663764384486,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+ko,D,0.5979750290428504,0.38731502763631115,0.804625335730739,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+ko,centered_drift,1.2360377545637098,1.127741627889681,1.3391784308846153,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+ko,accuracy_drop_pp,5.466735430634348,3.042805569881382,7.890665291387313,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+vi,jsd,0.116311410429296,0.10250333899380351,0.13028867643187664,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+vi,D,0.5563673417306303,0.32994698974015235,0.7744954320497891,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+vi,centered_drift,1.387192318432106,1.2669770272668641,1.5041314041352474,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+vi,accuracy_drop_pp,5.9824651882413615,3.60881897885508,8.354822073233626,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+zh,jsd,0.10712910067375239,0.0947286320324791,0.11989309809599102,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+zh,D,0.5627874430459205,0.36888831599955096,0.7607487090289315,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+zh,centered_drift,1.232131023146308,1.1276113797918677,1.3333327175666063,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison
+zh,accuracy_drop_pp,4.125838060856111,1.959773078906653,6.29190304280557,1939,1939,FP4 minus NF4 sensitivity; shared FP16 reference,secondary descriptive paired quantizer comparison

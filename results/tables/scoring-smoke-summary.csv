@@ -1,0 +1,6 @@
+model,precision,status,N_pilot_prompts,max_full_vs_final_logit_difference,latest_batch_vs_single_max_logit_difference,latest_batch_diagnostic_passed,actual_experiment_batch_size
+Qwen/Qwen2.5-3B-Instruct,fp16,passed_single_item_path,7,0.0,0.0625,True,1
+Qwen/Qwen2.5-3B-Instruct,fp4,passed_single_item_path,7,0.0,0.125,False,1
+Qwen/Qwen2.5-3B-Instruct,nf4,passed_single_item_path,7,0.0,0.0625,True,1
+google/gemma-3-1b-it,fp16,passed_single_item_path,7,0.0,0.09375,False,1
+google/gemma-3-1b-it,nf4,passed_single_item_path,7,0.0,0.0625,True,1
