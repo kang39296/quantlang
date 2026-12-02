@@ -1,0 +1,323 @@
+{
+  "format": "quantlang-final-human-review-v1",
+  "revision": "paraphrase-v4-hard-length-human-review",
+  "status": "complete",
+  "review_type": "human",
+  "human_validated": true,
+  "completed_utc": "2026-12-02T11:31:03.311438+00:00",
+  "reviewer": "강현우",
+  "human_decided_rows": 400,
+  "human_approved_rows": 388,
+  "human_excluded_rows": 12,
+  "human_uncertain_rows": 0,
+  "retained_ids": 194,
+  "excluded_ids": [
+    "high_school_chemistry/test/148",
+    "high_school_mathematics/test/55",
+    "professional_medicine/test/136",
+    "professional_psychology/test/212",
+    "professional_psychology/test/391",
+    "public_relations/test/30"
+  ],
+  "source_corrected_rows": 19,
+  "inference_complete": false,
+  "approval_evidence": {
+    "proposal_set_hash": "ed99f6b3c1ad25e3021a70a0f92899a734c1f5848184aff2464e2e1b05813158",
+    "downloaded_feedback_judgments": [
+      {
+        "sample_id": "abstract_algebra/test/53",
+        "language": "en",
+        "text_hash": "df5bfe4b6f81857df193018ab3037999c34a7241e39565193d854f3d25ce5e51",
+        "proposal_item_hash": "70bddbd655ba90b82e8321b7aaae94718ab55cc10aa284ad0094fecb9fbc6baa",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "abstract_algebra/test/53",
+        "language": "ko",
+        "text_hash": "131f90c0533e2ce3a1ee3bd58f10af4cf34c648fc1514f2fa9e4a47b17fbb50d",
+        "proposal_item_hash": "e6eb18b498c97ea9ae14550dd99544846ddc43b6875ddad4de7392c032ab96c8",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "college_mathematics/test/93",
+        "language": "ko",
+        "text_hash": "df23dad4e212f35d9e2679d1458936e60b46f0d25619d6bed96e6f5e1b1c4b7d",
+        "proposal_item_hash": "14f7880b11c8b49876e2c69b72c5a0c7224876d264c3a054ee529a122cbbff64",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "college_physics/test/1",
+        "language": "ko",
+        "text_hash": "77bf896b0b37dffac4370695b48f82034ab372778666960918b5e571ea3d7e5a",
+        "proposal_item_hash": "f7198df1a19f4d4851d99f0cbf979d87a3a0264d6bdc66f7f38c11476f53c002",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "college_physics/test/24",
+        "language": "ko",
+        "text_hash": "db796f21f81ebe49f527948b41b815ed114d36b295a740c68d51b7e1033b9a54",
+        "proposal_item_hash": "f512028d3112e69fc73fa5e44b3a1c02a5392472b3af541202088ead172883c4",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "college_physics/test/49",
+        "language": "ko",
+        "text_hash": "10d6e65dfe279e4046e9c1008c3f1eb4dfb4e492ac4e5ef703cbe22128fda003",
+        "proposal_item_hash": "fd391bf1b96b183b66811fabddeee3fd31e118a88c78c113b9aedd5c20b001f7",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "econometrics/test/107",
+        "language": "ko",
+        "text_hash": "cd02dfd3fb1a40973a3b816baee758979fc12ebbd49eabb917affdf207653bbe",
+        "proposal_item_hash": "56b639868b5bf5dc27960d419553f93c41d8e2abbd66c6359742f670c230463f",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "high_school_biology/test/186",
+        "language": "ko",
+        "text_hash": "f5e6a40bef7bfd1d4be756eb0c50554593191898b54fdbf79ad5b924f341d2cc",
+        "proposal_item_hash": "f703ddedb0a16eed38777f41ed8d3a0105ea14ea698e518f9d130bbcd117285b",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "high_school_biology/test/302",
+        "language": "ko",
+        "text_hash": "ffd1d0527567a6d4e898338777693d982dc36ba6955ba992efdf1c56b79ceab0",
+        "proposal_item_hash": "ce35873f61278b4447d825bb5d26a175fa49ccab6706639c2395a15a2a8d299c",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "high_school_chemistry/test/148",
+        "language": "en",
+        "text_hash": "a758533a3964cc1a824f1d2a0edcdfccd08d1b389c5e384c444fb1460ac7f9f8",
+        "proposal_item_hash": "7a7225ea4b8413376441b65ccdc146ab1c80f71f90240f62226368d3f30b3f34",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "high_school_chemistry/test/148",
+        "language": "ko",
+        "text_hash": "d46c72056e436d9af9143f57ec437010371a156a75228ec8c1bf65480e852e75",
+        "proposal_item_hash": "a8b9eaec0643453e7d79d22181436bd3dae3f17f04f8aaa99988fa59bc095fae",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "high_school_computer_science/test/41",
+        "language": "en",
+        "text_hash": "8be40c5d02dc597adad3718ce7e0a4955958a300aaa34e31edafdee6f498bb95",
+        "proposal_item_hash": "c164c7f85cf549262bc2e2cbd7c10bef605035f7715e29935dc49c66856d64a0",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "high_school_computer_science/test/41",
+        "language": "ko",
+        "text_hash": "a5ea35d27f729cf2cc737b3771ef1948cf76a72ffe56b03bb1b622c7671025a6",
+        "proposal_item_hash": "5033853ed1038e8cb5d31fdda67f3fa27f165eac7b2d627c976dfaf3693791a9",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "high_school_mathematics/test/104",
+        "language": "ko",
+        "text_hash": "b8ef893a9e0f6e0851676052aa2277018803924c89d9f938d14e35747e403549",
+        "proposal_item_hash": "b0c0a77ea49467b28131805aefcc1884c259017fccdcffbbc695be928f7230ea",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "high_school_mathematics/test/55",
+        "language": "en",
+        "text_hash": "b055f5fa751963598f8f830287e56195db83ac7ebbc3aa2b7cefbdfebd9de226",
+        "proposal_item_hash": "750e08d9287619a6040c69cd4b3129b3c42746bf2ffa9b5650f86bcb2389891c",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "high_school_mathematics/test/55",
+        "language": "ko",
+        "text_hash": "eccbde25231174640d8fb94cd8919d5d2916e4618446497ed750505b2986c018",
+        "proposal_item_hash": "795e13e4867cf8b3ccc764ae842dfd54aa49805e326f957f206ebf72bbd9678f",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "machine_learning/test/43",
+        "language": "ko",
+        "text_hash": "d9e8fc4f106fd46fb5518d78e05c456bc24462089f8cafb86d2574386f5fde71",
+        "proposal_item_hash": "f54253fc3f5dffa411aa3dc205948dd62a9b539c5fb853844ce8018bc3e96b5d",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "marketing/test/218",
+        "language": "ko",
+        "text_hash": "0d985992159c7d24d3aadf8038e5d5986ef98cded2e64897c2010cd8fff76e8b",
+        "proposal_item_hash": "a8b989dda99ed13c756e5d749e04d55a2c742ef04f26f816812d54fb4c7ab0aa",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "miscellaneous/test/217",
+        "language": "ko",
+        "text_hash": "506c318befc1f41ba6c3409f467b2d32f5b1e6ef1a3f52221307ce262c4e8e39",
+        "proposal_item_hash": "852b10aa52442354a041d8a48764a080fc68d15a1dd7f513edd58e0b41468a9b",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "miscellaneous/test/7",
+        "language": "ko",
+        "text_hash": "0f1bb19b7bbef6c4406c415eb1aac2f666a541bcb38101efc3dab3694057deac",
+        "proposal_item_hash": "1e9c396f3048363693895fc442d580c632e3eaf7af68188affca2109bfaab4fd",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "nutrition/test/131",
+        "language": "ko",
+        "text_hash": "ca400b047feb6edc7600fec56e9dcdf700c29a643a6059b897be97e85f76f008",
+        "proposal_item_hash": "cc650807493bacdba432d74d82a2485bddb6b83493dc2b6a33a29040b002d20a",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "professional_accounting/test/123",
+        "language": "ko",
+        "text_hash": "ea7a48ab37091cd308753b2909416aa12ae11c46fd34fe2550a461b9f303f4e0",
+        "proposal_item_hash": "839f554c8a499d1c8b0e13cb1bd074ccc2aa35c69a08fd03af974ab402522c6e",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "professional_medicine/test/136",
+        "language": "en",
+        "text_hash": "0b9204fe52312ff7a47d02f6f7a04caaa5961b25c2c925e9c47ca9c481c4191c",
+        "proposal_item_hash": "156c73aa69fb36dc6f7218d282407da2d27385ae10ebee9a0fefc1212b001dae",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "professional_medicine/test/136",
+        "language": "ko",
+        "text_hash": "541b91a67bd348450b940bb5636bb80dc82ccbf9d2aee42f7659c8b8225954dc",
+        "proposal_item_hash": "cc192e0a3096504c5b24e46178607bcd373fe2c86c98d681ca5e5bb0a920cb3c",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "professional_medicine/test/70",
+        "language": "ko",
+        "text_hash": "9bb7502090ea99e7cf91037ca2a2631b73321f0105f83d60c830de4448b99db9",
+        "proposal_item_hash": "cab1189d2465eafab5e0e5cf76f061546200fb25e2a81f6fbab59db34c3ef872",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "professional_psychology/test/212",
+        "language": "en",
+        "text_hash": "2f148211875147433086d88c43677930bbbf6f5532fbb85acd6072e8bec44227",
+        "proposal_item_hash": "5d2308637392900bea511ce1437937cf31e3fe35d8efe995c2681ccbbe2986ed",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "professional_psychology/test/212",
+        "language": "ko",
+        "text_hash": "2a0cf32167cca30723a19c64f7e9af818bee5e7af7f97947738eb131cd028881",
+        "proposal_item_hash": "4971e40051d0b3a83a866c2f21206aaea343d9be887efd2c46e36eeea2d39012",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "professional_psychology/test/391",
+        "language": "en",
+        "text_hash": "80cb3b7c571b162a35faad05ebb4d1a1dc37119090dc6baff3a177d2cd0caed7",
+        "proposal_item_hash": "f0f9fda386e92382f67fc305c514a7fc363911f0c2e1b3b523aa0d96e5fac6fc",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      },
+      {
+        "sample_id": "public_relations/test/30",
+        "language": "en",
+        "text_hash": "6ca0dc0319762fc9ab6990d538a5009823d71bd0bc77a0df34ff97ce2e32c992",
+        "proposal_item_hash": "8beddd5c9b3409de785908ebf87aed37fa6aedd08ef3ecfaaf3b51812199688a",
+        "decision": "pass",
+        "reason": "",
+        "reviewer": "강현우",
+        "personally_reviewed": true
+      }
+    ],
+    "initial_judgment_file_sha256": "4e99ee46c3b2d11bcf4bdbfc854ca1c7b593dfd99d68c6d73beed8ca0eabf69d",
+    "later_user_instruction": "아니 그건 제외했어야지 — 미해결 원문 문제 10개 항목의 6개 ID를 영어·한국어 대응 제외하라는 최종 사용자 지시",
+    "instruction_scope": "Pairwise exclusion of the preidentified unresolved source IDs; overrides earlier downloaded pass judgments"
+  },
+  "final_review_text_hash": "f0df97cc983e6ec5ca71c741ce6c7b577ae19428cce1ac259fe0bd3b750babc6"
+}

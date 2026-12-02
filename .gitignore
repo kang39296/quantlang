@@ -39,7 +39,7 @@ stored_tokens
 id_rsa*
 id_ed25519*
 
-# Model weights and downloaded datasets; use the pinned revisions to fetch them
+# Model weights and download caches; fetch checkpoints at the pinned revisions
 /models/
 /checkpoints/
 *.safetensors
@@ -47,23 +47,26 @@ id_ed25519*
 *.pt
 *.pth
 *.gguf
-/data/
-/manifests/prompts-*.parquet
+# Keep the small, aligned study dataset and exact serialized input manifests.
+# Other future dataset downloads stay local.
+/data/*
+!/data/aligned.parquet
 
-# Large/reconstructible scoring outputs and local execution logs
+# Per-input raw shards stay local. Their lossless compact copies in
+# results/handover/ are tracked so collaborators can resume without inference.
 /results/raw/
-/results/processed/*.parquet
-/results/logs/
+/results/logs/gpu.lock
 /results/paraphrase_drafts/
 /results/paraphrase_ai_cross_review/*/report-before-final-ai-review/
 
-# Host-specific inventories, download receipts and superseded worklists
+# Keep the original environment/package record used by the inference guard.
+# Current host snapshots and checkpoint download paths stay local.
 /manifests/environment*.json
+!/manifests/environment-initial.json
 /manifests/downloaded-*.json
-/manifests/gemma-authenticated-access.json
-/manifests/source-hashes.json
 /manifests/source-history/
 /manifests/archive/
+/manifests/paraphrase_review.next.csv
 
 # Optional generated report files
 /paper/
@@ -81,5 +84,6 @@ Thumbs.db
 *.part
 *.log
 
-# Keep source/configs/tests, final review evidence, aggregate JSON, CSV/LaTeX
-# result tables and PDF/SVG/PNG figures tracked.
+# Keep source/configs/tests, frozen inputs and review evidence, compact measured
+# scores, processed pairs, JSON/JSONL run records, tables and figures tracked.
+# Gemma access receipts contain revision/config metadata, never credentials.

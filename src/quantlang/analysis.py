@@ -22,7 +22,6 @@ MODEL = "Qwen/Qwen2.5-3B-Instruct"
 def table(frame, stem):
     path = ROOT / "results/tables" / stem
     frame.to_csv(path.with_name(path.name+".csv"), index=False)
-    path.with_name(path.name+".md").write_text(frame.to_markdown(index=False, floatfmt=".6g")+"\n")
     path.with_name(path.name+".tex").write_text(frame.to_latex(index=False, float_format="%.6g",escape=True))
 
 
@@ -329,6 +328,7 @@ def analyze_paraphrase(model,quantizer="nf4"):
         paraphrase_delta(frame, "paraphrase_long", "paraphrase_short", metric).groupby("sample_id").delta.mean())
         for metric in primary.metric]
     primary["analysis_role"] = np.where(primary.metric.eq("jsd"),
+        "declared JSD contrast; revised exploratory protocol; final human review" if approval.get('revision') else
         "declared JSD contrast; exploratory AI-reviewed amendment" if approval.get("review_type")=="ai_cross_review" else "declared JSD contrast",
         "secondary signed degradation / drift contrast")
     table(primary,stem+"-primary-contrast")
@@ -356,6 +356,10 @@ def analyze_paraphrase(model,quantizer="nf4"):
         "evidence_class":approval.get("evidence_class","human-reviewed intervention"),
         "N_ids":int(frame.sample_id.nunique()),"N_language_pairs":len(frame)//3,
         "review_evidence_sha256":approval.get("review_evidence_sha256"),
+        "approval_manifest_sha256":hashlib.sha256((ROOT/'manifests/paraphrase-approved.json').read_bytes()).hexdigest(),
+        "source_corrections_sha256":approval.get('source_corrections_sha256'),
+        "human_review_receipt_sha256":approval.get('human_review_receipt_sha256'),
+        "revision_policy_sha256":approval.get('revision_policy_sha256'),
         "artifact_sha256":{f"results/tables/{stem}-{suffix}.csv":hashlib.sha256((ROOT/f"results/tables/{stem}-{suffix}.csv").read_bytes()).hexdigest()
                            for suffix in ["primary-contrast","all-contrasts","summary","actual-length-ordering","length-order-summary"]},
         "bootstrap":"2000 question-ID clusters, seed42; equal en/ko mean per ID for pooled contrasts",
@@ -418,6 +422,11 @@ def confirmatory(model=MODEL):
         provenance=load_json(ROOT/f"results/processed/paraphrase-{name}-nf4-analysis-provenance.json")
         if provenance.get("review_evidence_sha256")!=approval.get("review_evidence_sha256"):
             raise ValueError("Paraphrase test provenance differs from frozen review")
+        if approval.get('revision'):
+            if (provenance.get('approval_manifest_sha256')!=hashlib.sha256((ROOT/'manifests/paraphrase-approved.json').read_bytes()).hexdigest()
+                    or any(provenance.get(field)!=approval.get(field) for field in
+                           ['source_corrections_sha256','human_review_receipt_sha256','revision_policy_sha256'])):
+                raise ValueError('Paraphrase analysis differs from final human-reviewed source corrections')
         relative=f"results/tables/paraphrase-{name}-nf4-primary-contrast.csv"
         if provenance.get("artifact_sha256",{}).get(relative)!=hashlib.sha256(paraphrase.read_bytes()).hexdigest():
             raise ValueError("Paraphrase test table differs from measured analysis provenance")
@@ -425,6 +434,8 @@ def confirmatory(model=MODEL):
         if r.N_ids!=len({d["sample_id"] for d in approval["decisions"]}):
             raise ValueError("Paraphrase test sample differs from reviewed IDs")
         status="complete; exploratory AI-reviewed amendment, no human validation" if approval.get("review_type")=="ai_cross_review" else "complete"
+        if approval.get("revision"):
+            status="complete; revised exploratory experiment; explicit human review; protocol amended after earlier outcomes"
         rows.append({"test":"paraphrase_long_short","family":"primary_NF4","p_raw":r.p_raw,"effect":r.estimate,"ci_low":r.ci_low,"ci_high":r.ci_high,"status":status})
     for test in (["nf4_length_slope","nf4_context_longest_original","paraphrase_long_short"] if model==MODEL else ["nf4_length_slope","nf4_context_longest_original"]):
         if test not in [r["test"] for r in rows]:
@@ -492,7 +503,8 @@ def dispatch(args):
         if args.scope=="pilot":
             pilot_report(args.model)
         confirmatory(args.model)
-        compare_quantizers(args.model)
+        if args.scope in ['main','all']:
+            compare_quantizers(args.model)
     elif args.stage=="audit":
         audit(args.model)
     elif args.stage=="paper":

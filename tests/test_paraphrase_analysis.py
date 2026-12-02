@@ -116,3 +116,16 @@ def test_stale_paraphrase_table_cannot_enter_holm_family(tmp_path,monkeypatch):
     with pytest.raises(ValueError,match="Incomplete review evidence"):
         analysis.confirmatory("unit-model")
     assert not (tables/"confirmatory-tests-unit-model.csv").exists()
+
+
+def test_paraphrase_analysis_does_not_repeat_unrelated_quantizer_comparison(monkeypatch):
+    from types import SimpleNamespace
+    from quantlang import analysis
+    calls=[]
+    monkeypatch.setattr(analysis,'analyze_paraphrase',lambda model:calls.append('paraphrase'))
+    monkeypatch.setattr(analysis,'confirmatory',lambda model:calls.append('family'))
+    def unrelated(model):
+        raise AssertionError('Unchanged main-experiment quantizer comparison was repeated')
+    monkeypatch.setattr(analysis,'compare_quantizers',unrelated)
+    analysis.dispatch(SimpleNamespace(stage='analyze',scope='paraphrase',model='unit-model'))
+    assert calls==['paraphrase','family']

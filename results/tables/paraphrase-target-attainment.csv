@@ -1,7 +1,7 @@
 language,condition,N,actual_ratio,target_met_rate
-en,original,142,1.0,1.0
-en,paraphrase_long,142,1.238157154993927,0.23943661971830985
-en,paraphrase_short,142,0.9070078990566659,0.31690140845070425
-ko,original,142,1.0,1.0
-ko,paraphrase_long,142,1.323394189973181,0.2323943661971831
-ko,paraphrase_short,142,0.9302143185919723,0.2746478873239437
+en,original,194,1.0,1.0
+en,paraphrase_long,194,1.4301398211405798,1.0
+en,paraphrase_short,194,0.7724132142540454,1.0
+ko,original,194,1.0,1.0
+ko,paraphrase_long,194,1.4749840008028317,1.0
+ko,paraphrase_short,194,0.78284460331552,1.0

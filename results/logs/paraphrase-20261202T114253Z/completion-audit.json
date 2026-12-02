@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "coverage_missing": 0,
+  "retained_ids": 194,
+  "excluded_ids": 6,
+  "source_corrected_rows": 19,
+  "new_scores": 1590,
+  "reused_scores": 738,
+  "total_stored_unique_scores": 58719,
+  "total_condition_coverage": 61413,
+  "full_test_suite": {
+    "passed": 148,
+    "warnings": "14 pre-existing matplotlib/pyparsing deprecations"
+  },
+  "figure_counts": {
+    "png": 49,
+    "pdf": 49,
+    "svg": 49
+  },
+  "review_HTML_remaining": false,
+  "primary_jsd": {
+    "estimate": 0.012437491387983,
+    "ci_low": -0.0069286847433908,
+    "ci_high": 0.0323439060779139,
+    "p_raw": 0.2143928035982009
+  },
+  "README_sha256": "453dc57878d1c1475d16b0eafb68222a3061a665373e290c871e222df4ed229d",
+  "approval_manifest_sha256": "0f710e1fd246855bf0c2d0f311d2e4c534dc832824a1d29aebfc1f5ed9ee264c"
+}

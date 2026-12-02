@@ -1,0 +1,132 @@
+{
+  "status": "passed",
+  "source": "Only Git-included files copied to an empty temporary directory; original raw shards and caches absent",
+  "copied_files": 461,
+  "copied_bytes": 95705803,
+  "checkpoint_downloads": 0,
+  "new_inference": 0,
+  "restored_unique_measured_scores": 58719,
+  "second_restore_added_rows": 0,
+  "completed_conditions": 61413,
+  "missing_conditions": 0,
+  "exact_record_and_token_identity_resume_checks": "all 61,413 conditions passed",
+  "coverage": [
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "fp16",
+      "split": "pilot",
+      "expected": 500,
+      "complete": 500,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "nf4",
+      "split": "pilot",
+      "expected": 500,
+      "complete": 500,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "fp16",
+      "split": "main",
+      "expected": 9695,
+      "complete": 9695,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "nf4",
+      "split": "main",
+      "expected": 9695,
+      "complete": 9695,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "fp4",
+      "split": "main",
+      "expected": 9695,
+      "complete": 9695,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "fp16",
+      "split": "context",
+      "expected": 9000,
+      "complete": 9000,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "nf4",
+      "split": "context",
+      "expected": 9000,
+      "complete": 9000,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "fp16",
+      "split": "paraphrase",
+      "expected": 1164,
+      "complete": 1164,
+      "missing": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "precision": "nf4",
+      "split": "paraphrase",
+      "expected": 1164,
+      "complete": 1164,
+      "missing": 0
+    },
+    {
+      "model": "google/gemma-3-1b-it",
+      "precision": "fp16",
+      "split": "second",
+      "expected": 2500,
+      "complete": 2500,
+      "missing": 0
+    },
+    {
+      "model": "google/gemma-3-1b-it",
+      "precision": "nf4",
+      "split": "second",
+      "expected": 2500,
+      "complete": 2500,
+      "missing": 0
+    },
+    {
+      "model": "google/gemma-3-1b-it",
+      "precision": "fp16",
+      "split": "second_context",
+      "expected": 3000,
+      "complete": 3000,
+      "missing": 0
+    },
+    {
+      "model": "google/gemma-3-1b-it",
+      "precision": "nf4",
+      "split": "second_context",
+      "expected": 3000,
+      "complete": 3000,
+      "missing": 0
+    }
+  ],
+  "handover_tests": {
+    "passed": 156,
+    "warnings": "14 existing matplotlib/pyparsing deprecations"
+  },
+  "environment_bootstrap_checks": [
+    "shell syntax valid",
+    "all locked dependency versions match the measured environment",
+    "portable lock excludes editable absolute path",
+    "preflight preserves original environment record; receiving host recorded separately"
+  ],
+  "README_sha256": "453dc57878d1c1475d16b0eafb68222a3061a665373e290c871e222df4ed229d",
+  "source_hash_manifest_sha256": "5735efa62568f6cd52d4e7551931f0ad3d22e8ea6a0c9f7f67f95a46feecbabe",
+  "environment_installation_repeated": false
+}

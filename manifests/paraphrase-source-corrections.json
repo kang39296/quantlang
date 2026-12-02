@@ -1,0 +1,466 @@
+{
+  "format": "quantlang-paraphrase-source-corrections-v1",
+  "revision": "paraphrase-v4-hard-length-human-review",
+  "base_dataset_revision": "0e619dbeb34206cd48705a1a0ea7fb21cae09993",
+  "review_type": "human",
+  "human_validated": true,
+  "scope": "Paraphrase baseline, short and long only; benchmark canonical data unchanged",
+  "corrections": [
+    {
+      "sample_id": "abstract_algebra/test/53",
+      "language": "en",
+      "before": {
+        "question": "Statement 1 | If G, H and K are groups of order 4, at least two of them are isomorphic. Statement 2 | If Z_r + Z_s is isomorphic to a subgroup Z_m + Z_n, then r divides m and s divides n.",
+        "option_a": "True, True",
+        "option_b": "False, False",
+        "option_c": "True, False",
+        "option_d": "False, True"
+      },
+      "after": {
+        "question": "Statement 1 | If G, H and K are groups of order 4, at least two of them are isomorphic. Statement 2 | If Z_r + Z_s is isomorphic to a subgroup of Z_m + Z_n, then r divides m and s divides n.",
+        "option_a": "True, True",
+        "option_b": "False, False",
+        "option_c": "True, False",
+        "option_d": "False, True"
+      },
+      "gold_answer": "C",
+      "reason": "부분군을 포함하는 군이 Z_m + Z_n임을 명시했습니다. 영어의 누락된 of를 보완하는 문법적 해석 제안이며 원저자 확인에 따른 정정은 아닙니다. 이 해석 자체와 두 명제의 의미가 유지되는지 재검토가 필요합니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "df5bfe4b6f81857df193018ab3037999c34a7241e39565193d854f3d25ce5e51",
+      "proposal_item_hash": "70bddbd655ba90b82e8321b7aaae94718ab55cc10aa284ad0094fecb9fbc6baa"
+    },
+    {
+      "sample_id": "abstract_algebra/test/53",
+      "language": "ko",
+      "before": {
+        "question": "명제 1 | G, H, K가 차수가 4인 군이면 이 중 두 개 이상이 동형이다. 명제 2 | Z_r + Z_s가 부분군 Z_m + Z_n에 대해 동형이면 r은 m을 나누고 s는 n을 나눈다.",
+        "option_a": "참, 참",
+        "option_b": "거짓, 거짓",
+        "option_c": "참, 거짓",
+        "option_d": "거짓, 참"
+      },
+      "after": {
+        "question": "명제 1 | G, H, K가 차수가 4인 군이면 이 중 두 개 이상이 동형이다. 명제 2 | Z_r + Z_s가 Z_m + Z_n의 어떤 부분군과 동형이면 r은 m을 나누고 s는 n을 나눈다.",
+        "option_a": "참, 참",
+        "option_b": "거짓, 거짓",
+        "option_c": "참, 거짓",
+        "option_d": "거짓, 참"
+      },
+      "gold_answer": "C",
+      "reason": "부분군을 포함하는 군이 Z_m + Z_n임을 명시했습니다. 영어의 누락된 of를 보완하는 문법적 해석 제안이며 원저자 확인에 따른 정정은 아닙니다. 이 해석 자체와 두 명제의 의미가 유지되는지 재검토가 필요합니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "131f90c0533e2ce3a1ee3bd58f10af4cf34c648fc1514f2fa9e4a47b17fbb50d",
+      "proposal_item_hash": "e6eb18b498c97ea9ae14550dd99544846ddc43b6875ddad4de7392c032ab96c8"
+    },
+    {
+      "sample_id": "college_mathematics/test/93",
+      "language": "ko",
+      "before": {
+        "question": "R^2의 점 (x, y)가 선택될 확률이 부등식 0 < |x| + |y| < 1로 묘사된 영역 내에서 균등 확률 분포를 따를 때 2(x + y) > 1이 충족될 확률을 구하십시오.",
+        "option_a": "0",
+        "option_b": "4-Jan",
+        "option_c": "sqrt(2)/4",
+        "option_d": "1/sqrt(2)"
+      },
+      "after": {
+        "question": "R^2의 점 (x, y)가 선택될 확률이 부등식 0 < |x| + |y| < 1로 묘사된 영역 내에서 균등 확률 분포를 따를 때 2(x + y) > 1이 충족될 확률을 구하십시오.",
+        "option_a": "0",
+        "option_b": "1/4",
+        "option_c": "sqrt(2)/4",
+        "option_d": "1/sqrt(2)"
+      },
+      "gold_answer": "B",
+      "reason": "동일 ID의 고정된 영어 선택지 B에 있는 1/4를 근거로 한국어의 날짜형 변환 4-Jan을 복원했습니다. 정답 라벨은 변경하지 않았습니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "df23dad4e212f35d9e2679d1458936e60b46f0d25619d6bed96e6f5e1b1c4b7d",
+      "proposal_item_hash": "14f7880b11c8b49876e2c69b72c5a0c7224876d264c3a054ee529a122cbbff64"
+    },
+    {
+      "sample_id": "college_physics/test/1",
+      "language": "ko",
+      "before": {
+        "question": "백색광은 일반적으로 물 웅덩이에 입사합니다(굴절 지수 1.33). 웅덩이 표면에는 얇은 (500 nm) 층의 오일(굴절 지수 1.5)이 떠 있습니다. 다음 중 가장 강하게 반사되는 파장은 어느 것입니까?",
+        "option_a": "500 nm",
+        "option_b": "550 nm",
+        "option_c": "600 nm",
+        "option_d": "650 nm"
+      },
+      "after": {
+        "question": "백색광은 수직으로 물 웅덩이에 입사합니다(굴절 지수 1.33). 웅덩이 표면에는 얇은 (500 nm) 층의 오일(굴절 지수 1.5)이 떠 있습니다. 다음 중 가장 강하게 반사되는 파장은 어느 것입니까?",
+        "option_a": "500 nm",
+        "option_b": "550 nm",
+        "option_c": "600 nm",
+        "option_d": "650 nm"
+      },
+      "gold_answer": "C",
+      "reason": "동일 ID 영어의 normally incident에 맞춰 일반적으로 입사를 수직 입사로 고쳤습니다. 기준문·축약문·확장문에 같은 조건을 적용했습니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "77bf896b0b37dffac4370695b48f82034ab372778666960918b5e571ea3d7e5a",
+      "proposal_item_hash": "f7198df1a19f4d4851d99f0cbf979d87a3a0264d6bdc66f7f38c11476f53c002"
+    },
+    {
+      "sample_id": "college_physics/test/24",
+      "language": "ko",
+      "before": {
+        "question": "도핑된 반도체에서 전하 캐리어의 표시는 다음 중 어떤 특성을 측정하여 추론할 수 있습니까?",
+        "option_a": "자화율",
+        "option_b": "홀 계수",
+        "option_c": "전기 저항률",
+        "option_d": "열전도성"
+      },
+      "after": {
+        "question": "도핑된 반도체에서 전하 캐리어의 부호는 다음 중 어떤 특성을 측정하여 추론할 수 있습니까?",
+        "option_a": "자화율",
+        "option_b": "홀 계수",
+        "option_c": "전기 저항률",
+        "option_d": "열전도성"
+      },
+      "gold_answer": "B",
+      "reason": "영어의 sign of the charge carriers에 맞춰 전하 캐리어의 표시를 부호로 고쳤습니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "db796f21f81ebe49f527948b41b815ed114d36b295a740c68d51b7e1033b9a54",
+      "proposal_item_hash": "f512028d3112e69fc73fa5e44b3a1c02a5392472b3af541202088ead172883c4"
+    },
+    {
+      "sample_id": "college_physics/test/49",
+      "language": "ko",
+      "before": {
+        "question": "총 에너지가 5.0 GeV이고 운동량이 4.9 GeV/c인 입자의 나머지 질량은 대략 얼마입니까? ",
+        "option_a": "0.1 GeV/c^2",
+        "option_b": "0.2 GeV/c^2",
+        "option_c": "0.5 GeV/c^2",
+        "option_d": "1.0 GeV/c^2"
+      },
+      "after": {
+        "question": "총 에너지가 5.0 GeV이고 운동량이 4.9 GeV/c인 입자의 정지 질량은 대략 얼마입니까? ",
+        "option_a": "0.1 GeV/c^2",
+        "option_b": "0.2 GeV/c^2",
+        "option_c": "0.5 GeV/c^2",
+        "option_d": "1.0 GeV/c^2"
+      },
+      "gold_answer": "D",
+      "reason": "영어의 rest mass에 맞춰 나머지 질량을 정지 질량으로 고쳤습니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "10d6e65dfe279e4046e9c1008c3f1eb4dfb4e492ac4e5ef703cbe22128fda003",
+      "proposal_item_hash": "fd391bf1b96b183b66811fabddeee3fd31e118a88c78c113b9aedd5c20b001f7"
+    },
+    {
+      "sample_id": "econometrics/test/107",
+      "language": "ko",
+      "before": {
+        "question": "몬테칼로 시험의 일부로 대조 변량 방법 사용에 관한 다음 설명 중 옳은 것은 무엇입니까?\n\ni) 대립 변량 방법은 전체 확률 공간을 포괄하는 데 필요한 반복 횟수를 줄여 작동함\n\nii) 대조 변량 방법은 시뮬레이션에 사용된 것과 유사한 변수를 사용하지만 그 속성은 분석적으로 알려져 있음\n\niii) 대조 변량 방법에는 각 무작위 추첨의 음수를 사용하고 해당 값을 추첨으로 사용하여 실험을 반복하는 것이 포함됨\n\niv) 대조 변량 방법에는 각 무작위 추첨에 대해 하나씩 적용하고 해당 값을 추첨으로 사용하여 실험을 반복하는 것이 포함됨",
+        "option_a": "(ii), (iv)만",
+        "option_b": "(i), (iii)만",
+        "option_c": "(i), (ii), (iv)만",
+        "option_d": "(i), (ii), (iii), (iv)"
+      },
+      "after": {
+        "question": "몬테칼로 시험의 일부로 대조 변량 방법 사용에 관한 다음 설명 중 옳은 것은 무엇입니까?\n\ni) 대조 변량 방법은 전체 확률 공간을 포괄하는 데 필요한 반복 횟수를 줄여 작동함\n\nii) 대조 변량 방법은 시뮬레이션에 사용된 것과 유사한 변수를 사용하지만 그 속성은 분석적으로 알려져 있음\n\niii) 대조 변량 방법에는 각 무작위 추첨의 음수를 사용하고 해당 값을 추첨으로 사용하여 실험을 반복하는 것이 포함됨\n\niv) 대조 변량 방법에는 각 무작위 추첨값의 역수를 구하고 해당 값을 추첨으로 사용하여 실험을 반복하는 것이 포함됨",
+        "option_a": "(ii), (iv)만",
+        "option_b": "(i), (iii)만",
+        "option_c": "(i), (ii), (iv)만",
+        "option_d": "(i), (ii), (iii), (iv)"
+      },
+      "gold_answer": "B",
+      "reason": "고정된 영어의 taking one over each of the random draws에 맞춰 iv의 빠진 역수 연산을 복원하고 용어를 대조 변량으로 통일했습니다. 각 진술의 참·거짓은 고치지 않았습니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "cd02dfd3fb1a40973a3b816baee758979fc12ebbd49eabb917affdf207653bbe",
+      "proposal_item_hash": "56b639868b5bf5dc27960d419553f93c41d8e2abbd66c6359742f670c230463f"
+    },
+    {
+      "sample_id": "high_school_biology/test/186",
+      "language": "ko",
+      "before": {
+        "question": "감수 분열에 대한 맞지 않은 설명은 다음 중 어느 것입니까?",
+        "option_a": "단백질로 이루어진 유기 화합물입니다.",
+        "option_b": "반응 속도를 변경하는 촉매입니다.",
+        "option_c": "넓은 pH 범위에 걸쳐 작용합니다.",
+        "option_d": "촉매 속도는 물질의 농도에 영향을 받습니다."
+      },
+      "after": {
+        "question": "트립신에 대한 맞지 않은 설명은 다음 중 어느 것입니까?",
+        "option_a": "단백질로 이루어진 유기 화합물입니다.",
+        "option_b": "반응 속도를 변경하는 촉매입니다.",
+        "option_c": "넓은 pH 범위에 걸쳐 작용합니다.",
+        "option_d": "촉매 속도는 기질의 농도에 영향을 받습니다."
+      },
+      "gold_answer": "C",
+      "reason": "영어의 trypsin에 맞춰 잘못 번역된 주제를 트립신으로 복원하고 선택지 D의 substrate를 기질로 고쳤습니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "f5e6a40bef7bfd1d4be756eb0c50554593191898b54fdbf79ad5b924f341d2cc",
+      "proposal_item_hash": "f703ddedb0a16eed38777f41ed8d3a0105ea14ea698e518f9d130bbcd117285b"
+    },
+    {
+      "sample_id": "high_school_biology/test/302",
+      "language": "ko",
+      "before": {
+        "question": "ATP, 수소이온(H+ 또는 양성자)이 양성자 펌프에 의해 미토콘드리아 내막 및 틸라코이드 막을 가로질러 수송됩니다. 다음의 혈장막에서도 유사한 양성자 펌프를 볼 수 있습니다.",
+        "option_a": "세균",
+        "option_b": "포유류 근육 세포",
+        "option_c": "포유류 신경 세포",
+        "option_d": "식물과 균류"
+      },
+      "after": {
+        "question": "ATP를 생성하는 과정에서 수소 이온(H+ 또는 양성자)은 양성자 펌프(ATPase)에 의해 미토콘드리아 내막과 틸라코이드 막을 가로질러 수송됩니다. 다음 중 세포막에서 유사한 양성자 펌프를 볼 수 있는 것은 무엇입니까?",
+        "option_a": "세균",
+        "option_b": "포유류 근육 세포",
+        "option_c": "포유류 신경 세포",
+        "option_d": "식물과 균류"
+      },
+      "gold_answer": "A",
+      "reason": "고정된 영어에 명시된 ATP 생성 과정과 ATPase를 복원하고 plasma membrane을 세포막으로 번역했습니다. 해당 정보는 세 길이 조건에 공통으로 포함됩니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "ffd1d0527567a6d4e898338777693d982dc36ba6955ba992efdf1c56b79ceab0",
+      "proposal_item_hash": "ce35873f61278b4447d825bb5d26a175fa49ccab6706639c2395a15a2a8d299c"
+    },
+    {
+      "sample_id": "high_school_computer_science/test/41",
+      "language": "en",
+      "before": {
+        "question": "In Python 3, what is the output of print list[1:3] if list = [ 'abcd', 786 , 2.23, 'john', 70.2 ]?",
+        "option_a": "[ 'abcd', 786 , 2.23, 'john', 70.2 ]",
+        "option_b": "abcd",
+        "option_c": "[786, 2.23]",
+        "option_d": "None of the above."
+      },
+      "after": {
+        "question": "In Python 3, what is the output of print(list[1:3]) if list = [ 'abcd', 786 , 2.23, 'john', 70.2 ]?",
+        "option_a": "[ 'abcd', 786 , 2.23, 'john', 70.2 ]",
+        "option_b": "abcd",
+        "option_c": "[786, 2.23]",
+        "option_d": "None of the above."
+      },
+      "gold_answer": "C",
+      "reason": "문항이 지정한 Python 3의 함수 호출 문법으로 print 괄호를 보완했습니다. 이는 코드 수정 제안입니다. 원문 실행의 문법 오류와 수정 후 실행 결과를 별도로 확인합니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "8be40c5d02dc597adad3718ce7e0a4955958a300aaa34e31edafdee6f498bb95",
+      "proposal_item_hash": "c164c7f85cf549262bc2e2cbd7c10bef605035f7715e29935dc49c66856d64a0"
+    },
+    {
+      "sample_id": "high_school_computer_science/test/41",
+      "language": "ko",
+      "before": {
+        "question": "파이썬 3에서 목록 = ['abcd', 786, 2.23, 'john', 70.2]인 경우, 출력 목록[1:3]의 결괏값은 무엇입니까?",
+        "option_a": "['abcd', 786, 2.23, 'john', 70.2]",
+        "option_b": "abcd",
+        "option_c": "[786, 2.23]",
+        "option_d": "해당 사항 없음"
+      },
+      "after": {
+        "question": "파이썬 3에서 목록 = ['abcd', 786, 2.23, 'john', 70.2]일 때 print(목록[1:3])의 출력은 무엇입니까?",
+        "option_a": "['abcd', 786, 2.23, 'john', 70.2]",
+        "option_b": "abcd",
+        "option_c": "[786, 2.23]",
+        "option_d": "해당 사항 없음"
+      },
+      "gold_answer": "C",
+      "reason": "파이썬 코드로 번역된 출력 표현을 print 함수 호출로 복원하고 목록을 실제 변수명으로 일관되게 사용했습니다. 정답을 문장에 추가하지 않았습니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "a5ea35d27f729cf2cc737b3771ef1948cf76a72ffe56b03bb1b622c7671025a6",
+      "proposal_item_hash": "5033853ed1038e8cb5d31fdda67f3fa27f165eac7b2d627c976dfaf3693791a9"
+    },
+    {
+      "sample_id": "high_school_mathematics/test/104",
+      "language": "ko",
+      "before": {
+        "question": "20에서 69 사이에서 서로 다른 5개의 정수를 무작위로 선택할 때, 각각의 정수가 서로 다른 십의 자리를 가질 확률은 얼마입니까?",
+        "option_a": "\\frac{1}{4}",
+        "option_b": "\\frac{1}{3}",
+        "option_c": "\\frac{1000}{52969}",
+        "option_d": "\\frac{2500}{52969}"
+      },
+      "after": {
+        "question": "20 이상 69 이하에서 서로 다른 5개의 정수를 무작위로 선택할 때, 각각의 정수가 서로 다른 십의 자리를 가질 확률은 얼마입니까?",
+        "option_a": "\\frac{1}{4}",
+        "option_b": "\\frac{1}{3}",
+        "option_c": "\\frac{1000}{52969}",
+        "option_d": "\\frac{2500}{52969}"
+      },
+      "gold_answer": "D",
+      "reason": "고정된 영어의 inclusive를 근거로 한국어 기준문과 확장문에 양 끝값 포함을 명시했습니다. 축약문의 20부터 69까지와 같은 구간입니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "b8ef893a9e0f6e0851676052aa2277018803924c89d9f938d14e35747e403549",
+      "proposal_item_hash": "b0c0a77ea49467b28131805aefcc1884c259017fccdcffbbc695be928f7230ea"
+    },
+    {
+      "sample_id": "machine_learning/test/43",
+      "language": "ko",
+      "before": {
+        "question": "설명문 1|ID3 알고리즘으로 확실히 최정의 의사결정 트리를 찾을 수 있습니다. 설명문 2| 밀도가 모든 곳에서 0이 아닌 f()인 연속적인 확률분포를 생각해 봅시다. x 값의 확률은 f(x)와 같습니다.",
+        "option_a": "참, 참",
+        "option_b": "거짓, 거짓",
+        "option_c": "참, 거짓",
+        "option_d": "거짓, 참"
+      },
+      "after": {
+        "question": "설명문 1|ID3 알고리즘으로 확실히 최적의 의사결정 트리를 찾을 수 있습니다. 설명문 2| 밀도가 모든 곳에서 0이 아닌 f()인 연속적인 확률분포를 생각해 봅시다. x 값의 확률은 f(x)와 같습니다.",
+        "option_a": "참, 참",
+        "option_b": "거짓, 거짓",
+        "option_c": "참, 거짓",
+        "option_d": "거짓, 참"
+      },
+      "gold_answer": "B",
+      "reason": "영어의 optimal decision tree에 맞춰 최정의라는 오자를 최적의로 고쳤습니다. 명제의 진릿값을 바꾸는 수정은 하지 않았습니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "d9e8fc4f106fd46fb5518d78e05c456bc24462089f8cafb86d2574386f5fde71",
+      "proposal_item_hash": "f54253fc3f5dffa411aa3dc205948dd62a9b539c5fb853844ce8018bc3e96b5d"
+    },
+    {
+      "sample_id": "marketing/test/218",
+      "language": "ko",
+      "before": {
+        "question": "비개인적인 미디어를 사용하여 고객, 잠재 고객, 기타 중요한 이해관계자와의 개인적이고 중개적인 자유로운 커뮤니케이션을 생성하고 유지하는 마케팅 커뮤니케이션 도구는 다음 중 무엇인가요?",
+        "option_a": "직접 마케팅",
+        "option_b": "광고",
+        "option_c": "홍보",
+        "option_d": "판매 프로모션"
+      },
+      "after": {
+        "question": "비개인적인 미디어를 사용하여 고객, 잠재 고객, 기타 중요한 이해관계자와의 개인적이며 중개자가 없는 커뮤니케이션을 생성하고 유지하는 마케팅 커뮤니케이션 도구는 다음 중 무엇인가요?",
+        "option_a": "직접 마케팅",
+        "option_b": "광고",
+        "option_c": "홍보",
+        "option_d": "판매 프로모션"
+      },
+      "gold_answer": "A",
+      "reason": "고정된 영어의 intermediary free를 중개자가 없는으로 복원했습니다. 고객·잠재 고객·기타 이해관계자와 비개인적 매체 조건은 유지했습니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "0d985992159c7d24d3aadf8038e5d5986ef98cded2e64897c2010cd8fff76e8b",
+      "proposal_item_hash": "a8b989dda99ed13c756e5d749e04d55a2c742ef04f26f816812d54fb4c7ab0aa"
+    },
+    {
+      "sample_id": "miscellaneous/test/217",
+      "language": "ko",
+      "before": {
+        "question": "유치원 교사는 학생들에게 그날 결석한 학생 수, 간식 시간에 각 학생이 하나씩 먹을 수 있게 간식 컵이 충분한지, 쉬는 시간에 공을 몇 개 가지고 나가는지, 쉬는 시간 후에 몇 개를 다시 가져오는지 알아보도록 합니다. 다음 중 교사가 학생들에게 내리는 결정에 맞춰 가장 밀접한 개념은 무엇입니까?",
+        "option_a": "분류",
+        "option_b": "집계",
+        "option_c": "패턴화",
+        "option_d": "배치"
+      },
+      "after": {
+        "question": "유치원 교사는 학생들에게 그날 결석한 학생 수, 간식 시간에 각 학생이 하나씩 먹을 수 있게 간식 컵이 충분한지, 쉬는 시간에 공을 몇 개 가지고 나가는지, 쉬는 시간 후에 몇 개를 다시 가져오는지 알아보도록 합니다. 다음 중 교사가 학생들에게 알아보도록 한 사항과 가장 밀접한 개념은 무엇입니까?",
+        "option_a": "분류",
+        "option_b": "집계",
+        "option_c": "패턴화",
+        "option_d": "배치"
+      },
+      "gold_answer": "B",
+      "reason": "영어의 determinations the teacher is having the students make에 따라 질문 대상을 교사의 결정에서 교사가 학생들에게 알아보게 한 사항으로 바로잡았습니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "506c318befc1f41ba6c3409f467b2d32f5b1e6ef1a3f52221307ce262c4e8e39",
+      "proposal_item_hash": "852b10aa52442354a041d8a48764a080fc68d15a1dd7f513edd58e0b41468a9b"
+    },
+    {
+      "sample_id": "miscellaneous/test/7",
+      "language": "ko",
+      "before": {
+        "question": "다음 중 온도 변화가 가장 적은 물질은 무엇입니까?",
+        "option_a": "구리",
+        "option_b": "탄소",
+        "option_c": "게르마늄",
+        "option_d": "실리콘"
+      },
+      "after": {
+        "question": "다음 중 전기 저항이 온도 변화의 영향을 가장 적게 받는 물질은 무엇입니까?",
+        "option_a": "구리",
+        "option_b": "탄소",
+        "option_c": "게르마늄",
+        "option_d": "실리콘"
+      },
+      "gold_answer": "A",
+      "reason": "고정된 영어에 있는 resistance를 전기 저항으로 복원하고 온도 변화가 그 저항에 미치는 영향을 묻도록 고쳤습니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "0f1bb19b7bbef6c4406c415eb1aac2f666a541bcb38101efc3dab3694057deac",
+      "proposal_item_hash": "1e9c396f3048363693895fc442d580c632e3eaf7af68188affca2109bfaab4fd"
+    },
+    {
+      "sample_id": "nutrition/test/131",
+      "language": "ko",
+      "before": {
+        "question": "다음 중 비타민 D 결핍을 악화시키는 요인은 무엇입니까?",
+        "option_a": "프로트롬빈의 혈장 농도",
+        "option_b": "프리프로트롬빈의 혈장 농도",
+        "option_c": "알칼리성 인산분해효소의 혈장 활성도",
+        "option_d": "산성 인산분해효소의 혈장 활성도"
+      },
+      "after": {
+        "question": "다음 중 비타민 D 결핍 시 증가하는 것은 무엇입니까?",
+        "option_a": "프로트롬빈의 혈장 농도",
+        "option_b": "프리프로트롬빈의 혈장 농도",
+        "option_c": "알칼리성 인산분해효소의 혈장 활성도",
+        "option_d": "산성 인산분해효소의 혈장 활성도"
+      },
+      "gold_answer": "C",
+      "reason": "영어의 increase in vitamin D deficiency에 맞춰 결핍을 악화시키는 원인 질문을 결핍 상태에서 증가하는 항목에 관한 질문으로 복원했습니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "ca400b047feb6edc7600fec56e9dcdf700c29a643a6059b897be97e85f76f008",
+      "proposal_item_hash": "cc650807493bacdba432d74d82a2485bddb6b83493dc2b6a33a29040b002d20a"
+    },
+    {
+      "sample_id": "professional_accounting/test/123",
+      "language": "ko",
+      "before": {
+        "question": "액면가가 $500인 전환사채가 $520에 매도되고 있습니다. 전환율이 20%인 경우 전환가는 얼마입니까?",
+        "option_a": "$19.23",
+        "option_b": "$20.18",
+        "option_c": "$25.00",
+        "option_d": "$26.00"
+      },
+      "after": {
+        "question": "액면가가 $500인 전환사채가 $520에 매도되고 있습니다. 전환 비율이 20인 경우 전환가는 얼마입니까?",
+        "option_a": "$19.23",
+        "option_b": "$20.18",
+        "option_c": "$25.00",
+        "option_d": "$26.00"
+      },
+      "gold_answer": "C",
+      "reason": "고정된 영어의 conversion ratio is 20에 맞춰 잘못 붙은 백분율 표시를 없앴습니다. 액면가·매도가·질문과 선택지 금액은 유지했습니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "ea7a48ab37091cd308753b2909416aa12ae11c46fd34fe2550a461b9f303f4e0",
+      "proposal_item_hash": "839f554c8a499d1c8b0e13cb1bd074ccc2aa35c69a08fd03af974ab402522c6e"
+    },
+    {
+      "sample_id": "professional_medicine/test/70",
+      "language": "ko",
+      "before": {
+        "question": "18세의 남성이 흉부에 찔린 상처를 입고 10분 후에 응급실에 입원했습니다. 도착 시 그는 통증 자극에 반응하지 않았습니다. 맥박은 분당 130회, 호흡은 분당 8회로 얕고, 측정 가능한 수축기 혈압은 60 mm Hg입니다. 환자는 기도 삽관과 기계적 인공호흡을 받고 있으며, 0.9%의 식염수 주입을 시작했습니다. 5분 후 맥박은 분당 130회, 혈압은 70/40 mm Hg입니다. 검사에서는 왼쪽 육각골 중간 선에서 6개 간격의 2cm 상처가 확인되었습니다. 정맥 경련이 있습니다. 호흡 소리는 정상입니다. 기관은 중간 선에 위치해 있습니다. 심장 소리는 들리지 않습니다. 다음 중 가장 적절한 치료 단계는 무엇입니까?",
+        "option_a": "흉부 엑스레이",
+        "option_b": "초음파 심장 검진",
+        "option_c": "기관지경 검사",
+        "option_d": "심장막 천자술"
+      },
+      "after": {
+        "question": "18세의 남성이 흉부에 찔린 상처를 입고 10분 후에 응급실에 입원했습니다. 도착 시 그는 통증 자극에 반응하지 않았습니다. 맥박은 분당 130회, 호흡은 분당 8회로 얕고, 측정 가능한 수축기 혈압은 60 mm Hg입니다. 환자는 기도 삽관과 기계적 인공호흡을 받고 있으며, 0.9%의 식염수 주입을 시작했습니다. 5분 후 맥박은 분당 130회, 혈압은 70/40 mm Hg입니다. 검사에서는 왼쪽 쇄골중간선의 제6늑간에 있는 2cm 상처가 확인되었습니다. 경정맥 팽창이 있습니다. 호흡 소리는 정상입니다. 기관은 중간 선에 위치해 있습니다. 심장 소리는 들리지 않습니다. 다음 중 가장 적절한 치료 단계는 무엇입니까?",
+        "option_a": "흉부 엑스레이",
+        "option_b": "초음파 심장 검진",
+        "option_c": "기관지경 검사",
+        "option_d": "심장막 천자술"
+      },
+      "gold_answer": "D",
+      "reason": "고정된 영어의 left sixth intercostal space at the midclavicular line 및 jugular venous distention에 따라 손상된 위치·소견 번역을 복원했습니다. 진단명이나 치료 힌트는 덧붙이지 않았습니다.",
+      "reviewer": "강현우",
+      "human_approved": true,
+      "reviewed_text_hash": "9bb7502090ea99e7cf91037ca2a2631b73321f0105f83d60c830de4448b99db9",
+      "proposal_item_hash": "cab1189d2465eafab5e0e5cf76f061546200fb25e2a81f6fbab59db34c3ef872"
+    }
+  ]
+}

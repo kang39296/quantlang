@@ -1,16 +1,20 @@
 {
-  "review_type": "ai_cross_review",
-  "human_validated": false,
-  "evidence_class": "exploratory supporting evidence",
-  "N_ids": 142,
-  "N_language_pairs": 284,
-  "review_evidence_sha256": "898f517e12d69f1698a85b22ec5725afc2623ef12b9aa977f26a88c444247ea6",
+  "review_type": "human",
+  "human_validated": true,
+  "evidence_class": "revised exploratory experiment; explicit human review",
+  "N_ids": 194,
+  "N_language_pairs": 388,
+  "review_evidence_sha256": null,
+  "approval_manifest_sha256": "0f710e1fd246855bf0c2d0f311d2e4c534dc832824a1d29aebfc1f5ed9ee264c",
+  "source_corrections_sha256": "dc143155b2775d9ac040b296248d75fdebc2106c0101046cdd0aa221089f2011",
+  "human_review_receipt_sha256": "4e9923067833bdcdbc40f76e1a226c8c1ea6632145090d44145a6e0e6d9c5d22",
+  "revision_policy_sha256": "5abd31d473f31f3b947434338d7eb75ba858ddf5a783241296f68fc87f2e1e8f",
   "artifact_sha256": {
-    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-primary-contrast.csv": "9a7f04d634bce244be778c6b46ae8250d097574e3540f16c9b3bac021af5f72b",
-    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-all-contrasts.csv": "06f0603935c27e7727c0eb954fc684d2426e2bac190619f2723c70e577f13d6c",
-    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-summary.csv": "27348d60bb983ba1a024c6f2466a1f197510705b7c3dc0cc4f6d349e7094a971",
-    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-actual-length-ordering.csv": "470e94db2f587a7214fefb418592691128239d280404e141eff34a02c9cff28d",
-    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-length-order-summary.csv": "d56cddd8ab658bacd1f5763f04cbc844c903e53bc58a738ce88b3dbd11de9726"
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-primary-contrast.csv": "762b46b1788b45eaa37443d1e41007303bfd31f64fc86076f16a0129a83b75ae",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-all-contrasts.csv": "8e4bd6e719c5c148c5231026821618b56d5f697a9e341db49079d6a4f71a8bd7",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-summary.csv": "f7b7ac9db672be1cc6e330a1988c3304887019f69063468c786e444eb667d7d3",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-actual-length-ordering.csv": "a371c619250a53b2d22cc10c91b58fa5f4441ba401e583118dc194cbbc0cd5e7",
+    "results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-length-order-summary.csv": "ee6f5205fecba7620fa6ded6432ec66e811fd2ba67d509cae03c41088e967b5f"
   },
   "bootstrap": "2000 question-ID clusters, seed42; equal en/ko mean per ID for pooled contrasts",
   "secondary_contrasts": "language-specific long-short; long-original and short-original; descriptive95% CIs, no extra confirmatory tests"

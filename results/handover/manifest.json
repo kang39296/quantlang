@@ -1,0 +1,87 @@
+{
+  "format": "quantlang-measured-score-bundle-v1",
+  "total_rows": 58719,
+  "description": "All measured raw columns and values, compacted without inference; original shards retained locally",
+  "entries": [
+    {
+      "file": "Qwen2.5-3B-Instruct-fp16.parquet",
+      "model_directory": "Qwen2.5-3B-Instruct",
+      "precision": "fp16",
+      "rows": 19090,
+      "source_shards": 19090,
+      "source_bytes": 517386035,
+      "bytes": 5244730,
+      "sha256": "d3e867f75b58836f344853d80f0c995dda2e0ada444d7bcf479a4bf26522f3a7",
+      "model_revisions": [
+        "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+      ],
+      "dataset_revisions": [
+        "0e619dbeb34206cd48705a1a0ea7fb21cae09993"
+      ]
+    },
+    {
+      "file": "Qwen2.5-3B-Instruct-fp4.parquet",
+      "model_directory": "Qwen2.5-3B-Instruct",
+      "precision": "fp4",
+      "rows": 9695,
+      "source_shards": 9695,
+      "source_bytes": 250458137,
+      "bytes": 3145794,
+      "sha256": "d85efd57679eafcea8f88bb32e65f8cb501ebcfcffd2bc9a9e8cd79aa48616da",
+      "model_revisions": [
+        "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+      ],
+      "dataset_revisions": [
+        "0e619dbeb34206cd48705a1a0ea7fb21cae09993"
+      ]
+    },
+    {
+      "file": "Qwen2.5-3B-Instruct-nf4.parquet",
+      "model_directory": "Qwen2.5-3B-Instruct",
+      "precision": "nf4",
+      "rows": 19090,
+      "source_shards": 19090,
+      "source_bytes": 517156905,
+      "bytes": 5244831,
+      "sha256": "4d093218a52c0ff0bed792b3be41a466213842dab7ec8d595ecab91ddadc5d7d",
+      "model_revisions": [
+        "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+      ],
+      "dataset_revisions": [
+        "0e619dbeb34206cd48705a1a0ea7fb21cae09993"
+      ]
+    },
+    {
+      "file": "gemma-3-1b-it-fp16.parquet",
+      "model_directory": "gemma-3-1b-it",
+      "precision": "fp16",
+      "rows": 5422,
+      "source_shards": 5422,
+      "source_bytes": 146167067,
+      "bytes": 1388366,
+      "sha256": "2ca99080f5d48809d6884d60d76056a1590235faf1ff409df2e99c94d12094b3",
+      "model_revisions": [
+        "dcc83ea841ab6100d6b47a070329e1ba4cf78752"
+      ],
+      "dataset_revisions": [
+        "0e619dbeb34206cd48705a1a0ea7fb21cae09993"
+      ]
+    },
+    {
+      "file": "gemma-3-1b-it-nf4.parquet",
+      "model_directory": "gemma-3-1b-it",
+      "precision": "nf4",
+      "rows": 5422,
+      "source_shards": 5422,
+      "source_bytes": 146101959,
+      "bytes": 1392607,
+      "sha256": "240f4ae86bf6ddd652a6ff116860932686685fce0d51f16933bd7a4828120afb",
+      "model_revisions": [
+        "dcc83ea841ab6100d6b47a070329e1ba4cf78752"
+      ],
+      "dataset_revisions": [
+        "0e619dbeb34206cd48705a1a0ea7fb21cae09993"
+      ]
+    }
+  ]
+}

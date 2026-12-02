@@ -1,0 +1,21 @@
+{
+  "scope": "Final human-approved 194-ID paraphrase continuation; no parameter or selection changes after outcomes",
+  "source_review": "manifests/paraphrase-human-review-status.json",
+  "baseline_reuse_per_precision": 369,
+  "new_inputs_per_precision": 795,
+  "analysis_changes": [
+    "Bind saved analysis to approval/source-correction/review/policy hashes",
+    "Label revised JSD contrast exploratory; final human review",
+    "Do not rerun unchanged main NF4/FP4 comparison during paraphrase-only analysis"
+  ],
+  "transformers_warning": {
+    "message": "Sliding Window Attention is enabled but not implemented for sdpa",
+    "local_code": ".venv/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:239",
+    "condition": "Warning checks nonzero config.sliding_window without checking use_sliding_window",
+    "use_sliding_window": false,
+    "configured_window": 32768,
+    "maximum_experiment_input_tokens": 538,
+    "action": "Pinned attention backend unchanged; no truncation; warning preserved in stage logs"
+  },
+  "driver_or_system_changes": false
+}

@@ -144,8 +144,22 @@ def build_paraphrase(model, review_mode="human"):
         approved = [(r.sample_id, r.language) in ai_keys for r in review.itertuples()]
     else:
         approved = [boolean_review(v) for v in review.approved]
+    revised_policy = ROOT / "configs/paraphrase-revision.frozen.json"
+    strict_revision = load_json(revised_policy).get("revision") if revised_policy.exists() else None
+    if strict_revision:
+        from .paraphrase_constraints import REVISION
+        if strict_revision != REVISION or review_mode != "human":
+            raise ValueError("Revised 3B requires its explicit human review protocol")
+        if "draft_protocol" not in review or set(review.draft_protocol) != {REVISION}:
+            raise ValueError("A complete revised worklist must be promoted before human approval")
+        decisions_by_id = {}
+        for r, ok in zip(review.to_dict("records"), approved):
+            decisions_by_id.setdefault(r["sample_id"], []).append(ok)
+        if any(any(values) and not all(values) for values in decisions_by_id.values()):
+            raise ValueError("Revised 3B needs paired en/ko inclusion; record paired exclusions explicitly")
     tok, revision = tokenizer_for(model)
-    aligned = pd.read_parquet(ROOT / "data/aligned.parquet").set_index(["sample_id", "language"])
+    from .paraphrase_sources import effective_sources,correction_receipt
+    aligned = effective_sources(ROOT).set_index(["sample_id", "language"])
     records, exclusions, decisions = [], [], []
     for r, ok in zip(review.to_dict("records"), approved):
         original = aligned.loc[(r["sample_id"], r["language"])].to_dict()
@@ -164,6 +178,9 @@ def build_paraphrase(model, review_mode="human"):
             raise ValueError("Approval conflicts with equivalence, answer-preservation or hint decision")
         if not r["short_variant"].strip() or not r["long_variant"].strip():
             raise ValueError("Approved paraphrase text missing")
+        if strict_revision:
+            from .paraphrase_constraints import require_pair
+            require_pair(tok, original, r["short_variant"], r["long_variant"])
         base = prompt_record(tok, original, revision, model)
         base.update(question_token_ratio=1., target_met=True)
         records.append(base)
@@ -188,6 +205,18 @@ def build_paraphrase(model, review_mode="human"):
                         review_provenance=ai_provenance,
                         policy="Paired en/ko eligible IDs only; target misses retained; no outcome-based selection")
         manifest["exclusions"] = ai_provenance["exclusions"]
+    if strict_revision:
+        manifest.update(revision=strict_revision, review_type="human",
+                        human_validated=True,
+                        evidence_class="revised exploratory experiment; explicit human review",
+                        revision_policy_sha256=hashlib.sha256(revised_policy.read_bytes()).hexdigest(),
+                        policy="Hard question-token ranges and serialized short<original<long; paired en/ko; no outcome-based selection")
+    if correction_receipt(ROOT):
+        manifest['source_corrections_sha256']=correction_receipt(ROOT)
+        manifest['source_correction_scope']='Paraphrase baseline, short and long only; canonical benchmark unchanged'
+    review_receipt=ROOT/'manifests/paraphrase-human-review-status.json'
+    if review_receipt.exists():
+        manifest['human_review_receipt_sha256']=hashlib.sha256(review_receipt.read_bytes()).hexdigest()
     freeze_json(ROOT / "manifests/paraphrase-approved.json", manifest)
     frame = pd.DataFrame(records)
     path = ROOT / f"manifests/prompts-{model.split('/')[-1]}-paraphrase.parquet"
@@ -216,6 +245,19 @@ def validate_frozen_paraphrase(model):
     if not approval_path.exists():
         raise RuntimeError("Paraphrase approval manifest absent")
     approval = load_json(approval_path)
+    from .paraphrase_sources import effective_sources,correction_receipt
+    if approval.get('source_corrections_sha256')!=correction_receipt(ROOT):
+        raise ValueError('Frozen paraphrase source correction evidence changed')
+    if approval.get('human_review_receipt_sha256'):
+        receipt=ROOT/'manifests/paraphrase-human-review-status.json'
+        if not receipt.exists() or hashlib.sha256(receipt.read_bytes()).hexdigest()!=approval['human_review_receipt_sha256']:
+            raise ValueError('Frozen final human review receipt changed')
+    revised_policy = ROOT / "configs/paraphrase-revision.frozen.json"
+    if revised_policy.exists():
+        from .paraphrase_constraints import REVISION
+        if (approval.get("revision") != REVISION or approval.get("review_type") != "human"
+                or approval.get("revision_policy_sha256") != hashlib.sha256(revised_policy.read_bytes()).hexdigest()):
+            raise ValueError("Revised 3B approval/policy mismatch")
     if approval.get("review_type") == "ai_cross_review":
         from .ai_review import load_validated_ai_review
         rows, provenance = load_validated_ai_review(root=ROOT)
@@ -256,12 +298,15 @@ def validate_frozen_paraphrase(model):
     tok, revision = tokenizer_for(model)
     if revision != approval["model_revision"]:
         raise ValueError("Paraphrase model revision changed")
-    aligned = pd.read_parquet(ROOT / "data/aligned.parquet").set_index(["sample_id", "language"])
+    aligned = effective_sources(ROOT).set_index(["sample_id", "language"])
     expected = []
     for r in approval["decisions"]:
         original = aligned.loc[(r["sample_id"], r["language"])].to_dict()
         original.update(sample_id=r["sample_id"], language=r["language"])
         validate_review_original(r, original)
+        if revised_policy.exists():
+            from .paraphrase_constraints import require_pair
+            require_pair(tok, original, r["short_variant"], r["long_variant"])
         for variant in [None, "short", "long"]:
             expected.append(prompt_record(tok, original, revision, model,
                 condition="original" if variant is None else "paraphrase_"+variant,
@@ -270,6 +315,8 @@ def validate_frozen_paraphrase(model):
     fields = ["sample_id", "language", "condition", "template_id", "prompt_hash", "token_hash", "model_revision", "dataset_revision",
               "subject", "answer", "model", "tokenizer_revision", "protocol_version", "input_tokens", "question_tokens",
               "question_options_tokens", "template_overhead_tokens", "context_text", "prompt_text"]
+    if correction_receipt(ROOT):
+        fields.append('source_correction_hash')
     sort = ["sample_id", "language", "condition"]
     actual = frame[fields].sort_values(sort).reset_index(drop=True)
     wanted = pd.DataFrame(expected)[fields].sort_values(sort).reset_index(drop=True)

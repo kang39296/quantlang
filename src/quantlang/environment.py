@@ -45,7 +45,9 @@ def preflight():
     atomic_json(ROOT / "manifests/environment.json", result)
     if not (ROOT / "manifests/environment-initial.json").exists():
         atomic_json(ROOT / "manifests/environment-initial.json", result)
-    freeze = command([sys.executable, "-m", "pip", "freeze"])
+    # The project itself is installed separately with -e .; an absolute editable
+    # path in this dependency file would break installation on another machine.
+    freeze = command([sys.executable, "-m", "pip", "freeze", "--exclude-editable"])
     (ROOT / "requirements.lock.txt").write_text(freeze.get("stdout", ""))
     print(result.get("torch", result.get("torch_error")), flush=True)
     return result

@@ -1,3 +1,3 @@
 language,N_ids,mean_long_minus_short_tokens,min_long_minus_short_tokens,max_long_minus_short_tokens,strict_order_fraction,long_greater_short_fraction
-en,142,9.704225352112676,-9,100,0.49295774647887325,0.9647887323943662
-ko,142,15.04225352112676,-3,127,0.5704225352112676,0.9507042253521126
+en,194,20.701030927835053,3,131,1.0,1.0
+ko,194,32.597938144329895,5,180,1.0,1.0

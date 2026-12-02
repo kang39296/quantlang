@@ -1,0 +1,3 @@
+language,N_rows,short_target_met_rate,long_target_met_rate,short_question_tokens_mean,original_question_tokens_mean,long_question_tokens_mean,short_input_tokens_mean,original_input_tokens_mean,long_input_tokens_mean,long_minus_short_input_tokens_mean,long_minus_short_input_tokens_min
+en,194,1.0,1.0,25.551546391752577,33.20618556701031,46.29896907216495,117.68041237113403,125.37628865979381,138.38144329896906,20.701030927835053,3
+ko,194,1.0,1.0,38.27835051546392,48.922680412371136,70.92268041237114,147.93298969072166,158.55154639175257,180.53092783505156,32.597938144329895,5

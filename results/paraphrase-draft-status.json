@@ -1,57 +1,23 @@
 {
-  "expected_question_language_rows": 400,
-  "rows_with_both_drafts": 400,
-  "human_decisions": 0,
-  "human_approved_rows": 0,
-  "human_review_expected_date": null,
-  "human_review_available": false,
-  "review_mode": "independent_ai_cross_review_completed",
-  "rows_still_missing_draft_pairs": 0,
-  "known_failed_authoring_rows": 0,
-  "candidate_rows_excluding_known_failed_authoring": 400,
-  "rows_using_format_regeneration": 13,
-  "all_rows_have_explicit_human_decisions": false,
-  "rows_flagged_by_incomplete_structure_heuristic": 83,
-  "note": "This coverage report does not validate semantic equivalence or substitute for guarded paraphrase-prompts.",
-  "additional_AI_repair": {
-    "run": "results/adversarial_repair/20261130T053000Z",
-    "changed_rows": 158,
-    "changed_variants": 252,
-    "current_priorities": {
-      "0_source_clarification_required": 2,
-      "3_no_issue_detected": 398
-    },
-    "human_approval": false
-  },
-  "ai_cross_review": {
-    "run": "results/paraphrase_ai_cross_review/20261202T064651Z",
-    "human_validated": false,
-    "protocol_version": "paraphrase-ai-cross-review-v1",
-    "review_type": "ai_cross_review",
-    "source_rows": 400,
-    "original_ids": 200,
-    "initial_row_judgments": 800,
-    "initial_variant_judgments": 1600,
-    "total_row_judgments": 916,
-    "followup_row_judgments": 116,
-    "n_included_ids": 142,
-    "n_excluded_ids": 58,
-    "row_status_counts": {
-      "ai_eligible": 312,
-      "ai_ineligible": 88
-    },
-    "exclusion_counts": {
-      "paired_language_exclusion": 28,
-      "reviewer_uncertainty": 4,
-      "source_ambiguity": 84
-    },
-    "issue_status_counts": {
-      "open": 178,
-      "resolved": 77
-    },
-    "edits": 58,
-    "adjudications": 151,
-    "checks": "exact coverage, dataset/source immutability, raw/parsed equality, role separation, current hashes, quotes, boolean/pass flags, round limit, issue closures, paired inclusion",
-    "human_approval_fields_modified": false
-  }
+  "revision": "paraphrase-v4-hard-length-human-review",
+  "status": "complete",
+  "expected_rows": 400,
+  "human_decided_rows": 400,
+  "human_approved_rows": 388,
+  "human_excluded_rows": 12,
+  "human_uncertain_rows": 0,
+  "selected_ids": 200,
+  "retained_ids": 194,
+  "excluded_ids": 6,
+  "retained_variants": 776,
+  "mechanically_ready_rows": 388,
+  "unresolved_rows": 0,
+  "source_corrected_rows": 19,
+  "human_validated": true,
+  "inference_permitted": true,
+  "inference_complete": true,
+  "review_type": "human",
+  "review_receipt": "manifests/paraphrase-human-review-status.json",
+  "approved_ids": 194,
+  "analysis_complete": true
 }

@@ -51,7 +51,8 @@ def prompt_record(tok, row, revision, model, context="", condition="original", t
     labels = candidate_ids(tok, text)
     q = row["question"] if question is None else question
     qo = q + "\n" + "\n".join(f"{a}. {row['option_'+a.lower()]}" for a in "ABCD")
-    return {"sample_id": row["sample_id"], "subject": row["subject"], "language": row["language"],
+    provenance={"source_correction_hash":row['source_correction_hash']} if 'source_correction_hash' in row else {}
+    return {**provenance,"sample_id": row["sample_id"], "subject": row["subject"], "language": row["language"],
             "answer": row["answer"], "dataset_revision": row["dataset_revision"],
             "model": model, "model_revision": revision, "tokenizer_revision": revision,
             "protocol_version": PROTOCOL, "condition": condition, "template_id": template,

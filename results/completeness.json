@@ -59,16 +59,16 @@
     "model": "Qwen/Qwen2.5-3B-Instruct",
     "precision": "fp16",
     "split": "paraphrase",
-    "expected": 852,
-    "complete": 852,
+    "expected": 1164,
+    "complete": 1164,
     "missing": 0
   },
   {
     "model": "Qwen/Qwen2.5-3B-Instruct",
     "precision": "nf4",
     "split": "paraphrase",
-    "expected": 852,
-    "complete": 852,
+    "expected": 1164,
+    "complete": 1164,
     "missing": 0
   }
 ]

@@ -1,0 +1,41 @@
+{
+  "source": "actual completed scoring run logs",
+  "runs": [
+    {
+      "run_id": "20261202T114258Z-74b71d",
+      "precision": "fp16",
+      "expected": 1164,
+      "newly_scored": 795,
+      "reused": 369,
+      "wall_seconds_excluding_load": 59.01155564900182,
+      "sampled_GPU_used_MiB_max": 6697.0,
+      "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "attention": "sdpa",
+      "no_error_or_OOM": true
+    },
+    {
+      "run_id": "20261202T114427Z-0dd210",
+      "precision": "nf4",
+      "expected": 1164,
+      "newly_scored": 795,
+      "reused": 369,
+      "wall_seconds_excluding_load": 94.72486592200221,
+      "sampled_GPU_used_MiB_max": 3423.0,
+      "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "attention": "sdpa",
+      "no_error_or_OOM": true
+    }
+  ],
+  "newly_scored_total": 1590,
+  "reused_total": 738,
+  "status": "complete",
+  "retained_ids": 194,
+  "excluded_ids": 6,
+  "source_corrected_rows": 19,
+  "scored_conditions_per_precision": 1164,
+  "total_scored_conditions": 2328,
+  "analysis_provenance": "results/processed/paraphrase-Qwen2.5-3B-Instruct-nf4-analysis-provenance.json",
+  "figures_generated": 6,
+  "coverage_missing": 0,
+  "tests_passed": 148
+}
