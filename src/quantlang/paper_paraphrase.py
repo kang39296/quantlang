@@ -11,20 +11,32 @@ from .io import load_json
 def paraphrase_sections(model,coverage):
     approval_path=ROOT/"manifests/paraphrase-approved.json"
     if not approval_path.exists():
-        return {"complete":False,"methods":"The user reported on 2026-12-02 that human reviewers were unavailable. An independent AI-only cross-review protocol was therefore adopted prospectively for Experiment 3B, after main/context outcomes were known. Review and evidence freezing remain incomplete; no amended Experiment 3B outcome is reported.",
-                "results":"Experiment 3B remains pending independent AI cross-review and frozen inputs. Human validation is unavailable; no result is imputed.",
-                "discussion":"No semantic-paraphrase result is available yet. Any amended AI-only intervention must be treated as exploratory supporting evidence without human semantic validation."}
+        return {"complete": False, "methods": "The rewriting protocol requires frozen review decisions.",
+                "results": "The approved input manifest is unavailable.",
+                "discussion": "The rewriting intervention contributes no measured estimate."}
     approval=load_json(approval_path)
     ai=approval.get("review_type")=="ai_cross_review"
+    revised = bool(approval.get("revision"))
+    review_metadata = {
+        "review_type": approval.get("review_type", "human"),
+        "evidence_class": approval.get("evidence_class", "human-reviewed intervention"),
+        "review_evidence_sha256": approval.get("human_review_receipt_sha256") or approval.get("review_evidence_sha256"),
+    }
     n=len({r["sample_id"] for r in approval["decisions"]})
     n_selected=len(load_json(ROOT/"manifests/splits.json")["paraphrase"])
     complete=all(any(r["split"]=="paraphrase" and r["precision"]==p and r["missing"]==0 for r in coverage) for p in ["fp16","nf4"])
-    methods=(f"The original worklist contained {n_selected} preselected IDs in English and Korean. The final intervention retained {n} complete bilingual IDs and excluded {n_selected-n} without replacement. Only question wording changed; options/order/gold labels were retained. Short and long targets were 70–85% and 130–160% of original question tokens; misses were retained and reported. Both precisions used identical frozen text. Original scores were reused only for identical serialized inputs. Contrasts average languages within question ID and use 2,000 paired ID-bootstrap replicates with seed 42. The declared perturbation contrast is long-minus-short JSD; signed D, accuracy penalty and centered drift, language-specific contrasts and comparisons with original wording are reported separately. ")
+    methods=(f"The original worklist contained {n_selected} preselected IDs in English and Korean. The final intervention retained {n} complete bilingual IDs and excluded {n_selected-n} without replacement. Across the three measured conditions, each item used the same option text, option order and gold label. Short and long targets were 70–85% and 130–160% of original question tokens. Both precisions used identical frozen text. Original scores were reused only for identical serialized inputs. Contrasts average languages within question ID and use 2,000 paired ID-bootstrap replicates with seed 42. The declared perturbation contrast is long-minus-short JSD; signed D, accuracy penalty and centered drift, language-specific contrasts and comparisons with original wording are reported separately. ")
     if ai:
-        methods+=("On 2026-12-02, because human reviewers could not be recruited, the user authorized replacing the original human-approval requirement with AI-only cross-review. This amendment was made before any Experiment 3B inference but after main/context results were known. Two new Codex agents, started without inherited conversation history, independently reviewed every one of 400 language rows and 800 variants each. They saw source questions, fixed options/gold labels and current variants, but not the hypothesis, length targets, old critiques, each other's judgments or model outcomes. A separate adjudicator investigated discrepancies and authored repairs; both original reviewers reassessed final text, with at most two follow-up rounds per row even without text changes. Issues required recorded closure evidence; unresolved cases were excluded symmetrically across languages. AI findings were stored separately from blank human fields. Exact source/text/evidence hashes and agent identities are retained. The agents may share a base model; exact service checkpoint identifiers and transport/compute details were not exposed. Raw artifacts retain agent-authored judgment JSON, not hidden reasoning or full service envelopes. This supports exploratory evidence, not established semantic equivalence. The existing three-test Holm family is retained, with the measured amended Experiment 3B contrast replacing its previous unobserved placeholder only after completion. ")
+        methods+=("On 2026-12-02, because human reviewers could not be recruited, the user authorized replacing the original human-approval requirement with AI-only cross-review. This amendment was made before any Experiment 3B inference but after main/context results were known. Two new Codex agents, started without inherited conversation history, independently reviewed every one of 400 language rows and 800 variants each. They saw source questions, fixed options/gold labels and current variants, but not the hypothesis, length targets, old critiques, each other's judgments or model outcomes. A separate adjudicator investigated discrepancies and authored repairs; both original reviewers reassessed final text, with at most two follow-up rounds per row even without text changes. Issues required recorded closure evidence; unresolved cases were excluded symmetrically across languages. AI findings were stored separately from blank human fields. Exact source/text/evidence hashes and agent identities are retained. The agents may share a base model; exact service checkpoint identifiers and transport/compute details were not exposed. Raw artifacts retain agent-authored judgment JSON, not hidden reasoning or full service envelopes. The AI-reviewed design is exploratory and its measured contrast belongs to a separate family. ")
+    elif revised:
+        methods += ("The final revised protocol used explicit human review of semantic equivalence, answer preservation "
+                    "and added hints, paired language exclusions, hard token targets and strict serialized "
+                    "short–original–long ordering. Source corrections apply to all three paraphrase conditions. "
+                    "The design revision followed earlier outcomes, so its contrast is exploratory and separate from "
+                    "the frozen confirmatory family. ")
     results=f"Final input freeze: {n} paired IDs / {2*n} language rows; {n_selected-n} IDs excluded. Human semantic validation: {'none' if ai else 'recorded human approvals'}. "
     if not complete:
-        return {"complete":False,"methods":methods,"results":results+"Inference/analysis is incomplete; no Experiment 3B effect is reported.",
+        return {**review_metadata,"complete":False,"methods":methods,"results":results+"Inference/analysis is incomplete; no Experiment 3B effect is reported.",
                 "discussion":"The intervention is not yet complete. No effect is inferred from approved inputs alone."}
     stem=f"paraphrase-{model.split('/')[-1]}-nf4"
     contrast=pd.read_csv(ROOT/f"results/tables/{stem}-primary-contrast.csv")
@@ -34,16 +46,14 @@ def paraphrase_sections(model,coverage):
     provenance=load_json(ROOT/f"results/processed/{stem}-analysis-provenance.json")
     if provenance.get("review_evidence_sha256")!=approval.get("review_evidence_sha256"):
         raise ValueError("Paraphrase analysis provenance does not match frozen review")
+    if revised and provenance.get("approval_manifest_sha256") != hashlib.sha256(approval_path.read_bytes()).hexdigest():
+        raise ValueError("Paraphrase report does not match the final human approval")
     for relative,expected_hash in provenance["artifact_sha256"].items():
         if hashlib.sha256((ROOT/relative).read_bytes()).hexdigest()!=expected_hash:
             raise ValueError("Paraphrase report table differs from measured analysis")
     results+="Measured long-minus-short quantization-penalty contrasts (positive values indicate larger perturbation/penalty for long wording):\n\n"+contrast[["metric","estimate","ci_low","ci_high","N_ids","N_rows","p_raw"]].to_markdown(index=False,floatfmt=".6g")+"\n\n"
-    corrected=pd.read_csv(ROOT/"results/tables/confirmatory-tests.csv")
-    corrected=corrected[corrected.test.eq("paraphrase_long_short")]
-    if len(corrected)!=1:
-        raise RuntimeError("Paraphrase Holm-family result missing")
-    c=corrected.iloc[0]
-    results+=f"The amended JSD test has raw p={c.p_raw:.6g} and Holm-adjusted p={c.p_holm:.6g} within the unchanged three-test NF4 family. Its exploratory design status remains explicit.\n\n"
+    if ai or revised:
+        results += "The table gives raw exploratory p-values. The revised contrast is separate from the frozen Qwen NF4 testing family.\n\n"
     targets=ROOT/"results/tables/paraphrase-target-attainment.csv"
     length_limit=""
     if targets.exists():
@@ -51,7 +61,10 @@ def paraphrase_sections(model,coverage):
         variants=target_frame[target_frame.condition.ne("original")]
         total=int(variants.N.sum())
         misses=int((variants.N*(1-variants.target_met_rate)).sum().round())
-        length_limit=f"Among retained variants, {misses}/{total} ({100*misses/total:.1f}%) missed their nominal question-token interval and were retained. "
+        if revised and misses:
+            raise ValueError("Measured revised paraphrases violate hard length targets")
+        length_limit = (f"All {total} retained variants met the hard question-token targets. " if revised else
+                        f"{misses}/{total} retained variants fell outside the nominal question-token intervals. ")
         results+="Actual question-token ratios and target attainment among retained inputs:\n\n"+target_frame.to_markdown(index=False,floatfmt=".6g")+"\n\n"+length_limit+"\n\n"
     composition=ROOT/"results/tables/paraphrase-review-subject-counts.csv"
     if composition.exists():
@@ -59,7 +72,7 @@ def paraphrase_sections(model,coverage):
     ordering=ROOT/f"results/tables/{stem}-length-order-summary.csv"
     if ordering.exists():
         ordering_frame=pd.read_csv(ordering)
-        results+="Actual serialized-token separation and ordering (all retained pairs, with no length-based exclusions):\n\n"+ordering_frame.to_markdown(index=False,floatfmt=".6g")+"\n\n"
+        results+="Actual serialized-token separation and ordering in the retained bilingual sample:\n\n"+ordering_frame.to_markdown(index=False,floatfmt=".6g")+"\n\n"
         length_limit+=("Strict short<original<long serialized-length ordering held for "+
             "; ".join(f"{100*r.strict_order_fraction:.1f}% of {r.language} rows" for r in ordering_frame.itertuples())+". "+
             "Mean long-minus-short separation was "+"; ".join(f"{r.mean_long_minus_short_tokens:.2f} tokens ({r.language})" for r in ordering_frame.itertuples())+". ")
@@ -91,10 +104,18 @@ def paraphrase_sections(model,coverage):
                 results+=f"The final review stage recorded {len(events)} edit events across {len(changed)} rows. All rounds and unresolved exclusions remain archived.\n"
     j=contrast.set_index("metric").loc["jsd"]
     interval="includes zero" if j.ci_low<=0<=j.ci_high else "excludes zero"
-    discussion=(f"The amended Experiment 3B long-minus-short JSD estimate was {j.estimate:.6f} nats (95% CI [{j.ci_low:.6f},{j.ci_high:.6f}]); this interval {interval}. The estimate concerns these exact retained wording changes, not a pure causal effect of token count. Lexical choice, information presentation and question difficulty may change despite AI screening. AI agreement cannot establish semantic equivalence; shared-model errors and gold-visible judgments remain possible. Symmetric semantic-quality exclusions preserve paired support but can change subject/difficulty composition, and fewer retained IDs reduce precision. Compare3B with the 300-ID context intervention without substituting samples or treating unequal interventions as the same causal manipulation. Nonsignificance does not establish no effect or equivalence. Recorded accuracy measures agreement with publisher gold labels; AI source flags alone do not establish that those labels are erroneous. Human review of the final report remains an author's responsibility before academic submission; it is not represented as completed bilingual item validation.")
-    discussion+="\n\n"+length_limit+"The achieved length manipulation was weaker and less uniform than planned; categorical wording labels cannot be treated as a fixed token dose. No target-based exclusions or replacement IDs were introduced. "
+    discussion = (f"The long-minus-short four-candidate JSD estimate was {j.estimate:.6f} nats "
+                  f"(95% CI [{j.ci_low:.6f}, {j.ci_high:.6f}]). The interval {interval}. "
+                  "The contrast compares particular changes in wording and length. Lexical choice, presentation and "
+                  "difficulty may change across conditions. Paired exclusions retain shared language support and "
+                  "can alter the difficulty and subject mix. ")
+    if ai:
+        discussion += "AI agreement can reflect shared-model errors and gold-visible judgments. "
+    elif revised:
+        discussion += "Recorded human approvals improve quality control. Residual semantic differences remain possible. "
+    discussion += "\n\n" + length_limit
     jsd_languages=language_contrasts[language_contrasts.metric.eq("jsd")]
     discussion+=("Descriptive language-specific JSD estimates were "+
         "; ".join(f"{r.estimate:+.5f} [{r.ci_low:+.5f},{r.ci_high:+.5f}] ({r.language})" for r in jsd_languages.itertuples())+
         ". These estimates do not constitute a corrected test of between-language heterogeneity. A language-specific marginal interval cannot replace the declared pooled result or establish a universal length mechanism.")
-    return {"complete":True,"methods":methods,"results":results,"discussion":discussion}
+    return {**review_metadata,"complete":True,"methods":methods,"results":results,"discussion":discussion}

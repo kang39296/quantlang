@@ -1,5 +1,3 @@
-from pathlib import Path
-
 import numpy as np
 import pandas as pd
 
@@ -36,6 +34,9 @@ def write_paper(model):
             part=review[review.sample_id.eq(item["sample_id"])&review.language.eq(item["language"])]
             if len(part) and any(digest(part.iloc[0][v+"_variant"])==h for v,h in item["bad_variant_hashes"].items()):
                 known_failed+=1
+    from .paper_paraphrase import paraphrase_sections
+
+    para = paraphrase_sections(model, coverage)
     complete=lambda split,prec: any(r["split"]==split and r["precision"]==prec and r["missing"]==0 for r in coverage)
     methods=f"""# Methods
 
@@ -65,17 +66,19 @@ Primary length is the nonpadding token count of the full serialized input. Stand
 
 ## Outcomes and statistics
 
-Jensen–Shannon divergence (JSD, natural-log units, range 0 to ln 2) was the primary perturbation outcome. Signed degradation was assessed as D=log p_FP16(gold)−log p_quantized(gold), and accuracy penalty=100(accuracy_FP16−accuracy_quantized) percentage points. Centered logit drift was the RMS of the between-precision four-logit difference after subtracting its common shift. We reported flips, C→C/C→W/W→C/W→W, conditional failure among FP16-correct items, recovery among FP16-wrong items, signed correct-answer margin and top-two margin. Accuracy penalty equals C→W minus W→C with corresponding scaling; this identity was tested.
+Jensen–Shannon divergence (JSD, natural-log units, range 0 to ln 2) between softmax distributions renormalized over the four answer logits was the primary perturbation outcome. Signed degradation was assessed as D=log p_FP16(gold)−log p_quantized(gold), and accuracy penalty=100(accuracy_FP16−accuracy_quantized) percentage points. Centered logit drift was the RMS of the between-precision four-logit difference after subtracting its common shift. We reported flips, C→C/C→W/W→C/W→W, conditional failure among FP16-correct items, recovery among FP16-wrong items, signed correct-answer margin and top-two margin. Accuracy penalty equals C→W minus W→C with corresponding scaling; this identity was tested.
 
 We fit question and language fixed effects with within-ID demeaning: A includes those effects; B adds log serialized token length; C adds signed FP16 margin; D includes both. All specifications use the same observations. Standard errors cluster by question ID, count absorbed question intercepts in the small-sample correction, and use t(G−1) intervals. Length effects per doubling equal the coefficient multiplied by ln 2. Within-R², rank and standardized condition number are reported. No fitted ID effects are transferred across train/test, and we make no out-of-sample prediction claim. Adjustment for margin is descriptive rather than causal mediation and can be mathematically coupled to D.
 
-We used 2,000 paired question-ID bootstrap replicates, seed 42, for marginal 95% CIs, preserving languages/conditions jointly. Language-gap contrasts subtract English within ID. Within-language and pooled length-ratio correlations include question-cluster CIs; pooled correlations have a composition caveat. Fixed 0.9–1.1 token-ratio matching is descriptive with counts/support reported. Exact McNemar tests assess paired accuracy; Holm correction applies within declared families. The primary NF4 family contains the FE-D JSD length slope, longest-context-minus-original JSD contrast and human-reviewed long-minus-short paraphrase contrast; the pending test reserves family size through an explicitly labeled p=1 placeholder. FP4 slope validation is separate. We do not infer equivalence from nonsignificance. Pilot detectable-effect calculations are approximations using measured paired variability, not stopping thresholds.
+We used 2,000 paired question-ID bootstrap replicates, seed 42, for marginal 95% CIs, preserving languages/conditions jointly. Language-gap contrasts subtract English within ID. Within-language and pooled length-ratio correlations include question-cluster CIs; pooled correlations have a composition caveat. Fixed 0.9–1.1 token-ratio matching is descriptive with counts/support reported. Exact McNemar tests assess paired accuracy; Holm correction applies within declared families. The frozen primary NF4 family contains the FE-D JSD length slope, the longest-context-minus-original JSD contrast and the originally planned paraphrase contrast. An amended exploratory paraphrase contrast has a separate family. The unexecuted original slot uses p=1 solely to preserve the frozen multiplicity denominator. FP4 slope validation is separate. We do not infer equivalence from nonsignificance. Pilot detectable-effect calculations are approximations using measured paired variability, not stopping thresholds.
 
 ## Controlled context and paraphrase status
 
 For {len(splits['context'])} preselected main IDs in en/ko/vi, we held the question/options/answer suffix fixed and prepended neutral, language-matched passages from three authored scene families. Whole-sentence prefixes targeted +32/+64/+128 tokens using tokenization on a pilot ID. Actual additions are recorded separately and differ from targets. Together with the original, there are ten conditions per question/language. Original inference is reused only for exactly identical serialized prompt/token hashes. The primary contrast averages longest-minus-original JSD over templates and languages within each ID before bootstrapping; template-specific contrasts describe consistency. Text content, absolute positions and attention also change, so this is not a pure token-count intervention.
 
-English/Korean paraphrase review worklists cover {len(splits['paraphrase'])} preselected IDs, with target short/original length ratios 0.70–0.85 and long/original 1.30–1.60. Draft creation and human approval remain pending. Vietnamese paraphrasing was restricted because no human reviewer was available. No paraphrase was evaluated, no equivalence approval was fabricated, and no semantic-intervention contrast is reported.
+## Question rewriting
+
+{para['methods']}
 
 ## Reproducibility
 
@@ -92,31 +95,6 @@ Every saved observation includes its stable key, model/dataset revisions, precis
             f"We selected the predeclared fallback `{validation['selected_model']}` at revision `{validation['revision']}` (999,885,952 parameters), using the already frozen subject-stratified 500 original IDs and 100 context IDs. The context texts are identical to Qwen's; actual lengths are remeasured using Gemma's tokenizer. "
             "Each precision requires independent scoring/memory smoke validation before main inference. [HF launch documentation](https://huggingface.co/blog/gemma3) labels the 1B variant English-oriented; we retain all five predeclared languages and report this coverage limitation. The 1B/3B comparison confounds size, training, advertised language coverage and architecture and does not isolate a tokenizer effect. Complete and pending validation states are distinguished in Results.")
         methods=methods.replace(original,replacement)
-    if drafted:
-        methods=methods.replace("Draft creation and human approval remain pending.",
-            f"Local Qwen generation supplied {drafted}/{len(review)} unreviewed question/language draft pairs, with model revision, generation precision, raw outputs, token counts and errors preserved. Draft generation is separate from forced-choice scoring, uses greedy decoding and KV cache, and never sees the gold label. Human semantic-equivalence, answer-preservation and hint review remain pending; token-target misses must be reported rather than filtered using model outcomes.")
-    generator_path=ROOT/"configs/paraphrase-generator.frozen.json"
-    if generator_path.exists():
-        g=load_json(generator_path)
-        methods+=(f"\n## Paraphrase authoring protocol correction\n\nInitial Qwen-3B authoring attempts produced answers or extra numbered statements, so authoring was stopped before any semantic-intervention outcome inference. All versions and CSV archives are retained. We selected `{g['model']}` at revision `{g['revision']}` for authoring only, with {g['precision'].upper()} weights, FP16 compute and no double quantization. A conservative weight-plus-KV/workspace budget preceded download and a deterministic bilingual 12-row functional check. This generator is not an additional evaluated model family. Editing-only system instructions and authored few-shot examples omit options and gold labels, preserve original statement labels, and prioritize facts over length targets. Experimental forced-choice evaluation remains zero-shot. Length targets/counts continue to use the evaluation Qwen-3B tokenizer. Structural flags are incomplete screening aids, never semantic approvals; spot checks still found potentially incorrect technical definitions or added hints. Every row therefore requires human review, possible repair, and an explicit decision before Experiment3B.\n")
-        repaired=int(review.draft_protocol.str.startswith("draft-v3-format-repair-").sum()) if "draft_protocol" in review else 0
-        if repaired:
-            methods+=f"\nMalformed JSON authoring outputs were preserved. We regenerated only failed rows with empty draft fields using tagged text blocks and, where that failed, one request per variant in the original language; {repaired} current rows use these recovery protocols. Recovery allowed up to2048 generated tokens because legitimate paired targets can exceed the original1024 cap. These authoring changes preceded human review and any semantic-intervention outcome. Repaired text remains unreviewed.\n"
-    if repair:
-        methods+=(f"\n## Adversarial AI editing before human review\n\nAt the user's request, three Codex conversation agents screened the complete worklist and edited flagged drafts before any Experiment3B outcome inference; the coordinating agent made additional corrections after cross-review. Editors received original questions, draft text, critiques and token targets, with options/gold labels omitted from delegated editing inputs. A different agent compared each affected row's final variants with the original and unchanged options. We changed {repair['changed_variants_total_since_snapshot']} variants across {repair['changed_rows_total_since_snapshot']} rows; all source IDs, original questions, options and gold labels were retained. Machine judgments are not human approvals. Exact before/after text, edit reasons, agent identifiers, review quotes and hashes are archived under `results/adversarial_repair/`. These edits used assistant-service agents rather than the local7B generator; exact service checkpoint identifiers and remote compute were not exposed, limiting regeneration of the authoring process. Final approved experimental text must still be frozen separately before evaluation.\n")
-    from .paper_paraphrase import paraphrase_sections
-    para=paraphrase_sections(model,coverage)
-    start=methods.index("English/Korean paraphrase review worklists")
-    end=methods.index("## Reproducibility",start)
-    methods=methods[:start]+"## Amended exploratory semantic-paraphrase intervention\n\n"+para["methods"]+"\n\n"+methods[end:]
-    methods=methods.replace("human-reviewed long-minus-short paraphrase contrast","declared long-minus-short paraphrase contrast")
-    methods=methods.replace("the pending test reserves family size through an explicitly labeled p=1 placeholder",
-                            "an incomplete test reserves family size through an explicitly labeled unobserved p=1 placeholder until measured")
-    methods=methods.replace("Every row therefore requires human review, possible repair, and an explicit decision before Experiment3B.",
-                            "Final evaluation requires explicit review under the amended AI-only protocol described above.")
-    methods=methods.replace("These authoring changes preceded human review and any semantic-intervention outcome. Repaired text remains unreviewed.",
-                            "These authoring changes preceded final input review and any semantic-intervention outcome. Authoring repair itself is not semantic validation.")
-    methods=methods.replace("## Adversarial AI editing before human review","## Earlier adversarial AI editing")
     (directory/"methods.md").write_text(methods)
     qc_path=ROOT/"manifests/duplicate-option-audit-v2.json"
     if qc_path.exists():
@@ -153,7 +131,7 @@ Every saved observation includes its stable key, model/dataset revisions, precis
                 results.append("Actual serialized input lengths in the frozen main sample (nonpadding tokens; descriptive quartiles):\n\n"+
                     transitions[["language","N","token_mean","token_median","token_q25","token_q75"]].to_markdown(index=False,floatfmt=".3f")+"\n")
             slope=reg[reg.outcome.eq("jsd")&reg.specification.eq("D")&reg.term.eq("log_tokens")].iloc[0]
-            results.append(f"With question/language effects and baseline signed margin, the JSD effect per input-length doubling was {fmt(slope.effect_per_doubling,5)} nats (95% CI [{fmt(slope.doubling_ci_low,5)}, {fmt(slope.doubling_ci_high,5)}]; raw p={slope.p_raw:.4g}; {int(slope.N_ids)} ID clusters). This is an adjusted association, not a token-count causal effect. Holm-adjusted tests are reported in `confirmatory-tests.csv`. All nested fits, language coefficients, D and centered-drift slopes are available in the regression tables.\n")
+            results.append(f"With question/language effects and baseline signed margin, the JSD effect per input-length doubling was {fmt(slope.effect_per_doubling,5)} nats (95% CI [{fmt(slope.doubling_ci_low,5)}, {fmt(slope.doubling_ci_high,5)}]; raw p={slope.p_raw:.4g}; {int(slope.N_ids)} ID clusters). This is an adjusted association, not a token-count causal effect. Holm-adjusted tests are reported in `confirmatory-tests-separated.csv`. All nested fits, language coefficients, D and centered-drift slopes are available in the regression tables.\n")
             adjusted=reg[reg.specification.eq("D")&reg.term.eq("log_tokens")].copy()
             adjusted["units_per_doubling"]=adjusted.outcome.map({"jsd":"nats","D":"gold log-probability penalty nats","centered_drift":"centered logit RMS units"})
             results.append("Adjusted length associations for every declared continuous outcome (D and centered drift are secondary, with marginal cluster-t intervals):\n\n"+
@@ -219,11 +197,11 @@ Every saved observation includes its stable key, model/dataset revisions, precis
         results.append("## Second-family status\n\nAuthenticated access is available and Gemma-3-1B-IT was selected by the frozen memory rule; complete paired results remain pending. No outcome is imputed.\n")
     results.append("## Completion and unavailable conditions\n\n"+pd.DataFrame(coverage+validation_coverage)[["model","split","precision","expected","complete","missing"]].to_markdown(index=False)+
         f"\n\nParaphrase authoring worklist: {drafted}/{len(review)} question/language rows contain both text variants. Authoring coverage alone is not approval; the amended review and measured3B status follows.\n")
-    if known_failed:
+    if known_failed and not para['complete']:
         results.append(f"Of the populated text rows, {known_failed} are known wrong-language authoring failures requiring manual rewriting. The other {drafted-known_failed} rows are unvalidated candidates, not established meaning-preserving paraphrases. All source rows and failed outputs remain available; no semantic-intervention outcome is reported for them.\n")
     if repair:
-        results.append(f"The earlier2026-11-30 AI editing stage changed {repair['changed_variants_total_since_snapshot']} variants in {repair['changed_rows_total_since_snapshot']} rows. Its historical row-level screening states were `{repair['current_AI_row_status']}`. These authoring judgments are distinct from the final independent review, and neither establish equivalence nor add experimental outcomes.\n")
-    results.append("## Experiment3B: amended AI-reviewed paraphrases\n\n"+para["results"]+"\n")
+        results.append(f"The earlier2026-11-30 AI editing stage changed {repair['changed_variants_total_since_snapshot']} variants in {repair['changed_rows_total_since_snapshot']} rows. Its historical row-level screening states were `{repair['current_AI_row_status']}`. These authoring judgments are distinct from the final independent review, and they document earlier authoring decisions.\n")
+    results.append("## Experiment 3B — question rewriting\n\n"+para["results"]+"\n")
     targets=ROOT/"results/tables/paraphrase-draft-token-targets.csv"
     if targets.exists():
         results.append("Draft token-target attainment is an authoring-quality report, not an experimental outcome or semantic approval. Target misses are retained:\n\n"+
@@ -273,10 +251,11 @@ Every saved observation includes its stable key, model/dataset revisions, precis
     discussion.append("JSD and centered logit drift quantify distribution/score perturbations, whereas accuracy depends on crossing decision boundaries. Signed D can improve even when accuracy decreases, especially with sharply peaked incorrect predictions; therefore these outcomes must be examined separately. Margin adjustment may capture baseline vulnerability but is not proven mediation and is mathematically coupled to D. Longer sequences are not deeper computation graphs.\n")
     discussion.append("[Marchisio et al. (2024)](https://aclanthology.org/2024.findings-emnlp.935/) motivates language-specific evaluation; [Petrov et al. (2023)](https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html) motivates measuring tokenizer length differences. Neither entails the present hypothesis. [Mekala et al. (2025)](https://aclanthology.org/2025.emnlp-main.479/) studies much longer contexts and several quantizers/models; our short forced-choice inputs and modest context extensions cannot be generalized to ≥64K contexts. Recent calibration-language work is relevant background, but NF4/FP4 here uses no calibration data, so its calibration recommendations are not directly tested. These comparisons do not establish exhaustive novelty.\n")
     discussion.append("## Amended semantic intervention\n\n"+para["discussion"]+"\n")
-    discussion.append("Generalization is restricted to completed tested model/quantizer conditions, one CA benchmark, five translated languages, one instruction language, one forced-choice boundary and weight-only quantization. The stored BF16 checkpoints were cast to the explicitly required FP16 references; conclusions concern those references. A 1B/3B family comparison also changes size, training and architecture. Publisher alignment and automated validation do not replace exhaustive bilingual human verification. Fixed context texts may introduce domain overlaps despite neutral intent. Human semantic validation of paraphrases is unavailable and is not claimed. This course/graduation report retains outstanding author checks of the narrative, references and limitations before academic submission. It has not been externally submitted.\n")
+    discussion.append("Generalization is restricted to completed tested model/quantizer conditions, one CA benchmark, five translated languages, one instruction language, one forced-choice boundary and weight-only quantization. The stored BF16 checkpoints were cast to the explicitly required FP16 references; conclusions concern those references. A 1B/3B family comparison also changes size, training and architecture. Publisher alignment and automated validation do not replace exhaustive bilingual human verification. Fixed context texts may introduce domain overlaps despite neutral intent. The review protocol and evidence class for the rewritten items are documented above. This course/graduation report retains outstanding author checks of the narrative, references and limitations before academic submission. It has not been externally submitted.\n")
     (directory/"discussion.md").write_text("\n".join(discussion))
     atomic_json(directory/"draft_provenance.json",{"model":model,"main_config_hash":digest(cfg),"coverage":coverage+validation_coverage,
                                                    "source":"saved measured CSV tables only; completeness-gated", "submitted":False,
-                                                   "paraphrase_evidence_class":"exploratory supporting evidence; no human validation",
-                                                   "paraphrase_review_evidence_sha256":load_json(ROOT/"manifests/paraphrase-approved.json").get("review_evidence_sha256") if (ROOT/"manifests/paraphrase-approved.json").exists() else None})
+                                                   "paraphrase_evidence_class":para.get("evidence_class"),
+                                                   "paraphrase_review_type":para.get("review_type"),
+                                                   "paraphrase_review_evidence_sha256":para.get("review_evidence_sha256")})
     print("Wrote measured Methods/Results/Discussion drafts",flush=True)

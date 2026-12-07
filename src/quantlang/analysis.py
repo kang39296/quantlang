@@ -398,6 +398,15 @@ def paraphrase_contrasts(frame):
     return pd.DataFrame(rows)
 
 
+def classify_paraphrase_test(approval):
+    if approval.get("revision"):
+        return ("paraphrase_exploratory",
+                "complete; revised exploratory experiment; explicit human review; protocol amended after earlier outcomes")
+    if approval.get("review_type") == "ai_cross_review":
+        return "paraphrase_exploratory", "complete; exploratory AI-reviewed amendment"
+    return "primary_NF4", "complete"
+
+
 def confirmatory(model=MODEL):
     name=model.split("/")[-1]
     original_split="main" if model==MODEL else "second"
@@ -433,14 +442,23 @@ def confirmatory(model=MODEL):
         r=pd.read_csv(paraphrase).query("metric == 'jsd'").iloc[0]
         if r.N_ids!=len({d["sample_id"] for d in approval["decisions"]}):
             raise ValueError("Paraphrase test sample differs from reviewed IDs")
-        status="complete; exploratory AI-reviewed amendment, no human validation" if approval.get("review_type")=="ai_cross_review" else "complete"
-        if approval.get("revision"):
-            status="complete; revised exploratory experiment; explicit human review; protocol amended after earlier outcomes"
-        rows.append({"test":"paraphrase_long_short","family":"primary_NF4","p_raw":r.p_raw,"effect":r.estimate,"ci_low":r.ci_low,"ci_high":r.ci_high,"status":status})
-    for test in (["nf4_length_slope","nf4_context_longest_original","paraphrase_long_short"] if model==MODEL else ["nf4_length_slope","nf4_context_longest_original"]):
-        if test not in [r["test"] for r in rows]:
-            rows.append({"test":test,"family":family,"p_raw":1.,"status":"pending; p=1 placeholder reserves family size, not an observed p-value"})
-    table(holm(pd.DataFrame(rows)),"confirmatory-tests" if model==MODEL else f"confirmatory-tests-{name}")
+        para_family, status = classify_paraphrase_test(approval)
+        rows.append({"test":"paraphrase_long_short","family":para_family,"p_raw":r.p_raw,
+                     "effect":r.estimate,"ci_low":r.ci_low,"ci_high":r.ci_high,"status":status})
+    tests = ["nf4_length_slope", "nf4_context_longest_original"]
+    if model == MODEL:
+        tests.append("paraphrase_long_short")
+    for test in tests:
+        if not any(row["test"] == test and row["family"] == family for row in rows):
+            reserved = any(row["test"] == test for row in rows)
+            rows.append({"test": test + ("_reserved" if reserved else ""), "family": family,
+                         "p_raw": np.nan, "status": "unobserved frozen slot; p=1 for multiplicity only"})
+    tests = pd.DataFrame(rows)
+    tests["p_for_holm"] = tests.p_raw.fillna(1.).mask(tests.family.eq("paraphrase_exploratory"))
+    corrected = holm(tests.assign(p_raw=tests.p_for_holm)).assign(p_raw=tests.p_raw)
+    corrected.loc[corrected.p_raw.isna(), "p_holm"] = np.nan
+    table(corrected, "confirmatory-tests-separated" if model==MODEL else f"confirmatory-tests-separated-{name}")
+    return corrected
 
 
 def compare_quantizers(model=MODEL):

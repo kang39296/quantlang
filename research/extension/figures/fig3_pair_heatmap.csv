@@ -1,0 +1,51 @@
+null,a,b,observed,expected,ratio,jaccard,config
+language_x_margin_quintile,en,es,43,23.4964,1.8300675848215044,0.2544378698224852,MMLU · Qwen-3B NF4
+language_x_margin_quintile,en,ko,34,22.5486,1.5078541461554154,0.1798941798941798,MMLU · Qwen-3B NF4
+language_x_margin_quintile,en,vi,41,23.3604,1.7551069331004607,0.2356321839080459,MMLU · Qwen-3B NF4
+language_x_margin_quintile,en,zh,43,24.4977,1.7552668209668665,0.2443181818181818,MMLU · Qwen-3B NF4
+language_x_margin_quintile,es,ko,32,26.1968,1.2215232394796312,0.1777777777777777,MMLU · Qwen-3B NF4
+language_x_margin_quintile,es,vi,38,27.1492,1.3996729185390362,0.1938775510204081,MMLU · Qwen-3B NF4
+language_x_margin_quintile,es,zh,32,22.7142,1.4088103477120038,0.1871345029239766,MMLU · Qwen-3B NF4
+language_x_margin_quintile,ko,vi,36,28.4757,1.2642358221220198,0.1988950276243093,MMLU · Qwen-3B NF4
+language_x_margin_quintile,ko,zh,32,27.3701,1.1691590458200738,0.1608040201005025,MMLU · Qwen-3B NF4
+language_x_margin_quintile,vi,zh,33,25.0893,1.315301742176944,0.1952662721893491,MMLU · Qwen-3B NF4
+language_x_margin_quintile,en,es,130,90.1255,1.4424330516890336,0.3299492385786802,MMLU · Qwen-3B FP4
+language_x_margin_quintile,en,ko,92,78.6269,1.1700830123024053,0.2606232294617563,MMLU · Qwen-3B FP4
+language_x_margin_quintile,en,vi,109,84.8862,1.2840720871001412,0.2853403141361256,MMLU · Qwen-3B FP4
+language_x_margin_quintile,en,zh,123,83.9517,1.4651281629794275,0.3494318181818182,MMLU · Qwen-3B FP4
+language_x_margin_quintile,es,ko,123,94.2896,1.3044916936756548,0.3236842105263158,MMLU · Qwen-3B FP4
+language_x_margin_quintile,es,vi,135,99.8456,1.3520876232903605,0.3443877551020408,MMLU · Qwen-3B FP4
+language_x_margin_quintile,es,zh,103,80.9479,1.2724233735526185,0.2853185595567867,MMLU · Qwen-3B FP4
+language_x_margin_quintile,ko,vi,109,95.9423,1.1360995098095417,0.2986301369863013,MMLU · Qwen-3B FP4
+language_x_margin_quintile,ko,zh,90,81.6021,1.1029127926854825,0.2631578947368421,MMLU · Qwen-3B FP4
+language_x_margin_quintile,vi,zh,102,80.9204,1.2604979708454234,0.2849162011173184,MMLU · Qwen-3B FP4
+language_x_margin_quintile,en,es,19,12.866,1.476760453909529,0.3220338983050847,MMLU · Gemma-1B NF4
+language_x_margin_quintile,en,ko,11,9.8341,1.118556858278846,0.2444444444444444,MMLU · Gemma-1B NF4
+language_x_margin_quintile,en,vi,12,9.5675,1.2542461458061145,0.2666666666666666,MMLU · Gemma-1B NF4
+language_x_margin_quintile,en,zh,10,9.9054,1.009550346275769,0.2631578947368421,MMLU · Gemma-1B NF4
+language_x_margin_quintile,es,ko,20,15.603,1.2818047811318336,0.3508771929824561,MMLU · Gemma-1B NF4
+language_x_margin_quintile,es,vi,25,14.8209,1.686807143965616,0.4629629629629629,MMLU · Gemma-1B NF4
+language_x_margin_quintile,es,zh,14,13.9324,1.0048519996554794,0.3255813953488372,MMLU · Gemma-1B NF4
+language_x_margin_quintile,ko,vi,22,13.0621,1.6842621018059885,0.4888888888888889,MMLU · Gemma-1B NF4
+language_x_margin_quintile,ko,zh,20,13.6189,1.4685473863527891,0.425531914893617,MMLU · Gemma-1B NF4
+language_x_margin_quintile,vi,zh,15,12.0967,1.2400076053799796,0.3947368421052631,MMLU · Gemma-1B NF4
+language_x_margin_quintile,en,es,3,1.1788,2.5449609772650152,0.081081081081081,Belebele · Qwen-7B NF4 (indep.)
+language_x_margin_quintile,en,ko,2,1.1664,1.7146776406035664,0.0571428571428571,Belebele · Qwen-7B NF4 (indep.)
+language_x_margin_quintile,en,vi,3,1.106,2.7124773960216997,0.088235294117647,Belebele · Qwen-7B NF4 (indep.)
+language_x_margin_quintile,en,zh,1,1.0146,0.9856100926473488,0.037037037037037,Belebele · Qwen-7B NF4 (indep.)
+language_x_margin_quintile,es,ko,3,1.5526,1.932242689681824,0.0666666666666666,Belebele · Qwen-7B NF4 (indep.)
+language_x_margin_quintile,es,vi,5,1.7708,2.8235825615541,0.1351351351351351,Belebele · Qwen-7B NF4 (indep.)
+language_x_margin_quintile,es,zh,2,1.2683,1.576913979342427,0.0571428571428571,Belebele · Qwen-7B NF4 (indep.)
+language_x_margin_quintile,ko,vi,3,1.4706,2.039983680130559,0.075,Belebele · Qwen-7B NF4 (indep.)
+language_x_margin_quintile,ko,zh,0,1.1505,0.0,0.0,Belebele · Qwen-7B NF4 (indep.)
+language_x_margin_quintile,vi,zh,1,1.2381,0.80768920119538,0.0333333333333333,Belebele · Qwen-7B NF4 (indep.)
+language_x_margin_quintile,en,es,11,5.934,1.8537243006403776,0.1833333333333333,Belebele · Gemma-4B NF4 (indep.)
+language_x_margin_quintile,en,ko,11,6.6568,1.652445619516885,0.1527777777777778,Belebele · Gemma-4B NF4 (indep.)
+language_x_margin_quintile,en,vi,10,6.4606,1.5478438535120576,0.131578947368421,Belebele · Gemma-4B NF4 (indep.)
+language_x_margin_quintile,en,zh,10,5.5896,1.7890367825962503,0.1428571428571428,Belebele · Gemma-4B NF4 (indep.)
+language_x_margin_quintile,es,ko,9,6.6644,1.3504591561130783,0.1184210526315789,Belebele · Gemma-4B NF4 (indep.)
+language_x_margin_quintile,es,vi,5,7.0689,0.7073236288531455,0.0694444444444444,Belebele · Gemma-4B NF4 (indep.)
+language_x_margin_quintile,es,zh,10,6.2923,1.5892439966308027,0.144927536231884,Belebele · Gemma-4B NF4 (indep.)
+language_x_margin_quintile,ko,vi,9,7.7646,1.1591067150915697,0.1097560975609756,Belebele · Gemma-4B NF4 (indep.)
+language_x_margin_quintile,ko,zh,7,6.9374,1.0090235534926628,0.1014492753623188,Belebele · Gemma-4B NF4 (indep.)
+language_x_margin_quintile,vi,zh,13,8.0439,1.6161314785116672,0.1666666666666666,Belebele · Gemma-4B NF4 (indep.)

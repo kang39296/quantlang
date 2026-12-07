@@ -173,5 +173,13 @@
   },
   "paper_submitted": false,
   "report_format": "course/graduation research report",
-  "all_planned_experiments_complete": true
+  "all_planned_experiments_complete": true,
+  "post_hoc_sprint": {
+    "status": "complete",
+    "analysis_review": "research/FINAL_REVIEW.md",
+    "reproducibility": "research/REPRODUCE.md",
+    "length_hypothesis": "inconclusive",
+    "decision": "GO for independent confirmation of FP16-confidence forecasting",
+    "paraphrase_multiplicity": "Final human-reviewed revision reported separately from the frozen NF4 tests"
+  }
 }

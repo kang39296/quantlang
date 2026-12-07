@@ -1,0 +1,5 @@
+model,order,questions,passages,prompts,pairs,ref_correct,nf4_correct,ref_all_correct,nf4_all_correct,ref_agree,nf4_agree,correct_to_wrong,wrong_to_correct,new_disagreement,resolved_disagreement,joint_eligible,cofailures,expected_cofailures
+qwen7b,shared,881,478,4405,8810,3828,3788,600,581,7448,7376,126,86,435,363,7045,23,4.890536796836562
+qwen7b,shuffled,881,478,4405,8810,3840,3801,595,575,7378,7293,115,76,390,305,7055,12,4.0224523542487525
+gemma4b,shared,881,478,4405,8810,3169,3009,416,378,6429,6267,317,157,958,796,5422,95,29.84037525338443
+gemma4b,shuffled,881,478,4405,8810,3146,3003,389,336,6088,5701,310,167,1037,650,5258,70,29.76751733924069

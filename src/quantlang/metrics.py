@@ -12,12 +12,16 @@ def paired_metrics(reference, quantized):
     frame = reference.merge(quantized, on=keys, suffixes=("_fp16", "_quant"), validate="one_to_one")
     if frame.empty:
         return frame
+    if "token_hash" in reference and "token_hash" in quantized:
+        if not frame.token_hash_fp16.notna().all() or not frame.token_hash_fp16.eq(frame.token_hash_quant).all():
+            raise ValueError("Token identity changed across precision")
     z = frame[[c+"_fp16" for c in SCORES]].to_numpy(dtype=np.float32)
     q = frame[[c+"_quant" for c in SCORES]].to_numpy(dtype=np.float32)
     # Postprocessing deliberately float32 CPU. CI/OLS aggregation uses float64.
     lp = z - logsumexp(z, axis=1, keepdims=True)
     lq = q - logsumexp(q, axis=1, keepdims=True)
     lm = np.logaddexp(lp, lq) - np.float32(np.log(2))
+    # Renormalization is restricted to the four answer candidates.
     pp, pq = np.exp(lp), np.exp(lq)
     frame["jsd"] = np.maximum(0, 0.5 * (np.sum(pp*(lp-lm), axis=1) + np.sum(pq*(lq-lm), axis=1)))
     correct = frame.answer_fp16.map(dict(zip("ABCD", range(4)))).to_numpy()

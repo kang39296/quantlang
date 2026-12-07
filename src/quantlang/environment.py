@@ -3,7 +3,6 @@ import platform
 import shutil
 import subprocess
 import sys
-from pathlib import Path
 
 from . import ROOT
 from .io import atomic_json
@@ -45,9 +44,16 @@ def preflight():
     atomic_json(ROOT / "manifests/environment.json", result)
     if not (ROOT / "manifests/environment-initial.json").exists():
         atomic_json(ROOT / "manifests/environment-initial.json", result)
-    # The project itself is installed separately with -e .; an absolute editable
-    # path in this dependency file would break installation on another machine.
-    freeze = command([sys.executable, "-m", "pip", "freeze", "--exclude-editable"])
-    (ROOT / "requirements.lock.txt").write_text(freeze.get("stdout", ""))
+    lock = ROOT / "requirements.lock.txt"
+    if not lock.exists():
+        # Only initialize a lock from a successful freeze. Receiving hosts are
+        # recorded in environment.json, including their installed packages.
+        freeze = command([sys.executable, "-m", "pip", "freeze", "--exclude-editable"])
+        if freeze.get("returncode") == 0 and freeze.get("stdout", "").strip():
+            try:
+                with lock.open("x") as stream:
+                    stream.write(freeze["stdout"])
+            except FileExistsError:
+                pass
     print(result.get("torch", result.get("torch_error")), flush=True)
     return result
