@@ -1,0 +1,19 @@
+comparison,test,target_halfwidth,measured_ids,observed_halfwidth,projected_ids
+Qwen NF4,nf4_length_slope,0.005,1939,0.04953317974940798,190297
+Qwen NF4,nf4_length_slope,0.01,1939,0.04953317974940798,47575
+Qwen NF4,nf4_length_slope,0.02,1939,0.04953317974940798,11894
+Qwen FP4,fp4_length_slope,0.005,1939,0.06348670069704715,312611
+Qwen FP4,fp4_length_slope,0.01,1939,0.06348670069704715,78153
+Qwen FP4,fp4_length_slope,0.02,1939,0.06348670069704715,19539
+Gemma NF4,nf4_length_slope,0.005,500,0.12301731388433312,302666
+Gemma NF4,nf4_length_slope,0.01,500,0.12301731388433312,75667
+Gemma NF4,nf4_length_slope,0.02,500,0.12301731388433312,18917
+Qwen NF4,nf4_context_longest_original,0.005,300,0.015203157093840965,2774
+Qwen NF4,nf4_context_longest_original,0.01,300,0.015203157093840965,694
+Qwen NF4,nf4_context_longest_original,0.02,300,0.015203157093840965,174
+Gemma NF4,nf4_context_longest_original,0.005,100,0.03775107456695332,5701
+Gemma NF4,nf4_context_longest_original,0.01,100,0.03775107456695332,1426
+Gemma NF4,nf4_context_longest_original,0.02,100,0.03775107456695332,357
+Qwen NF4,paraphrase_long_short,0.005,194,0.0196362950140924,2993
+Qwen NF4,paraphrase_long_short,0.01,194,0.0196362950140924,749
+Qwen NF4,paraphrase_long_short,0.02,194,0.0196362950140924,188

@@ -1,0 +1,13 @@
+{
+  "approved_ids": 194,
+  "excluded_ids": 6,
+  "approved_language_rows": 388,
+  "retained_variants": 776,
+  "all_hard_targets_pass": true,
+  "all_serialized_ordering_pass": true,
+  "all_gold_labels_agree": true,
+  "approved_text_and_options_match": true,
+  "stored_prompt_and_token_hashes_match": true,
+  "human_review_receipt_status": "complete",
+  "receipt_sha256": "4e9923067833bdcdbc40f76e1a226c8c1ea6632145090d44145a6e0e6d9c5d22"
+}

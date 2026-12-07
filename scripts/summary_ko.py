@@ -21,18 +21,19 @@ context=pd.read_csv(tables/f"context-{qwen}-nf4-primary-contrast.csv").query("me
 review=load_json(ROOT/"results/paraphrase-draft-status.json")
 repair=review.get("additional_AI_repair")
 repair_note=(f"추가 AI 수정으로 {repair['changed_rows']}행의 {repair['changed_variants']}개 변형을 변경하고 작성자와 다른 에이전트가 교차 검토했습니다. 이는 사람 승인이 아닙니다. [수정 요약과 현재 우선 확인 목록](../{repair['run']}/summary_ko.md)을 참고하세요." if repair else "")
-failure_note=(f"이 중 **{review['known_failed_authoring_rows']}행은 알려진 언어 오류로 수동 재작성**이 필요합니다. 나머지 **{review['candidate_rows_excluding_known_failed_authoring']}행도 미검증 후보**입니다." if review['known_failed_authoring_rows'] else "현재 작업표에서 등록된 과거 언어 오류의 텍스트 해시와 일치하는 행은 없습니다. 수정된 문장의 의미 보존이 입증됐다는 뜻은 아닙니다.")
+failure_note=(f"이 중 **{review.get('known_failed_authoring_rows', 0)}행은 알려진 언어 오류로 수동 재작성**이 필요합니다. 나머지 **{review['candidate_rows_excluding_known_failed_authoring']}행도 미검증 후보**입니다." if review.get('known_failed_authoring_rows', 0) else "현재 작업표에서 등록된 과거 언어 오류의 텍스트 해시와 일치하는 행은 없습니다. 수정된 문장의 의미 보존이 입증됐다는 뜻은 아닙니다.")
 para_complete=all(any(r['model']=="Qwen/Qwen2.5-3B-Instruct" and r['split']=="paraphrase" and r['precision']==p and r['missing']==0 for r in status['coverage']) for p in ['fp16','nf4'])
 ai_review=review.get('ai_cross_review')
 if para_complete:
     p=pd.read_csv(tables/f"paraphrase-{qwen}-nf4-primary-contrast.csv").query("metric == 'jsd'").iloc[0]
-    paraphrase_note=(f"독립 AI 교차 검토를 거친 **{int(p.N_ids)}개 대응 ID**의 실험3B를 완료했습니다. 긴 질문−짧은 질문의 JSD 변화는 **{ci(p.estimate,p.ci_low,p.ci_high)} nats**입니다. 사람에 의한 의미 검증은 없으며, 설계 변경을 밝힌 탐색적 보조 결과입니다. 기존3검정 Holm 가족은 유지했습니다. 언어별·원문 대비 비교, 실제 길이와 목표 실패율도 저장했습니다.")
-    corrected=pd.read_csv(tables/"confirmatory-tests.csv").query("test == 'paraphrase_long_short'").iloc[0]
+    approval=load_json(ROOT/"manifests/paraphrase-approved.json")
+    review_label="AI 교차 검토" if approval.get("review_type")=="ai_cross_review" else "사람 검토"
+    paraphrase_note=(f"{review_label}를 거친 **{int(p.N_ids)}개 대응 ID**의 실험 3B를 완료했습니다. 긴 질문−짧은 질문의 JSD 변화는 **{ci(p.estimate,p.ci_low,p.ci_high)} nats**입니다. 설계 변경 이후 수행한 탐색적 분석이며, 개정 결과는 사전에 정한 Holm 검정군과 구분했습니다.")
     targets=pd.read_csv(tables/"paraphrase-target-attainment.csv").query("condition != 'original'")
     total=int(targets.N.sum());misses=int((targets.N*(1-targets.target_met_rate)).sum().round())
     ordering=pd.read_csv(tables/f"paraphrase-{qwen}-nf4-length-order-summary.csv")
-    paraphrase_note+=(f" 원 p값은 {corrected.p_raw:.3f}, Holm 보정 p값은 {corrected.p_holm:.3f}입니다. 목표 길이 범위를 벗어난 변형은 **{misses}/{total}개({100*misses/total:.1f}%)**이며 모두 유지했습니다. 실제 short<original<long 순서는 "+
-        ", ".join(f"{r.language} {100*r.strict_order_fraction:.1f}%" for r in ordering.itertuples())+"에서만 성립했습니다. 조작 강도가 약하고 일정하지 않아 무효과나 동치성을 입증하지 못합니다.")
+    paraphrase_note+=(f" 탐색적 원 p값은 {p.p_raw:.3f}입니다. 최종본의 목표 길이 범위 이탈은 {misses}/{total}개입니다. 실제 short<original<long 순서는 "+
+        ", ".join(f"{r.language} {100*r.strict_order_fraction:.1f}%" for r in ordering.itertuples())+"에서 성립했습니다. 신뢰구간은 실질적인 양의 효과도 허용합니다.")
     language_jsd=pd.read_csv(tables/f"paraphrase-{qwen}-nf4-all-contrasts.csv").query("contrast == 'long_minus_short' and metric == 'jsd' and language != 'pooled'")
     paraphrase_note+=(" 언어별 보조 JSD 추정치는 "+", ".join(f"{r.language} {ci(r.estimate,r.ci_low,r.ci_high)}" for r in language_jsd.itertuples())+"입니다. 이 주변 신뢰구간으로 언어 간 차이 검정이나 전체 효과 검정을 대체하지 않습니다.")
 elif ai_review:

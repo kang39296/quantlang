@@ -1,0 +1,30 @@
+{
+  "model_file": "qwen_nf4_models.joblib",
+  "sha256": "a317f05ed6d57107106ebb4495aa77f4dfa31450205c1eb7d405ea3fab78e605",
+  "source_rows": 5421,
+  "events": 871,
+  "training_ids": 1556,
+  "predictors": {
+    "P1": [
+      "log_tokens"
+    ],
+    "P2": [
+      "top_gap"
+    ],
+    "P3": [
+      "entropy"
+    ],
+    "P4": [
+      "top_gap",
+      "entropy"
+    ],
+    "P5": [
+      "top_gap",
+      "entropy",
+      "log_tokens"
+    ]
+  },
+  "source_input_manifest": "47eec91f55295b7f9c8b425b81597684abaa76aed056b39dc0ef156ea9ac8804",
+  "code_sha256": "97fc82fa966ebf81d5741a45a2700ddb8ecf08570d3297725a5ffb4c2fcaef05",
+  "sklearn": "1.6.1"
+}

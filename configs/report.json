@@ -4,7 +4,8 @@
   "manuscript_language": "English, following the research specification",
   "external_submission": false,
   "paraphrase_review_expected_date": null,
-  "paraphrase_review_type": "ai_cross_review",
-  "human_review_available": false,
-  "review_amendment_date": "2026-12-02"
+  "paraphrase_review_type": "human",
+  "human_review_available": true,
+  "paraphrase_evidence_class": "revised exploratory experiment; explicit human review",
+  "historical_ai_review_amendment_date": "2026-12-02"
 }

@@ -41,14 +41,17 @@ if complete(qwen,"main","fp4"):
 if complete(gemma,"second","nf4") and complete(gemma,"second","fp16"):
     r=pd.read_csv(ROOT/"results/tables/second-gemma-3-1b-it-nf4-regressions.csv").query("specification == 'D' and outcome == 'jsd' and term == 'log_tokens'").iloc[0]
     abstract+=f"A 500-ID Gemma-3-1B-IT validation estimated {interval(r.effect_per_doubling,r.doubling_ci_low,r.doubling_ci_high)} nats per doubling. "
-para_complete=all(complete(qwen,"paraphrase",p) for p in ["fp16","nf4"])
+para_complete = all(complete(qwen, "paraphrase", p) for p in ["fp16", "nf4"])
+review_label = {"human": "human-reviewed", "ai_cross_review": "AI-reviewed"}.get(
+    provenance.get("paraphrase_review_type"), "reviewed"
+)
 if para_complete:
     r=pd.read_csv(ROOT/"results/tables/paraphrase-Qwen2.5-3B-Instruct-nf4-primary-contrast.csv").query("metric == 'jsd'").iloc[0]
-    abstract+=f"An amended exploratory AI-reviewed bilingual paraphrase experiment on{int(r.N_ids)} IDs estimated a long-minus-short JSD difference of{interval(r.estimate,r.ci_low,r.ci_high)} nats; human semantic validation was unavailable. "
+    abstract+=f"An amended exploratory {review_label} bilingual paraphrase experiment on {int(r.N_ids)} IDs estimated a long-minus-short four-candidate JSD difference of {interval(r.estimate,r.ci_low,r.ci_high)} nats. "
 abstract+=("Distribution perturbation, average gold-label log loss and forced-choice accuracy need separate interpretation. "
     "The evidence constrains a length-based account but does not identify a pure causal effect of token count. ")
 if not para_complete:
-    abstract+="The amended AI-only paraphrase intervention remains incomplete and contributes no measured outcome."
+    abstract+="The rewriting intervention remains incomplete."
 
 intro="""## Research questions and motivation
 
@@ -56,7 +59,7 @@ Weight quantization reduces model memory, but its effects may differ across lang
 
 1. **RQ1:** How do task accuracy and four-label answer distributions change across aligned languages?
 2. **RQ2:** Does token length retain an association with quantization sensitivity after question, language and margin adjustment?
-3. **RQ3:** How does sensitivity change under neutral-context extensions and short/long question rewording? The amended AI-only paraphrase intervention provides exploratory evidence without human semantic validation.
+3. **RQ3:** How does sensitivity change under neutral-context extensions and short/long question rewording? The rewritten-question results follow an amended exploratory protocol.
 4. **RQ4:** Do findings persist across a second checkpoint family and an alternative 4-bit weight format?
 
 This course/graduation study contributes a resumable local empirical pipeline, paired language evaluations, a controlled text-extension study and robustness checks. The hypothesis is tested without performance-based sample selection or significance-based stopping. Conclusions are bounded by the tested checkpoints, benchmark, scoring rule and input ranges.
@@ -65,7 +68,7 @@ This course/graduation study contributes a resumable local empirical pipeline, p
 
 [Marchisio et al. (2024)](https://aclanthology.org/2024.findings-emnlp.935/) studies multilingual quantization effects, while [Petrov et al. (2023)](https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html) motivates measuring cross-language tokenization differences. [Dettmers et al. (2023)](https://arxiv.org/abs/2305.14314) introduces NF4 in QLoRA; this study uses its weight datatype for inference and performs no fine-tuning. [Singh et al. (2025)](https://aclanthology.org/2025.acl-long.919/) supplies the Global-MMLU benchmark and cultural annotations.
 
-[Mekala et al. (2025)](https://aclanthology.org/2025.emnlp-main.479/) examines much longer-context quantization settings; the present short forced-choice prompts and modest extensions test a narrower range. [Chimoto et al. (2026)](https://aclanthology.org/2026.eacl-long.223/) and [Waskito et al. (2026)](https://aclanthology.org/2026.findings-aacl.9/) provide calibration-language and multilingual-quantization context. Our NF4/FP4 conditions use no calibration data. The literature review is targeted and does not establish exhaustive novelty. Official source links and verified BibTeX are retained in [sources.md](sources.md) and [references.bib](references.bib).
+[Mekala et al. (2025)](https://aclanthology.org/2025.emnlp-main.479/) examines much longer-context quantization settings; the present short forced-choice prompts and modest extensions test a narrower range. [Chimoto et al. (2026)](https://aclanthology.org/2026.eacl-long.223/) and [Waskito et al. (2026)](https://aclanthology.org/2026.findings-aacl.9/) provide calibration-language and multilingual-quantization context. Our NF4/FP4 conditions use no calibration data. The literature review is targeted and does not establish exhaustive novelty. The cited source links identify the relevant articles.
 """
 def section(path):
     return "\n".join("#"+line if line.startswith("#") else line for line in path.read_text().splitlines())
@@ -80,12 +83,12 @@ for stem,title in [("context-Qwen2.5-3B-Instruct-nf4-dose-jsd","Qwen context dos
     if (ROOT/f"results/figures/{stem}.png").exists():
         figures.append(f"### {title}\n\n![{title}](../results/figures/{stem}.png)\n")
 if para_complete:
-    for suffix,title in [("conditions-jsd","AI-reviewed paraphrase JSD"),("paired-contrasts","Paired paraphrase contrasts"),("accuracies","Paraphrase FP16/NF4 accuracy")]:
+    for suffix,title in [("conditions-jsd","Four-candidate JSD for rewritten questions"),("paired-contrasts","Paired paraphrase contrasts"),("accuracies","Paraphrase FP16/NF4 accuracy")]:
         name="paraphrase-Qwen2.5-3B-Instruct-nf4-"+suffix+".png"
         figures.append(f"### {title}\n\n![{title}](../results/figures/{name})\n")
 
-paraphrase_conclusion=("The amended AI-reviewed paraphrase results are exploratory and lack human semantic validation; shared-model review errors, wording/difficulty changes and semantic-quality exclusions limit causal interpretation. " if para_complete else
-    "The amended AI-reviewed paraphrase intervention remains incomplete and must not be assigned invented outcomes. ")
+paraphrase_conclusion=("The amended paraphrase results are exploratory. Wording, difficulty and selection of the retained bilingual questions limit causal interpretation. " if para_complete else
+    "The rewriting intervention remains incomplete. ")
 
 text=("# Does Token Length Explain Language-Dependent Quantization Sensitivity in Large Language Models?\n\n"
     "*Disentangling Sequence Length, Language, and Baseline Confidence*\n\n"
@@ -98,10 +101,10 @@ text=("# Does Token Length Explain Language-Dependent Quantization Sensitivity i
     +paraphrase_conclusion+
     "The study supports a course/graduation research report with explicit uncertainty and reproducibility evidence; it does not claim unrestricted generalization.\n\n"
     "## Reproducibility and references\n\n"
-    "[Project instructions](../README.md), [protocol decisions](../DECISIONS.md), [execution record](../RUNS.md), "
-    "[limitations](../LIMITATIONS.md), [primary configuration](../configs/main.frozen.json), "
-    "[verified primary sources](sources.md) and [BibTeX references](references.bib). "
-    "All figure captions, uncertainty definitions and subgroup caveats are in [figure_captions.md](figure_captions.md).\n\n"
+    "[Project instructions](../README.md), [sprint plan](../research/SPRINT_PLAN.md), [measured artifacts](../results/handover/manifest.json), "
+    "[primary configuration](../configs/main.frozen.json), "
+    "[sprint reproduction instructions](../research/REPRODUCE.md). "
+    "The paired estimates, subgroup caveats and interval definitions accompany the results.\n\n"
     "## Selected measured figures\n\n"+"\n".join(figures))
 (paper/"report.md").write_text(text)
 atomic_json(paper/"report_provenance.json",{"generated_utc":datetime.now(timezone.utc).isoformat(),

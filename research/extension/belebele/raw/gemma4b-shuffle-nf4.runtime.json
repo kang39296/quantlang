@@ -1,0 +1,1 @@
+{"rows": 4500, "seconds": 296.01707372255623, "peak_bytes": 3507262976, "gpu": "NVIDIA RTX A5000", "torch": "2.5.1+cu121", "bf16": true}

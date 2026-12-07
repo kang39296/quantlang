@@ -1,0 +1,19 @@
+{
+  "experiment": "A1",
+  "start": "2026-12-07T14:09:07.680217+00:00",
+  "end": "2026-12-07T14:09:10.171215+00:00",
+  "runtime_seconds": 2.4909030830021948,
+  "cpu_seconds": 2.420677,
+  "peak_process_rss_mib": 412.6875,
+  "machine": "arm64",
+  "gpu_hours": 0,
+  "bytes": 1063255,
+  "sha256": {
+    "scripts/parallel_forecast.py": "ea33e96afd86769073607228edad0a2b02bc1efbac6614c091e3b6fac0d23463",
+    "research/sprint_outputs/tables/question_folds.csv": "59f8baa453a6a477b06369ff8183e48b71e2bd20ebb0ef1971bcca0273aca645",
+    "research/parallel_sprint/forecast/PROTOCOL.md": "475fff992ac5dce70a3ca0eba1f14734e3e412b1060dff6c1cce6d424b9b2a6f",
+    "results/processed/main-Qwen2.5-3B-Instruct-nf4-pairs.parquet": "f360cc58f028a5affed4ab0da572556b904550cd05d3ee86b001d2af8d31caf0",
+    "results/processed/main-Qwen2.5-3B-Instruct-fp4-pairs.parquet": "7d47dac7b0706ae48b93af0382dc1ab45636517bebf90da0d3855fdf105e82ce",
+    "results/processed/second-gemma-3-1b-it-nf4-pairs.parquet": "0f3cae69fe706c19cdd9069dd84477e0d72873e88a994f50c93d7b3dd2ff536b"
+  }
+}

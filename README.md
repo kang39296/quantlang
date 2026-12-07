@@ -2,7 +2,74 @@
 
 This project investigates whether longer input token sequences are associated with greater sensitivity to 4-bit weight quantization. We use the culturally agnostic (CA) subset of the Global-MMLU test split and evaluate Qwen2.5-3B-Instruct and Gemma-3-1B-IT.
 
-**Current finding:** The primary Jensen–Shannon divergence (JSD) analyses do not establish a consistent increase in quantization sensitivity with input length. However, the confidence intervals also allow positive effects, so the results do not establish equivalence or the absence of an effect.
+**Main finding (December 2026): the answer margin of the reference-precision model forecasts which correct answers 4-bit quantization will break, far better than input length does.** Predictors frozen on Global-MMLU transferred to an independent benchmark (Belebele) and two further checkpoints with AUROC **0.94 and 0.85**, against 0.57 and 0.55 for length. Ranking by the raw top-two margin works as well as the trained model. The original input-length hypothesis remains inconclusive.
+
+[Contributions and results](#research-extension-contributions-and-results) · [Manuscript](research/MANUSCRIPT.md) · [Course summary](research/course_final/FINAL_SUMMARY.md) · [Independent validation](research/FINAL_EXTENSION_RESULTS.md) · [Ordering study](research/ordering/FINAL_REVIEW.md) · [Reproduction](#reproducing-the-research-extension)
+
+## Research Extension: Contributions and Results
+
+A *harmful flip* is an input that the reference model answers correctly and the quantized model answers wrong. The *margin* is the score gap between the reference model's top two answer candidates.
+
+### Contributions
+
+1. **Independent validation of confidence-based forecasting** of quantization failures across five languages, with predictors frozen before the new data were scored.
+2. **A simpler method:** ranking by raw margin matches the trained margin-and-entropy predictor, so ranking needs no training.
+3. **A measurement caution:** with the same answer-option order in every language, translations appeared to fail together beyond what confidence predicts. That excess was not established once the order was randomized per language.
+4. **Reported negative and inconclusive results** on input length, tokenization, option ordering, and precision routing.
+
+### 1. Confidence versus length on Global-MMLU (exploratory)
+
+Improvement in held-out AUROC when margin and entropy replace log input length, for predicting harmful flips:
+
+| Evaluation | Harmful flips / reference-correct | AUROC gain [95% CI] |
+|---|---:|---|
+| Qwen2.5-3B NF4 | 871 / 5,421 | 0.216 [0.194, 0.241] |
+| Gemma-3-1B NF4 | 299 / 881 | 0.105 [0.069, 0.146] |
+| Qwen → Gemma transfer | 299 / 881 | 0.131 [0.081, 0.180] |
+| Gemma → Qwen transfer | 871 / 5,421 | 0.244 [0.222, 0.265] |
+| Qwen2.5-3B FP4 | 1,741 / 5,421 | 0.141 [0.123, 0.158] |
+
+[Evidence and gates](research/FINAL_REVIEW.md) · [Tables and figures](research/FINAL_RESULTS.md) · [Entropy ablation, unseen languages, calibration](research/parallel_sprint/FINAL_RESULTS.md)
+
+### 2. Independent test on Belebele
+
+881 aligned questions in English, Spanish, Korean, Vietnamese, and Chinese. Gemma-3-4B uses a BF16 reference because its FP16 run produced non-finite scores.
+
+| Checkpoint (NF4) | Harmful flips / reference-correct | Length AUROC | Margin + entropy AUROC | Raw margin AUROC | Flips found in the lowest-margin 20% |
+|---|---:|---:|---:|---:|---:|
+| Qwen2.5-7B | 126 / 3,828 | 0.566 | 0.939 | 0.940 | 91% |
+| Gemma-3-4B | 317 / 3,169 | 0.553 | 0.850 | 0.852 | 68% |
+
+The last column ranks only reference-correct inputs, which requires gold labels. Ranking all inputs without gold labels finds 84% and 44%. Both settings need reference-model inference first, so this supports offline auditing, not cheaper serving. Transferred probabilities are miscalibrated; the ranking is what transfers. [Details](research/FINAL_EXTENSION_RESULTS.md)
+
+Low margin also predicts **any answer change**, which needs no gold labels: raw-margin AUROC is 0.932 and 0.849 on Belebele, but only 0.665–0.794 on Global-MMLU. [Course summary](research/course_final/FINAL_SUMMARY.md)
+
+![Harmful flips found by inspection budget](research/course_final/figure_screening.png)
+
+### 3. Cross-language consistency and shared failures
+
+- NF4 changed pairwise cross-language agreement on Belebele by −0.8 pp [−1.8, +0.3] for Qwen (criterion not met) and −1.8 pp [−3.4, −0.3] for Gemma.
+- Observed/expected co-failure given each language's own confidence was 1.80 [1.02, 2.78] and 1.42 [1.06, 1.83] with a fixed option order, but 1.20 [0.58, 1.93] and 1.22 [0.90, 1.56] with independently shuffled order. **The shared-failure claim is not established.** This does not show that shared failures are absent.
+
+### 4. Does option ordering distort the measured quantization effect?
+
+A balanced experiment with four cyclic option orders (300 questions) measured the extra NF4 agreement loss when languages do not share an order:
+
+| Checkpoint | Interaction (pp) [95% CI] | Pre-set bar (≥ 1 pp, positive under all four orders) |
+|---|---|---|
+| Qwen2.5-7B | 0.36 [0.04, 0.68] | Not met |
+| Gemma-3-4B | 1.30 [0.55, 2.08] | Size and sign met |
+
+The rule required both checkpoints, so the direction is closed (**NO-GO**). The effect is small and mostly reflects ordinary option-order sensitivity, which NF4 increases. These questions had been scored before, so this is exploratory. [Review](research/ordering/FINAL_REVIEW.md) · [Balanced results](research/ordering/balanced/RESULTS.md)
+
+### 5. Other findings
+
+- **Tokenization × quantization pilot:** interaction 0.0 pp [−3.4, +3.4] on 100 questions; inconclusive.
+- **Precision routing** (re-running low-margin NF4 inputs in FP16) missed its prespecified cross-checkpoint criterion. [Findings](research/parallel_sprint/policy/FINDINGS.md)
+
+### Scope of the claims
+
+Margins predicting quantization flips is [established prior work](research/parallel_sprint/NOVELTY_ANALYSIS.md); the contribution here is the multilingual, cross-benchmark transfer measurement. Results cover four-choice, single-token scoring, bitsandbytes 4-bit weights, five languages, and a few small checkpoints. On Belebele the benchmark and checkpoint change together, so their effects cannot be separated.
 
 ## Research Background and Evolution
 
@@ -54,9 +121,9 @@ The revised results below supersede the earlier 142-ID results. Because the desi
 
 The paper should be framed as an empirical assessment of the token-length hypothesis. A positive result is not required for the study to be informative, and the current inconclusive results must not be presented as proof that input length has no effect.
 
-## Completed Experiments
+## Original Study: Completed Experiments
 
-All experiments except the cross-model validation use Qwen. NF4 is compared against FP16, while FP4 is used for quantization-format validation. Accuracy and output-distribution changes are measured using the scores of the four answer candidates (A/B/C/D).
+The sections from here to the limitations describe the original length study. All experiments except the cross-model validation use Qwen. NF4 is compared against FP16, while FP4 is used for quantization-format validation. Accuracy and output-distribution changes are measured using the scores of the four answer candidates (A/B/C/D).
 
 | Experiment | Data and conditions | Comparison |
 |---|---|---|
@@ -88,7 +155,7 @@ Accuracy drop is defined as `FP16 accuracy − quantized accuracy`, measured in 
 
 ### Cross-Language FP16/NF4 Comparison
 
-| Language | FP16 accuracy (%) | NF4 accuracy (%) | Accuracy drop (pp, 95% CI) | JSD (nats, 95% CI) |
+| Language | FP16 accuracy (%) | NF4 accuracy (%) | Accuracy drop (pp, 95% CI) | Four-candidate JSD (nats, 95% CI) |
 |---|---:|---:|---|---|
 | English | 63.74 | 60.91 | 2.84 [1.24, 4.38] | 0.0873 [0.0795, 0.0953] |
 | Korean | 47.81 | 45.33 | 2.48 [0.62, 4.33] | 0.1337 [0.1247, 0.1429] |
@@ -104,14 +171,14 @@ JSD was higher in Korean, Vietnamese, and Spanish than in English. Mean correct-
 
 | Analysis | Number of question IDs | JSD estimate [95% CI] (nats) | Raw p-value | Holm-adjusted p-value |
 |---|---:|---|---:|---:|
-| Qwen NF4: adjusted effect per doubling of input length | 1,939 | 0.0303 [-0.0192, 0.0798] | 0.230 | 0.429 |
+| Qwen NF4: adjusted effect per doubling of input length | 1,939 | 0.0303 [-0.0192, 0.0798] | 0.230 | 0.461 |
 | Qwen NF4: longest context − original | 300 | 0.0132 [-0.0018, 0.0286] | 0.088 | 0.265 |
-| Qwen NF4: long − short rewritten question | 194 | 0.0124 [-0.0069, 0.0323] | 0.214 | 0.429 |
+| Qwen NF4: long − short rewritten question | 194 | 0.0124 [-0.0069, 0.0323] | 0.214 | Exploratory |
 | Qwen FP4: adjusted effect per doubling of input length | 1,939 | 0.0521 [-0.0114, 0.1155] | 0.108 | 0.108 |
 | Gemma NF4: adjusted effect per doubling of input length | 500 | 0.0192 [-0.1038, 0.1423] | 0.759 | 1.000 |
 | Gemma NF4: longest context − original | 100 | 0.0007 [-0.0380, 0.0375] | 0.967 | 1.000 |
 
-Length coefficients are adjusted for question and language fixed effects and FP16 correct-answer margin. Context and rewriting contrasts use 2,000 paired bootstrap resamples of ID-level mean differences. Holm correction treats the three Qwen NF4 tests, FP4, and Gemma as separate testing families.
+Length coefficients are adjusted for question and language fixed effects and FP16 correct-answer margin. Context and rewriting contrasts use 2,000 paired bootstrap resamples of ID-level mean differences. In the corrected analysis, Holm adjustment reserves the original unexecuted paraphrase slot in the frozen Qwen NF4 family. The completed human-reviewed rewrite used a post-outcome protocol amendment and has a separate exploratory p-value. FP4 and Gemma remain separate validation families. [Verified estimates and historical adjustments](research/sprint_outputs/tables/precision.csv)
 
 All primary JSD confidence intervals include zero. **We did not obtain sufficient evidence that longer inputs consistently increase quantization sensitivity.** Positive effects remain compatible with the confidence intervals, so the absence of an effect cannot be established.
 
@@ -129,9 +196,13 @@ Context extension and question rewriting change input content and token position
 
 The results are limited to the two evaluated model checkpoints, dataset, weight-quantization formats, and input-length range. Cross-model differences cannot be attributed exclusively to tokenizers, because the models also differ in size, architecture, and training. Wide confidence intervals limit the strength of conclusions about small or moderate length effects.
 
-## Handover: Recommended Next Steps
+## Reproducing the research
 
-### Continue from the recorded experiments
+### Reproduce the CPU sprint
+
+The new analysis reads the bundled measured scores directly, checks exact pairing, and regenerates the new tables, figures and manuscript. [Exact commands and dependencies](research/REPRODUCE.md)
+
+### Reproduce the historical experimental pipeline
 
 The repository includes the aligned dataset, exact serialized prompts and token IDs, frozen configurations, final review decisions, processed pairs, tables, figures, and JSON/JSONL execution records. **All 58,719 unique measured scores** are also provided as five lossless compressed Parquet bundles in [results/handover](results/handover/), with row counts and SHA-256 checksums in the [bundle manifest](results/handover/manifest.json). The bundles preserve every raw column and value, including candidate scores, input identities, timing, memory measurements, and run IDs. They replace thousands of small shards for transfer; no inference is run during packing or restoration.
 
@@ -158,21 +229,29 @@ Other analysis entry points are `scripts/quantlang analyze --scope main --precis
 
 New inference requires the pinned checkpoint. Download Qwen with `.venv/bin/python scripts/download_model.py`; add `--model google/gemma-3-1b-it` for Gemma, using your own Hugging Face access where required. Checkpoints, caches, virtual environments, credentials, per-input raw shards, and intermediate authoring files are excluded from Git. **Do not rerun historical authoring/review scripts to continue from the final approved inputs.** The frozen proposal files contain historical pending/access states; [research-status.json](results/research-status.json) and the final approval/results artifacts describe completed work.
 
-### Proposed follow-up analyses
+## Reproducing the research extension
 
-The following are proposed follow-up tasks, not completed experiments. The existing results should be preserved; additional analyses should be clearly distinguished from the original and revised experimental runs.
+The analyses run on CPU from files in this repository. Set up the environment described in [research/REPRODUCE.md](research/REPRODUCE.md) (Python 3.11), then from the repository root:
 
-| Priority | Task | Purpose |
-|---|---|---|
-| High | Audit the current 194-ID rewriting manifest, human-review records, realized token lengths, answer preservation, and short–original–long ordering. | Verify that the revised intervention achieved its intended design and that the reported results correspond to the reviewed dataset. Do not assume that every target was met without checking. |
-| High | Examine centered logit drift and baseline-margin-stratified prediction transitions across languages, using existing scores where available. | Investigate why output-distribution changes and accuracy degradation do not follow the same pattern. Treat additional analyses as exploratory. |
-| High | Assess statistical precision using existing confidence intervals and a power or precision analysis at the question-ID level. | Determine whether expanding context-extension or cross-model samples would materially improve the evidence, rather than merely seeking significance. |
-| Medium | Check dose–response patterns across all realized context lengths and context types, not just the longest-versus-original contrast. | Assess whether results are consistent across length levels and templates. |
-| Medium | Review duplicate or ambiguous answer choices and compare results under explicitly defined, symmetric exclusions. | Evaluate sensitivity to translation and dataset-quality issues without selecting examples based on model performance. |
-| Medium | Verify the statistical pipeline and the reproducibility of the reported tables and figures. | Ensure matching by question ID, paired resampling, metric definitions, multiple-testing families, and reported numbers are correct. |
-| Lower | Expand model, benchmark, or quantization-format coverage if resources permit and the main analyses are sound. | Improve external validity without conflating changes in model architecture, scale, and tokenizer. |
+```bash
+export PYTHONPATH=src MPLBACKEND=Agg HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
 
-Before running any new confirmatory experiment, define the hypothesis, inclusion criteria, sample size, primary metric, and analysis method. Record post-result design changes explicitly. Do not discard unfavorable results, selectively choose models or languages, or interpret non-significant findings as evidence of equivalence. Prioritize a reproducible and appropriately qualified paper over obtaining a statistically significant positive result.
+# Independent Belebele validation and cross-language analysis
+.venv/bin/python scripts/extension_analysis.py mmlu
+.venv/bin/python scripts/extension_analysis.py belebele research/extension/belebele/raw
+for m in qwen7b gemma4b; do d=research/extension/belebele/$m
+  PYTHONPATH=src:scripts .venv/bin/python scripts/parallel_external.py $d/scores.csv.gz --output $d/forecast; done
+.venv/bin/python scripts/extension_figures.py
+
+# Option-ordering study and course summary
+.venv/bin/python scripts/ordering_analysis.py
+.venv/bin/python scripts/balanced_order_analysis.py
+.venv/bin/python scripts/course_final.py
+
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q
+```
+
+Per-input candidate scores for the new runs are in [research/extension/belebele/raw](research/extension/belebele/raw/) (hashes and scores, no question text). Repeating GPU inference needs the Belebele data and the checkpoints, which are not included. The [Slurm scripts](research/extension/) record the settings of the original cluster and expect `QUANTLANG_PYTHON` (and optionally `MODEL_ROOT`) to be set. Protocols with checksums and recorded departures are in [research/extension](research/extension/) and [research/ordering](research/ordering/). Parallel-sprint commands are in [its own guide](research/parallel_sprint/REPRODUCE.md).
 
 ## Results and Artifacts
 
